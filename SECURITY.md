@@ -9,6 +9,10 @@ Run ClusterMemoryBus between Macs you control on a trusted, isolated network. TC
 - Treat any optional JACCL adapter as executable native code. Build it from a reviewed revision and load only a file you control.
 - On a failed transfer, discard partially written output and retire the session. Never recycle a page that may still be in use. See [buffer ownership](docs/architecture.md#buffer-ownership).
 
+## Discovery and workers
+
+Start `worker` only on private cables you control. Discovery checks active Thunderbolt interfaces and may send a link-local service query. Use `--trust` to restrict the links. A waiting worker allows the peer to launch a fixed local workload and consume resources. Restrict the run with the worker options or use `worker --probe` for a single diagnostic. Session identifiers detect mismatches. They do not authenticate peers. A local network address or an active RDMA port alone cannot establish trust. Do not publish raw connection logs or checkpoints containing private simulation data.
+
 ## Reporting a vulnerability
 
 For possible memory corruption, unintended data disclosure, unsafe buffer reuse or another security concern, use **Security → Report a vulnerability** on the GitHub repository if available. GitHub explains [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).

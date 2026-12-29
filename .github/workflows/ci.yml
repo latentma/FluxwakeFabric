@@ -18,6 +18,7 @@ jobs:
           swift build -c release
           swift build -c release --package-path Examples/Consumer
           swift build -c release --package-path Examples/ParameterSweep
+          swift build -c release --package-path Examples/Crossover
       - name: Test framing, loopback, leases and distribution
         run: swift test -c release -Xswiftc -enable-testing
       - name: Verify published benchmark calculations
@@ -30,6 +31,12 @@ jobs:
           python3 Benchmarks/plot_render.py --check
           python3 Benchmarks/plot_native.py --check
           python3 Benchmarks/plot_limits.py --check
+          python3 Benchmarks/plot_crossover.py --check
+          python3 -IB -W error Tools/test_fabric.py
+          python3 -IB -W error Tools/test_topology.py
+          python3 -IB Tests/mesh.py "$(swift build -c release --show-bin-path)/fabric-fluid"
+          python3 Benchmarks/plot_fluid.py --check
+          python3 Benchmarks/check_trace.py
 
   cross-build:
     name: SDK compatibility · arm64 cross-build
@@ -53,6 +60,7 @@ jobs:
           swift build -c release --arch arm64 --build-tests -Xswiftc -enable-testing
           swift build -c release --arch arm64 --package-path Examples/Consumer
           swift build -c release --arch arm64 --package-path Examples/ParameterSweep
+          swift build -c release --arch arm64 --package-path Examples/Crossover
           xcrun lipo "$(swift build -c release --arch arm64 --show-bin-path)/fabric-bench" -verify_arch arm64
       - name: Verify public numbers without waiting for a Metal device
         run: |

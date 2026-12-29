@@ -1,0 +1,777 @@
+#!/usr/bin/env python3
+"""One-shot launcher for the local Fluxwake Fabric fluid executable."""
+import argparse
+from contextlib import ExitStack
+from dataclasses import dataclass, replace
+from itertools import combinations, permutations
+import ipaddress
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import secrets
+import select
+import socket
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+SIZES = tuple(range(48, 385, 48))
+EDGES = ((0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3))
+LOCAL = ("127.0.0.1", "127.0.0.1")
+PROTO = "fabric-fluid-2"
+QUERY = re.compile(rb"fabric-fluid-2 find ([a-f0-9]{32})")
+HELLO = re.compile(rb"fabric-fluid-2 peer ([a-f0-9]{32})")
+GROUP = "239.255.70.87"
+MAX_PORT = 65529
+PRIVATE = tuple(map(ipaddress.ip_network, ("10.0.0.0/8",
+                                          "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16")))
+
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def executable():
+    # Only allow the locally built SwiftPM product, never a remote path or PATH lookup.
+    build = ROOT / ".build"
+    for path in (build / "release/fabric-fluid", build / "arm64-apple-macosx/release/fabric-fluid"):
+        if (path.is_file() and os.access(path, os.X_OK) and path.resolve().is_relative_to(build)
+                and path.resolve().name == "fabric-fluid"):
+            return path
+    raise ValueError("Build locally with swift build -c release --product fabric-fluid")
+
+
+def local_output(*argv):
+    try:
+        return subprocess.check_output(argv, timeout=8, text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def address(text):
+    try:
+        ip = ipaddress.IPv4Address(text)
+    except ValueError:
+        raise ValueError("Expected an IPv4 literal") from None
+    require(str(ip) == text and any(ip in net for net in PRIVATE),
+            "Use private or link-local IPv4 on an isolated cable")
+    return ip
+
+
+@dataclass(frozen=True)
+class Link:
+    name: str
+    local: str
+    peer: str
+    rdma: bool = False
+    subnet: ipaddress.IPv4Network = None
+    thunderbolt: bool = False
+
+    def pair(self):
+        return self.local, self.peer
+
+    def accepts(self, ip):
+        if self.peer:
+            return ip == self.peer
+        try:
+            return (self.thunderbolt and ip != self.local and address(ip) in self.subnet
+                    and address(ip) not in (self.subnet.network_address, self.subnet.broadcast_address))
+        except ValueError:
+            return False
+
+
+def inventory(raw):
+    """Parse local active enN addresses without contacting any peers."""
+    result = []
+    for block in re.split(r"(?m)(?=^\S+: flags=)", raw):
+        dev = re.match(r"(en[0-9]+): flags=\d+<([^>]+)>", block)
+        if not dev or "UP" not in dev[2].split(",") or "status: active" not in block:
+            continue
+        for ip, dest, mask in re.findall(r"\binet ([\d.]+)(?: --> ([\d.]+))? netmask (0x[\da-fA-F]+|[\d.]+)", block):
+            try:
+                if mask.startswith("0x"):
+                    mask = str(ipaddress.IPv4Address(int(mask, 16)))
+                net = ipaddress.IPv4Network((address(ip), mask), strict=False)
+                if dest:
+                    peer = str(address(dest))
+                elif net.prefixlen in (30, 31):
+                    hosts = [str(host) for host in net.hosts()]
+                    if ip not in hosts:
+                        continue
+                    peer = next(host for host in hosts if host != ip)
+                else:
+                    peer = ""
+                result.append((Link(dev[1], ip, peer, subnet=net), net))
+            except ValueError:
+                continue
+    return result
+
+
+def hardware():
+    ports = local_output("/usr/sbin/networksetup", "-listallhardwareports")
+    physical = set(re.findall(r"(?m)^Hardware Port: Thunderbolt (?:Port )?[0-9]+\s+Device: (en[0-9]+)$", ports))
+    listed = set(re.findall(r"\brdma_(en[0-9]+)\b", local_output("/usr/bin/ibv_devices")))
+    active = {}
+    for block in re.split(r"(?m)(?=^hca_id:)", local_output("/usr/bin/ibv_devinfo", "-v")):
+        device = re.match(r"hca_id:\s+rdma_(en[0-9]+)\b", block)
+        if device and device[1] in listed and re.search(r"\bstate:\s+PORT_ACTIVE\b", block):
+            gids = re.findall(r"GID\[\s*\d+\]:\s+::ffff:([0-9.]+)", block)
+            active[device[1]] = set(gids)
+    entries = inventory(local_output("/sbin/ifconfig", "-a"))
+    return [(replace(link, thunderbolt=link.name in physical,
+                     rdma=link.local in active.get(link.name, set())), net) for link, net in entries]
+
+
+def select_links(trust, loopback, available=None):
+    if loopback:
+        require(not trust, "Loopback and --trust are mutually exclusive")
+        return [Link("lo0", *LOCAL)]
+    if available is None:
+        available = hardware()
+    if not trust:
+        trust = sorted({link.name for link, _ in available if link.thunderbolt}, key=lambda n: int(n[2:]))
+    selected = []
+    for spec in trust:
+        name, comma, pinned = spec.partition(",")
+        hits = [(link, net) for link, net in available if name in (link.name, link.local)]
+        require(len(hits) == 1, "No unique active link. Specify the exact local IPv4 from doctor")
+        link, net = hits[0]
+        if comma:
+            ip = address(pinned)
+            require((ip in net or pinned == link.peer) and ip != address(link.local)
+                    and (net.prefixlen >= 31 or ip not in (net.network_address, net.broadcast_address))
+                    and (not link.peer or pinned == link.peer), "Invalid peer for this direct link")
+            link = replace(link, peer=pinned)
+        require(link.peer or (link.thunderbolt and 16 <= net.prefixlen < 30),
+                "Cannot infer a unique peer. Specify --trust LOCAL_IP,PEER_IP")
+        require(link.peer not in {v.local for v, _ in available}, "Peer is a local address")
+        require(all(link.name != v.name and not (set(link.pair()) & set(v.pair()) - {""}) for v in selected),
+                "Use a separate interface and address pair per cable")
+        selected.append(link)
+    return selected
+
+
+def doctor(show):
+    version = platform.mac_ver()[0]
+    print("Platform", version or "outside macOS", platform.machine())
+    sdk = local_output("/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path").strip()
+    files = ("usr/include/infiniband/verbs.h", "usr/lib/librdma.tbd")
+    print("SDK verbs and librdma", "found" if sdk and all((Path(sdk)/p).is_file() for p in files)
+          else "missing, select an SDK with Thunderbolt RDMA support")
+    try:
+        executable()
+        print("Local fabric-fluid release build found")
+    except ValueError as exc:
+        print(exc)
+    links = hardware()
+    for link, net in links:
+        hint = "Thunderbolt" if link.thunderbolt else "explicit selection only"
+        device = "RDMA active + GID" if link.rdma else "RDMA unavailable"
+        pair = f"  {link.local} → {link.peer or '?'}" if show else ""
+        print(f"{link.name} /{net.prefixlen}  {hint}  {device}{pair}")
+    if not links:
+        print("No active private enN address found")
+    print("Verify the cable yourself. Interface names cannot establish trust or link health.")
+
+
+def pair(text, loopback=False):
+    ips = tuple(text.split(","))
+    if loopback and ips == LOCAL:
+        return ips
+    require(len(ips) == 2 and address(ips[0]) != address(ips[1]), "Expected a direct IPv4 pair")
+    return ips
+
+
+def mesh(nodes, encoded, loopback=False):
+    """Controller edges are mandatory. Missing ring edges use the controller relay."""
+    require(type(encoded) is str and len(encoded) < 240, "Invalid link map")
+    edges = {}
+    for item in encoded.split(";"):
+        key, sep, values = item.partition("=")
+        edge = next((e for e in EDGES if key == f"{e[0]}-{e[1]}"), None)
+        require(sep and edge and edge[1] < nodes and edge not in edges, "Invalid or duplicate edge")
+        edges[edge] = pair(values, loopback)
+    require(all((0, i) in edges for i in range(1, nodes)), "Missing a direct controller edge")
+    if loopback:
+        require(nodes == 2 and edges[0, 1] == LOCAL, "Loopback supports two TCP ranks")
+    else:
+        require(len(set(ip for edge in edges.values() for ip in edge)) == 2 * len(edges),
+                "Every direct edge needs distinct addresses")
+    return edges
+
+
+def topology(nodes, edges):
+    if nodes == 1:
+        return "local"
+    return "direct" if all((i, i+1) in edges for i in range(1, nodes-1)) else "relay"
+
+
+def check_job(job, links, loopback=False):
+    keys = {"rank", "nodes", "session", "port", "transport", "size", "steps", "verify", "links", "probe"}
+    require(type(job) is dict and set(job) == keys, "Unexpected job fields")
+    require(all(type(job[k]) is int for k in ("rank", "nodes", "session", "port", "size", "steps"))
+            and type(job["verify"]) is bool and type(job["probe"]) is bool, "Invalid job types")
+    n, rank = job["nodes"], job["rank"]
+    require(n in (1, 2, 3, 4) and 0 <= rank < n and 1025 <= job["port"] <= MAX_PORT
+            and 0 < job["session"] < 1 << 64 and job["size"] in SIZES
+            and 0 <= job["steps"] <= 5_400_000 and job["transport"] in ("rdma", "tcp"),
+            "Out-of-range fluid settings")
+    if job["probe"]:
+        require(n > 1 and job["size"] == 48 and job["steps"] == 8 and not job["verify"], "Invalid link probe")
+    if n == 1:
+        require(not links and job["links"] == "", "One Mac needs no links")
+        return
+    require(not loopback or job["transport"] == "tcp", "Loopback uses TCP")
+    edges = mesh(n, job["links"], loopback)
+    expected = {p if rank == a else p[::-1] for (a, b), p in edges.items() if rank in (a, b)}
+    require(expected == {v.pair() for v in links}, "Job does not match local trusted links")
+    if job["transport"] == "rdma":
+        require(all(link.rdma for link in links), "RDMA requires an active local device and matching IPv4 GID per edge")
+
+
+def open_bound(link, kind, port, multicast=False):
+    sock = socket.socket(socket.AF_INET, kind)
+    try:
+        if sys.platform == "darwin" and link.name != "lo0":
+            sock.setsockopt(socket.IPPROTO_IP, getattr(socket, "IP_BOUND_IF", 25),
+                            socket.if_nametoindex(link.name))
+        sock.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, 1)
+        if kind == socket.SOCK_STREAM:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if multicast:
+            require(link.thunderbolt and kind == socket.SOCK_DGRAM, "Multicast needs a direct Thunderbolt port")
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+            sock.bind((GROUP, port))
+            sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP,
+                            socket.inet_aton(GROUP) + socket.inet_aton(link.local))
+        else:
+            sock.bind((link.local, port))
+            if kind == socket.SOCK_DGRAM and not link.peer:
+                sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(link.local))
+                sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 1)
+                sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_LOOP, 0)
+        return sock
+    except BaseException:
+        sock.close()
+        raise
+
+
+def token(s):
+    return type(s) is str and re.fullmatch("[a-f0-9]{32}", s)
+
+
+def decode_offer(raw, nonce):
+    msg = json.loads(raw)
+    require(type(msg) is dict and set(msg) == {"v", "nonce", "id", "ticket", "rdma", "mode", "rank", "cross"}
+            and msg["v"] == PROTO and msg["nonce"] == nonce and token(msg["ticket"]) and token(msg["id"])
+            and type(msg["rdma"]) is bool and msg["mode"] in ("auto", "tcp", "rdma")
+            and type(msg["rank"]) is int and 0 <= msg["rank"] <= 3
+            and type(msg["cross"]) is list and len(msg["cross"]) <= 2, "Invalid worker advertisement")
+    for item in msg["cross"]:
+        require(type(item) is list and len(item) == 4, "Invalid cross-link")
+        uid, local, remote, rdma = item
+        require(type(rdma) is bool and type(local) is str and type(remote) is str
+                and (not uid and uid == "" or token(uid) and remote), "Invalid cross-link peer")
+        address(local)
+        if remote:
+            address(remote)
+    return msg
+
+
+def survey(links, port, timeout):
+    """Unicast to the unique cable endpoint, or send one link-local service query."""
+    deadline = time.monotonic()+timeout
+    nonce = secrets.token_hex(16)
+    request = f"{PROTO} find {nonce}".encode()
+    offers = [None] * len(links)
+    if not links:
+        return offers
+    with ExitStack() as stack:
+        sockets = {stack.enter_context(open_bound(link, socket.SOCK_DGRAM, 0)): i for i, link in enumerate(links)}
+        next_send, settled = 0, None
+        while time.monotonic() < deadline:
+            now = time.monotonic()
+            if all(offers) and settled is None:
+                # Allow both worker peers to confirm their direct edge before choosing a route.
+                settled = now + 0.65
+            if settled and now >= settled:
+                break
+            if now >= next_send:
+                for sock, i in sockets.items():
+                    try:
+                        sock.sendto(request, (links[i].peer or GROUP, port))
+                    except OSError:
+                        pass  # Report unanswered links alongside all successful ones.
+                next_send = now+.2
+            until = min(deadline, next_send, settled or deadline)
+            for sock in select.select(list(sockets), [], [], max(0, until-now))[0]:
+                raw, source = sock.recvfrom(1025)
+                i = sockets[sock]
+                if source[1] != port or not links[i].accepts(source[0]) or len(raw) > 1024:
+                    continue
+                try:
+                    offer = decode_offer(raw, nonce)
+                except (ValueError, RecursionError):
+                    continue
+                offer["peer"] = source[0]
+                old = offers[i]
+                require(not old or (old["peer"], old["id"]) == (source[0], offer["id"]),
+                        f"Multiple workers on {links[i].name}. Select a trusted direct pair")
+                offers[i] = offer
+    return offers
+
+
+def cross_link(a, b):
+    left = [e for e in a["cross"] if e[0] == b["id"]]
+    right = [e for e in b["cross"] if e[0] == a["id"]]
+    if len(left) == len(right) == 1 and left[0][1:3] == right[0][2:0:-1]:
+        return left[0][1], left[0][2], left[0][3], right[0][3]
+    return None
+
+
+def arrange(links, offers, requested=None, mode="auto", show=False, *, explicit_links=False):
+    """Choose a maximum-direct ring and keep private endpoints out of the default report."""
+    errors, warnings, neighbors, edges, missing = [], [], [], [], []
+    require(len(links) == len(offers), "Incomplete discovery result")
+    replies = [(link, offer) for link, offer in zip(links, offers) if offer]
+    unanswered = [link.name for link, offer in zip(links, offers) if not offer]
+    report = dict(neighbors=neighbors, edges=edges, missing=missing, errors=errors, warnings=warnings,
+                  nodes=1+len(replies), ready=False, topology="incomplete", triangles=[],
+                  unanswered=unanswered, available=[], transport=None)
+    # Only an explicit count can opt into a uniquely determined subset. An
+    # explicit cable list is always strict, even when --nodes was supplied.
+    if (not explicit_links and requested in (2, 3, 4) and requested == 1+len(replies)
+            and unanswered and len({offer["id"] for _, offer in replies}) == len(replies)):
+        links, offers = map(list, zip(*replies))
+        missing.extend(unanswered)
+        warnings.append(f"--nodes {requested} selected all {len(replies)} responding worker(s). "
+                        "No reply on " + ", ".join(unanswered))
+    if requested and requested != len(links)+1:
+        errors.append(f"Requested {requested} nodes but selected {len(links)} controller link(s). Check --trust")
+    if len(links) > 3:
+        errors.append("More than three controller links. Select a subset with --trust")
+    for link, offer in zip(links, offers):
+        neighbor = dict(interface=link.name, ready=bool(offer), local_rdma=link.rdma,
+                        peer_rdma=offer["rdma"] if offer else None)
+        if show:
+            neighbor.update(local=link.local, peer=offer["peer"] if offer else link.peer or None)
+        neighbors.append(neighbor)
+        if not offer:
+            missing.append(link.name)
+    if not all(offers):
+        errors.append("No worker response on " + ", ".join(unanswered) + ". Check worker, cable, permissions and port")
+    if len({o["id"] for o in offers if o}) != report["nodes"]-1:
+        errors.append("Multiple controller links reach the same worker. Select one per Mac with --trust")
+    if not links:
+        if mode == "rdma":
+            errors.append("RDMA needs a worker")
+        report.update(topology="local", ready=not errors, transport="local")
+        return report, [], "", []
+    if errors:
+        return report, [], "", []
+    n = len(links)+1
+    orders = [order for order in permutations(range(n-1))
+              if all(offers[i]["rank"] in (0, rank) for rank, i in enumerate(order, 1))]
+    if not orders:
+        errors.append("Conflicting worker rank restrictions")
+        return report, [], "", []
+    def score(order):
+        return sum(bool(cross_link(offers[a], offers[b])) for a, b in zip(order, order[1:]))
+    order = max(orders, key=score)
+    ordered = [replace(links[i], peer=offers[i]["peer"]) for i in order]
+    peers = [offers[i] for i in order]
+    for rank, i in enumerate(order, 1):
+        neighbors[i]["rank"] = rank
+    paths = {}
+    for a, b in EDGES:
+        if b >= n:
+            continue
+        if a == 0:
+            link = ordered[b-1]
+            direct = (*link.pair(), link.rdma, peers[b-1]["rdma"])
+        else:
+            direct = cross_link(peers[a-1], peers[b-1])
+        name = f"{a}-{b}"
+        if direct:
+            x, y, first, second = direct
+            paths[a, b] = (x, y)
+            item = dict(edge=name, route="direct", rdma=[first, second])
+            if show:
+                item["addresses"] = [x, y]
+        else:
+            missing.append(name)
+            item = dict(edge=name, route="relay" if b == a+1 else "unused", rdma=None)
+        edges.append(item)
+    encoded = ";".join(f"{a}-{b}={x},{y}" for (a, b), (x, y) in paths.items())
+    mesh(n, encoded, ordered[0].name == "lo0")
+    report["topology"] = topology(n, paths)
+    report["triangles"] = [list(t) for t in combinations(range(n), 3)
+                           if all(edge in paths for edge in combinations(t, 2))]
+    if report["topology"] == "relay":
+        warnings.append("No verified direct cable for some adjacent workers. Rank 0 will relay their halos")
+    if sum(len(o["cross"]) for o in offers) > 2*(len(paths)-n+1):
+        warnings.append("Some worker interfaces have no reciprocal Fabric peer in this session")
+    policies = {o["mode"] for o in offers}
+    if "rdma" not in policies:
+        report["available"].append("tcp")
+    if "tcp" not in policies and all(all(e["rdma"]) for e in edges if e["rdma"] is not None):
+        report["available"].append("rdma")
+    if mode == "auto" and report["available"]:
+        mode = report["available"][-1]
+        if mode == "tcp":
+            warnings.append("Using TCP because RDMA is unavailable or disabled on a selected endpoint")
+    if mode not in report["available"]:
+        errors.append("No compatible transport. RDMA requires every selected edge active on both Macs")
+    else:
+        report.update(transport=mode, ready=True)
+    return report, ordered, encoded, [o["ticket"] for o in peers]
+
+
+def display(report, as_json=False, stream=sys.stdout):
+    if as_json:
+        print(json.dumps(report, sort_keys=True))
+        return
+    def status(value):
+        return {None: "unknown", True: "active", False: "unavailable"}[value]
+    for entry in report["neighbors"]:
+        rank = entry.get("rank", "?")
+        state = f"worker {rank}" if entry["ready"] else "no reply"
+        ips = f' {entry["local"]} -> {entry["peer"]}' if "local" in entry else ""
+        print(f'{entry["interface"]} {state}  RDMA local={status(entry["local_rdma"])} '
+              f'peer={status(entry["peer_rdma"])}{ips}', file=stream)
+    for edge in report["edges"]:
+        desc = "  RDMA " + "/".join(map(status, edge["rdma"])) if edge["rdma"] else "  missing direct edge"
+        ips = "  " + ",".join(edge["addresses"]) if "addresses" in edge else ""
+        print(edge["edge"], edge["route"]+desc+ips, file=stream)
+    print(f'nodes={report["nodes"]} topology={report["topology"]} transport={report["transport"] or "none"} '
+          f'available={",".join(report["available"]) or "none"}', file=stream)
+    if report["triangles"]:
+        print("Direct triangles", ", ".join("-".join(map(str, t)) for t in report["triangles"]), file=stream)
+    for message in report["warnings"] + report["errors"]:
+        print(message, file=stream)
+
+
+def receive(sock, limit=768, timeout=5):
+    deadline = time.monotonic() + timeout
+    buf = bytearray()
+    while not buf.endswith(b"\n"):
+        left = deadline-time.monotonic()
+        require(left > 0 and len(buf) < limit, "Invalid setup frame")
+        sock.settimeout(left)
+        data = sock.recv(limit-len(buf))
+        require(data, "Peer closed the launch channel")
+        buf.extend(data)
+    return bytes(buf[:-1])
+
+
+def coordinate(job, links, tickets):
+    # All peers check the job before any of them starts. A crash during GO
+    # can still leave a partial start. Each worker accepts just one session.
+    with ExitStack() as stack:
+        peers = []
+        for rank, (link, ticket) in enumerate(zip(links, tickets), 1):
+            sock = stack.enter_context(open_bound(link, socket.SOCK_STREAM, 0))
+            sock.settimeout(5)
+            sock.connect((link.peer, job["port"]+6))
+            packet = [PROTO, ticket, dict(job, rank=rank)]
+            sock.sendall(json.dumps(packet, separators=(",", ":")).encode() + b"\n")
+            require(receive(sock) == b"READY", f"Rank {rank} rejected the job")
+            peers.append(sock)
+        for sock in reversed(peers):
+            sock.sendall(b"GO\n")
+            require(receive(sock) == b"STARTING", "Incomplete worker start")
+
+
+def approve(job, args, links):
+    check_job(job, links, args.loopback)
+    require(job["rank"] > 0 and job["port"] == args.port, "Invalid worker role or port")
+    for k in ("rank", "nodes", "size", "steps", "transport", "session"):
+        local = getattr(args, k)
+        require(local in (None, "auto") or local == job[k], f"Worker restriction mismatch for {k}")
+    require(not args.verify or job["verify"], "This worker requires --verify")
+    require(not args.probe or job["probe"], "This worker only accepts a link probe")
+    require(not job["probe"] or not args.output, "Probe mode has no output directory")
+    require(job["steps"] > 0 or args.steps == 0, "Allow continuous use explicitly with worker --steps 0")
+
+
+def wait_job(args, links, announce=None):
+    require(1 <= len(links) <= 3, "Select one to three direct controller or peer links with --trust")
+    uid = secrets.token_hex(16)
+    tickets = [secrets.token_hex(16) for _ in links]
+    deadline = time.monotonic()+args.timeout
+    seen = [{} for link in links]
+    def neighbors(i):
+        return [(peer, identity) for peer, (identity, t) in seen[i].items() if time.monotonic()-t < 12]
+    with ExitStack() as stack:
+        outputs, inputs, listeners = [], {}, {}
+        for i, link in enumerate(links):
+            udp = stack.enter_context(open_bound(link, socket.SOCK_DGRAM, args.port))
+            outputs.append(udp)
+            inputs[udp] = i
+            if link.thunderbolt and not link.peer:
+                inputs[stack.enter_context(open_bound(link, socket.SOCK_DGRAM, args.port, True))] = i
+            if i == 0 or not args.trust:
+                sock = stack.enter_context(open_bound(link, socket.SOCK_STREAM, args.port+6))
+                sock.listen(2)
+                listeners[sock] = i
+        print("Waiting for one fluid job on " + ", ".join(link.name for link in links)
+              + f" for up to {args.timeout} seconds", flush=True)
+        if announce:
+            announce()
+        while time.monotonic() < deadline:
+            readable, _, _ = select.select([*inputs, *listeners], [], [], max(0, deadline-time.monotonic()))
+            for fd in readable:
+                if fd in inputs:
+                    i = inputs[fd]
+                    raw, source = fd.recvfrom(256)
+                    if not links[i].accepts(source[0]):
+                        continue
+                    hello = HELLO.fullmatch(raw)
+                    if hello and source[1] == args.port and hello[1].decode() != uid:
+                        if source[0] in seen[i] or len(seen[i]) < 8:
+                            seen[i][source[0]] = (hello[1].decode(), time.monotonic())
+                    m = QUERY.fullmatch(raw)
+                    if not m or (args.trust and i != 0):
+                        continue
+                    cross = []
+                    for j, other in enumerate(links):
+                        if j == i:
+                            continue
+                        # Only exchange one-shot pseudonyms with potential worker neighbors.
+                        try:
+                            outputs[j].sendto(f"{PROTO} peer {uid}".encode(), (other.peer or GROUP, args.port))
+                        except OSError:
+                            pass
+                        adjacent = neighbors(j)
+                        remote, identity = adjacent[0] if len(adjacent) == 1 else ("", "")
+                        cross.append([identity, other.local, remote, other.rdma])
+                    response = dict(v=PROTO, nonce=m[1].decode(), id=uid, ticket=tickets[i],
+                                    rdma=links[i].rdma, mode=args.transport, rank=args.rank or 0, cross=cross)
+                    try:
+                        outputs[i].sendto(json.dumps(response, separators=(",", ":")).encode(), source)
+                    except OSError:
+                        pass
+                    continue
+                i = listeners[fd]
+                sock, source = fd.accept()
+                with sock:
+                    if not links[i].accepts(source[0]):
+                        continue
+                    try:
+                        packet = json.loads(receive(sock))
+                        require(type(packet) is list and len(packet) == 3 and packet[:2] == [PROTO, tickets[i]],
+                                "Unrecognized launch request")
+                        job = packet[2]
+                        require(type(job) is dict and type(job.get("rank")) is int and type(job.get("nodes")) is int
+                                and 1 <= job["rank"] < job["nodes"] <= 4, "Invalid worker")
+                        edges = mesh(job["nodes"], job.get("links"), args.loopback)
+                        primary = replace(links[i], peer=source[0])
+                        require(edges[0, job["rank"]] == primary.pair()[::-1], "Unexpected controller")
+                        allowed = [primary]
+                        for j, other in enumerate(links):
+                            adjacent = neighbors(j)
+                            if j != i and len(adjacent) == 1:
+                                edge = replace(other, peer=adjacent[0][0])
+                                if any(edge.pair() == (p if job["rank"] == a else p[::-1])
+                                       for (a, b), p in edges.items() if job["rank"] in (a, b)):
+                                    allowed.append(edge)
+                        approve(job, args, allowed)
+                        sock.sendall(b"READY\n")
+                        require(receive(sock, timeout=20) == b"GO", "Missing start confirmation")
+                        sock.sendall(b"STARTING\n")
+                        return job
+                    except (ValueError, OSError, RecursionError):
+                        print("Rejected invalid or incomplete launch", file=sys.stderr)
+    raise ValueError("Worker timed out without starting a job")
+
+
+def node_count(value):
+    if value == "auto":
+        return None
+    if value in ("1", "2", "3", "4"):
+        return int(value)
+    raise argparse.ArgumentTypeError("Expected auto or 1 to 4")
+
+
+def parser():
+    p = argparse.ArgumentParser(prog="fabric", description=__doc__, allow_abbrev=False)
+    cmd = p.add_subparsers(dest="action", required=True)
+    doctor_cmd = cmd.add_parser("doctor", help="Check local tools and interfaces without contacting peers")
+    doctor_cmd.add_argument("--show-addresses", action="store_true")
+    descriptions = {
+        "discover": "Find active Fabric workers on direct Thunderbolt links",
+        "probe": "Verify real links with a short CPU-only session",
+        "worker": "Wait for one fluid session on this Mac",
+        "demo": "Start a local or distributed fluid simulation",
+    }
+    for action, description in descriptions.items():
+        worker = action == "worker"
+        sub = cmd.add_parser(action, allow_abbrev=False, help=description)
+        sub.add_argument("--port", type=int, default=9000, help="Base port, 1025 through 65529")
+        sub.add_argument("--trust", "--interface", action="append", default=[], metavar="LINK",
+                         help="Repeat per trusted cable. Pass enN, LOCAL_IP or LOCAL_IP,PEER_IP")
+        sub.add_argument("--loopback", action="store_true", help="Practice with two local TCP processes")
+        sub.add_argument("--timeout", type=int, default=300 if worker else 8, help="Startup timeout in seconds")
+        sub.add_argument("--nodes", type=node_count, metavar="auto|1|2|3|4")
+        sub.add_argument("--transport", choices=["auto", "tcp", "rdma"], default="auto")
+        if action == "discover":
+            sub.add_argument("--json", action="store_true")
+            sub.add_argument("--show-addresses", action="store_true")
+            continue
+        if action == "probe":
+            sub.set_defaults(probe=True, session=None, size=48, steps=8, links=None, output=None,
+                             headless=True, verify=False, interactive=False, scripted=False,
+                             export_frames=False, trace=False, hz=None, checkpoint_every=None, resume=None)
+            continue
+        if worker:
+            sub.add_argument("--probe", action="store_true", help="Accept only a CPU link probe")
+            sub.add_argument("--rank", type=int, choices=[1, 2, 3])
+        else:
+            sub.add_argument("example", choices=["fluid"])
+            sub.add_argument("--interactive", action="store_true")
+            sub.add_argument("--scripted", action="store_true")
+            render = sub.add_mutually_exclusive_group()
+            render.add_argument("--export-frames", action="store_true", help="Export a headless run to --output")
+            render.add_argument("--trace", action="store_true", help="Ray trace headless steps into --output")
+            sub.add_argument("--hz", type=int, metavar="HZ", help="Controller rate from 0 through 240")
+            sub.add_argument("--checkpoint-every", type=int, metavar="N",
+                             help="Save a checkpoint every N steps in --output")
+            sub.add_argument("--resume", metavar="LOCAL_PATH", help="Read a local checkpoint")
+        sub.add_argument("--session", type=int)
+        sub.add_argument("--size", type=int, choices=SIZES)
+        sub.add_argument("--steps", type=int)
+        sub.add_argument("--verify", action="store_true")
+        sub.add_argument("--headless", action="store_true")
+        sub.add_argument("--output", metavar="LOCAL_DIR", help="Only this machine chooses its output path")
+        sub.add_argument("--links", metavar="MAP", help="Manual edge map. Supply the same --session on every Mac")
+    return p
+
+
+def plan(a, links):
+    worker = a.action == "worker"
+    if worker and a.links is None:
+        return wait_job(a, links)
+    n = a.nodes or len(links)+1
+    require(1 <= n <= 4, "Choose at most three direct workers")
+    if a.links is not None:
+        require(n > 1 and a.session is not None and (not worker or a.rank is not None and a.nodes),
+                "Manual setup requires --session and a worker --rank and --nodes")
+        require(a.trust or a.loopback, "Manual links require explicit --trust")
+    if not worker:
+        require(a.hz is None or 0 <= a.hz <= 240, "Expected --hz between 0 and 240")
+        require(a.checkpoint_every is None or (a.output and 1 <= a.checkpoint_every <= sys.maxsize),
+                "A positive --checkpoint-every requires --output")
+        require(not (a.headless and a.interactive), "Choose either --headless or --interactive")
+        require(a.steps != 0 or a.interactive, "Zero steps requires --interactive on the controller")
+        require(not a.trace or a.output and a.headless and not a.export_frames,
+                "--trace needs --output and --headless and excludes --export-frames")
+        require(not a.export_frames or a.output and a.headless and (a.steps is None or a.steps >= 6),
+                "--export-frames needs --output, --headless and at least six steps")
+    if n == 1:
+        require(a.transport != "rdma" and not links, "Single-Mac mode needs no links or RDMA")
+        require(a.action != "probe", "A link probe needs a worker")
+        if not a.nodes:
+            print("No eligible direct Thunderbolt ports. Starting on one Mac", file=sys.stderr)
+    job = dict(rank=a.rank if worker else 0, nodes=n, port=a.port,
+               session=a.session if a.session is not None else secrets.randbits(64) or 1,
+               transport="tcp" if a.transport == "auto" else a.transport, size=a.size or 192,
+               steps=600 if a.steps is None else a.steps, verify=a.verify, links=a.links or "",
+               probe=getattr(a, "probe", False))
+    automatic = n > 1 and a.links is None
+    if automatic:
+        report, links, encoded, tickets = arrange(links, survey(links, a.port, a.timeout), a.nodes, a.transport,
+                                                 explicit_links=bool(a.trust or a.loopback))
+        display(report, stream=sys.stderr)
+        require(report["ready"], "No compatible launch. Check fabric discover or explicitly select --nodes 1")
+        job.update(links=encoded, transport=report["transport"])
+    elif a.links is not None and a.transport == "auto":
+        print("Manual map skips peer negotiation. Using TCP. Specify --transport rdma on every rank to require RDMA",
+              file=sys.stderr)
+    check_job(job, links, a.loopback)
+    if automatic:
+        coordinate(job, links, tickets)
+    return job
+
+
+def native_args(job, args):
+    # The protocol has no executable, switches, environment or file path fields.
+    argv = []
+    for key in ("rank", "nodes", "port", "session", "transport", "size", "steps"):
+        argv.extend(("--"+key, str(job[key])))
+    if job["nodes"] > 1:
+        argv.extend(("--links", job["links"]))
+    if job["probe"]:
+        argv.append("--probe")
+    if job["verify"]:
+        argv.append("--verify")
+    if job["rank"] or args.headless:
+        argv.append("--headless")
+    if job["rank"] == 0:
+        if args.interactive:
+            argv.append("--interactive")
+        if args.trace:
+            argv.append("--trace")
+        if args.export_frames:
+            argv.append("--export-frames")
+        if args.scripted:
+            argv.append("--scripted")
+        if args.hz is not None:
+            argv.extend(("--hz", str(args.hz)))
+        if args.checkpoint_every is not None:
+            argv.extend(("--checkpoint-every", str(args.checkpoint_every)))
+        if args.resume:
+            argv.extend(("--resume", str(Path(args.resume).expanduser().absolute())))
+    if args.output:
+        argv.extend(("--output", str(Path(args.output).expanduser().absolute())))
+    return argv
+
+
+def main():
+    a = parser().parse_args()
+    if a.action == "doctor":
+        return doctor(a.show_addresses)
+    require(1025 <= a.port <= MAX_PORT and 1 <= a.timeout <= 3600, "Invalid base port or timeout")
+    single = a.action == "demo" and a.nodes == 1
+    require(not single or not (a.trust or a.loopback), "--nodes 1 excludes link selection")
+    require(a.action != "worker" or a.nodes != 1, "A worker needs at least two nodes")
+    links = [] if single else select_links(a.trust, a.loopback)
+    if a.action == "discover":
+        report, _, _, _ = arrange(links, survey(links, a.port, a.timeout), a.nodes, a.transport,
+                                  a.show_addresses, explicit_links=bool(a.trust or a.loopback))
+        display(report, a.json)
+        if not report["ready"]:
+            raise SystemExit(1)
+        return
+    if a.action == "worker" and a.probe:
+        require(not a.output and not a.verify and a.size in (None, 48) and a.steps in (None, 8),
+                "The link probe requires size 48, steps 8, no output and no --verify")
+        a.size, a.steps = 48, 8
+    require(a.steps is None or 0 <= a.steps <= 5_400_000, "Invalid step count")
+    require(a.session is None or 0 < a.session < (1 << 64), "Session must be a positive UInt64")
+    require(not (a.loopback and a.transport == "rdma"), "Loopback uses TCP")
+    for key in ("output", "resume"):
+        value = getattr(a, key, None)
+        if value is not None:
+            require(value, "Supply a local path")
+            try:
+                setattr(a, key, str(Path(value).expanduser().absolute()))
+            except RuntimeError:
+                raise ValueError("Cannot resolve local path") from None
+    binary = executable()
+    job = plan(a, links)
+    route = topology(job["nodes"], mesh(job["nodes"], job["links"], a.loopback) if job["links"] else {})
+    print(f"Starting topology={route} fluid rank {job['rank']} of {job['nodes']} over {job['transport']}", flush=True)
+    os.execv(binary, [str(binary), *native_args(job, a)])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError) as err:
+        sys.exit(f"fabric: {err}")
+    except KeyboardInterrupt:
+        sys.exit(130)

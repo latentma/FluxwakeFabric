@@ -115,10 +115,16 @@
       <h1 id="title"><img src="assets/fabric.jpg" alt="Fluxwake Fabric — ClusterMemoryBus + MetalCore. Native distributed GPU computing for Apple silicon over Thunderbolt RDMA." width="2816" height="1408" fetchpriority="high"></h1>
       <div class="intro">
         <p class="lead">Move Metal buffers between Macs over TCP or Thunderbolt 5 RDMA. Keep large arrays on the worker GPU and send only the parts that change.</p>
-        <div class="actions"><a class="primary" href="pulse.html">Watch the 60 Hz demo <span aria-hidden="true">↗</span></a><a href="#start">Try it on one Mac</a></div>
+        <div class="actions"><a class="primary" href="lab.html">Run Fluid Lab on 1–4 Macs <span aria-hidden="true">↗</span></a><a href="#start">Try it on one Mac</a></div>
       </div>
+      <p class="study-link"><a href="crossover.html">When does a second Mac help? Compare single, TCP and RDMA ↗</a></p>
       <p class="study-link"><a href="pulse.html">Three Macs, one pressure field · 44.32 → 60.00 FPS with Metal volume ray tracing ↗</a></p>
     </section>
+    <div class="wrap" id="lab">
+      <a href="lab.html"><img width="1920" height="1080" style="width:100%;height:auto;border:1px solid #263a51;border-radius:14px" src="assets/lab-3.jpg" alt="Fluid Lab uses Metal to trace pressure waves moving through three partitions"></a>
+      <p class="fine">Run the open acoustic solver on your Macs. Discover waiting workers, check the cable map and verify each RDMA edge. The unpaced 84.93M-cell solver reached 1.75× on three Macs. One Mac had lower P99 in the 60 Hz offscreen ray-tracing test. Four ranks have loopback coverage only.</p>
+      <p class="links"><a href="lab.html">Explore six frames and measured scaling</a><a href="cables.html">Real discovery map</a><a href="crossover.html">Workload crossover</a></p>
+    </div>
     <div class="wrap" id="pulse">
       <a href="pulse.html" aria-label="Watch Pulse or explore the recorded field in 3D"><img width="880" height="495" loading="lazy" style="width:100%;height:auto;border:1px solid #263a51;border-radius:14px" src="assets/pulse.png" alt="Pulse compares 600 frames on three Macs with 446 on one in the same display interval."></a>
       <p class="fine">Replay of a 10.6-million-cell FP32 simulation. The host rendered each step at 1280 × 720. Three Macs showed 600 updates in ten seconds, covering 2.289 ms of simulated time. Median start-to-display latency was 43.65 ms.</p>

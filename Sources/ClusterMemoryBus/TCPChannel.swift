@@ -37,6 +37,13 @@ public final class TCPChannel: ShardChannel {
     /// The caller must finish local GPU writes before sending and finish all
     /// previous readers before receiving. On error discard the partial result.
     public func transfer(pool: Int, offset: Int = 0, phase: UInt32, sending: Bool) throws -> Double {
+        try slice(pool:pool, offset:offset, length:bytes, phase:phase, sending:sending)
+    }
+
+    /// Negotiate the exact length on both peers. A mismatch retires this channel.
+    public func slice(pool: Int, offset: Int = 0, length: Int, phase: UInt32, sending: Bool) throws -> Double {
+        let bytes = length
+        guard length > 0 && length <= self.bytes else { throw BusError("Invalid TCP slice length") }
         guard !failed else { throw BusError("Retired TCP session") }
         guard owners.indices.contains(pool), offset >= 0, offset <= owners[pool].capacity - bytes
         else { throw BusError("Invalid TCP region") }

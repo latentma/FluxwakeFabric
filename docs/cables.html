@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery map · Fluxwake Fabric</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#62dfcb;--blue:#8ac5ff;--orange:#ffbd80;--lilac:#cab3ff;
+ --soft:#afc0d6;--line:#263b54;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ color:#f5f8fc;background:#080e19}
+body{width:min(93%,1120px);margin:clamp(20px,6vh,76px) auto}
+header,section,li,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+header strong{font-size:1.12rem;letter-spacing:-.035em}
+header strong:before{content:"";display:inline-block;width:13px;height:13px;border:3px solid var(--mint);
+ border-radius:4px;transform:rotate(45deg);margin:0 14px 0 4px;vertical-align:-1px}
+header span,footer,small,figcaption,p{color:var(--soft)}
+header span,footer{font-size:.86rem}
+h1,h2,p,figure,ul{margin:0}
+h1{font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.055em;margin:30px 0 12px}
+h2{font-size:1.1rem;letter-spacing:-.025em}
+section{margin:24px 0;align-items:stretch}
+figure,article{border:1px solid var(--line);border-radius:18px;background:#0b1729}
+figure{width:56%;display:grid;align-content:center;overflow:hidden;padding:10px 0 20px;
+ background:radial-gradient(ellipse at 50% 20%,#13304755,transparent 72%),
+ radial-gradient(circle,#30486699 1px,transparent 1px) 0 0/22px 22px,#091628}
+svg{width:100%;display:block}
+path{fill:none;stroke:currentColor;stroke-width:3}
+path.relay,path.silent{stroke-dasharray:7 6}
+circle{fill:currentColor;stroke:#091628;stroke-width:2}
+rect{stroke-width:1.6}
+.controller{fill:#0e363b;stroke:var(--mint)}
+.worker{fill:#112e4f;stroke:var(--blue)}
+.no{fill:#36251f;stroke:var(--orange);stroke-dasharray:5}
+.bridge{fill:#261d43;stroke:var(--lilac)}
+text{text-anchor:middle;font-size:16px;fill:var(--soft)}
+text.name{font-size:22px;font-weight:650;fill:#f5f8fc}
+text.relay{fill:currentColor;font-weight:600}
+.active{color:var(--mint)}.direct{color:var(--blue)}.relay{color:var(--lilac)}
+.unavailable,.silent{color:var(--orange)}.unknown,.unused{color:var(--soft)}
+figcaption{background:#091628;width:fit-content;margin:auto;text-align:center;padding:5px 10px;
+ font-size:.82rem;border-radius:10px}
+figcaption span{margin:0 4px;white-space:nowrap}
+article{width:44%;padding:20px clamp(12px,2vw,24px)}
+ul{list-style:none;padding:0;margin-top:12px}
+li{border-top:1px solid var(--line);padding:12px 0;gap:4px;font-weight:550}
+li:last-child{padding-bottom:0}li div:last-child{text-align:right}
+small{display:block;font-size:clamp(.73rem,1.28vw,.84rem);font-weight:400}
+b{font-size:.82rem;font-weight:550}
+article p{margin-top:12px;font-size:.93rem}
+aside{border-left:3px solid var(--mint);padding:0 0 0 16px}
+aside strong{color:#fff}
+footer{margin-top:26px;padding-top:15px;border-top:1px solid var(--line)}
+@media(max-width:850px){section{display:grid}figure,article{width:100%}}
+@media(max-width:400px){small{max-width:92px}b{font-size:.75rem}article{padding:12px}}
+</style></head>
+<body><header><strong>Fluxwake Fabric</strong><span>Discovery map &nbsp; / &nbsp; Offline snapshot</span></header>
+<main><h1>Direct routes</h1>
+<p>2 of 2 workers responded &nbsp; · &nbsp; Transport <strong>RDMA</strong> &nbsp; · &nbsp;
+<span class="active">Discovery complete</span></p>
+<section><figure><svg viewBox="0 0 580 304" role="img" aria-label="Fabric discovery map"><title>Discovered links and planned routes</title><path class="direct" d="M290 54L90 250"/><circle class="active" cx="249.5" cy="93.7" r="6"/><circle class="active" cx="130.5" cy="210.3" r="6"/><path class="direct" d="M290 54L490 250"/><circle class="active" cx="330.5" cy="93.7" r="6"/><circle class="active" cx="449.5" cy="210.3" r="6"/><path class="direct" d="M90 250L490 250"/><circle class="active" cx="159.0" cy="250.0" r="6"/><circle class="active" cx="421.0" cy="250.0" r="6"/><g transform="translate(290 54)"><rect class="controller" x="-58" y="-32" width="116" height="64" rx="15"/><text class="name" y="-1">Rank 0</text><text y="20">Controller</text></g><g transform="translate(90 250)"><rect class="worker" x="-58" y="-32" width="116" height="64" rx="15"/><text class="name" y="-1">Rank 1</text><text y="20">Worker</text></g><g transform="translate(490 250)"><rect class="worker" x="-58" y="-32" width="116" height="64" rx="15"/><text class="name" y="-1">Rank 2</text><text y="20">Worker</text></g></svg><figcaption>RDMA <span class="active">● Active</span><span class="unavailable">● Unavailable</span><span>● Unknown</span></figcaption></figure>
+<article><h2>Link endpoints</h2><ul><li><div>Rank 0<small class="active">RDMA active</small></div><b class="direct">Discovered</b><div>Rank 1<small class="active">RDMA active</small></div></li><li><div>Rank 0<small class="active">RDMA active</small></div><b class="direct">Discovered</b><div>Rank 2<small class="active">RDMA active</small></div></li><li><div>Rank 1<small class="active">RDMA active</small></div><b class="direct">Discovered</b><div>Rank 2<small class="active">RDMA active</small></div></li></ul></article></section>
+<aside><p><strong>Discovery only.</strong> RDMA active describes one endpoint.
+Discovery does not test sending or receiving payloads. Run a separate transfer test to verify the data path.</p></aside>
+</main><footer><span>Rank 0 controls the session.</span><span>Addresses and identifiers omitted</span></footer>
+</body></html>

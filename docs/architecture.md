@@ -11,6 +11,8 @@ Fluxwake Fabric is a Swift package for explicit, two-sided transfers between App
 | [ClusterMemoryBus](../Sources/ClusterMemoryBus) | TCP and Thunderbolt channels, transfer ordering, snapshot leases and independent shard assignment |
 | [CVerbsBridge](../Sources/CVerbsBridge) | Discover an active interface, establish an unreliable connected (UC) queue pair, register memory and check completions |
 | [MetalCore](../Sources/MetalCore) | Allocate local shared buffers, stage larger transfers on the GPU and run example compute kernels |
+| [fabric-fluid](../Sources/Fluid) | Update a 3D acoustic field, exchange pressure and velocity halos, trace the volume and verify the global field |
+| [Launcher](../Tools/README.md) | Discover consenting Thunderbolt peers, plan routes and check links |
 | [fabric-offload](../Sources/Offload) | Exercise GPU round trips, stateful updates and independent tiles |
 | [fabric-bench](../Sources/FabricBench) | Compare TCP, the native RDMA implementation and an optional JACCL implementation |
 

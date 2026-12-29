@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Mac vs two Macs · TCP and RDMA crossover | Fluxwake Fabric</title>
+<meta name="description" content="Explore 120 paired single and dual Apple silicon GPU runs. Compare TCP and direct Thunderbolt 5 RDMA across 20 measured combinations of payload and FP32 Metal work.">
+<meta name="theme-color" content="#07101e">
+<link rel="canonical" href="https://latentma.github.io/FluxwakeFabric/crossover.html">
+<meta property="og:title" content="When is a second Mac faster?">
+<meta property="og:image" content="https://latentma.github.io/FluxwakeFabric/assets/fabric.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307101e'/%3E%3Cpath stroke='%2366ebc7' stroke-width='3' d='M6 13v12M11 7v18M16 11v14M21 16v9M26 10v15'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#07101e;--panel:#0d1c2d;--ink:#f2f7ff;--muted:#a9bfd5;--rule:#263b51;--mint:#66ebc7;--orange:#ffb275;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--mint);text-underline-offset:4px}a:hover{color:white}button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+main,header,footer{width:min(1152px,94vw);margin:auto}header,footer,.title,.line,.methods,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{padding:18px 0;border-bottom:1px solid var(--rule)}header a{text-decoration:none;color:var(--ink);font-weight:650}.brand{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:-.6px}
+#lang{font-size:14px;border:1px solid var(--rule);border-radius:22px;background:var(--panel);padding:6px 14px}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,5.6vw,62px);line-height:1.08;letter-spacing:-.055em;margin:10px 0 14px}h2{font-size:22px;letter-spacing:-.033em}html[lang=zh] h1,html[lang=zh] h2{letter-spacing:-.012em}
+.intro{padding:32px 0 24px}.tag,.eyebrow{font:13px/1.45 var(--mono);letter-spacing:.09em;color:var(--mint)}.intro p,.note,.title span,footer,.methods p,#status{color:var(--muted)}.intro p{max-width:850px;font-size:18px}
+.line{margin:10px 0 14px}.legend{font-size:13px;color:var(--muted);gap:9px}.legend i{display:block;width:67px;height:10px;border-radius:2px;background:linear-gradient(to right,var(--a),var(--b))}
+.duo,.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel,.controls{background:var(--panel);border:1px solid var(--rule);padding:17px;border-radius:15px}.title{margin:0 4px 10px}.title span,.note,#status,footer{font-size:14px}
+table{width:100%;border-spacing:4px;table-layout:fixed}th,td{padding:0;text-align:center}th{font-size:14px;font-weight:540;color:#bfd2e7}th:first-child{text-align:left;width:17%}thead th{height:30px}
+.cell{border:0;border-radius:5px;width:100%;padding:0;height:51px;font-size:clamp(14px,1.56vw,20px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cell:hover{box-shadow:inset 0 0 0 2px #fff8}.cell[aria-pressed=true]{outline:2px solid white;outline-offset:0;box-shadow:inset 0 0 0 2px #0c1521}
+.note{margin-top:11px}.controls{margin-top:28px}form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}label{display:block;font-size:13px;color:var(--muted);font-weight:560}
+input,select,.go{height:42px;border:1px solid #38516d;border-radius:8px;background:var(--bg);padding:0 10px;color:var(--ink);font-size:16px}
+input{width:118px}.go{color:#061a1e;font-weight:650;background:var(--mint);border-color:var(--mint);padding:0 16px}.fields{display:flex;gap:6px;margin-top:5px}
+#status{margin:10px 0 17px}#point{border-top:1px solid var(--rule);padding-top:18px;margin:0 0 14px}.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.metric{min-width:0}
+.metric h3{font-size:16px;margin:0 0 3px}.stat{font-size:clamp(20px,3.4vw,32px);font-weight:640;letter-spacing:-.04em}.strip{background:#1d3349;height:8px;border-radius:6px;overflow:hidden;margin:8px 0}.strip i{display:block;height:100%;border-radius:inherit}
+small{font-size:14px;color:var(--muted)}details{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}summary{cursor:pointer;font-weight:560}
+.raw td,.raw th{text-align:right;font-size:14px;height:27px}.raw th:first-child,.raw td:first-child{text-align:left}.raw td{font-family:var(--mono)}
+.methods{align-items:start;margin:32px 0;gap:36px}.methods section{flex:1;min-width:min(330px,100%)}.methods p{margin:10px 0}footer{border-top:1px solid var(--rule);border-bottom:0;padding:20px 0 44px}
+@media(max-width:940px){.duo{grid-template-columns:1fr}.cell{font-size:19px}.panel{padding:12px}}
+@media(max-width:600px){.intro{padding:22px 0 12px}.intro p{font-size:16px}.trio{grid-template-columns:1fr;gap:14px}.stat{font-size:23px}.metric h3{display:inline-block;min-width:108px}.panel{padding:10px 6px}.controls{padding:15px}.cell{font-size:clamp(11px,3.45vw,16px);height:43px;letter-spacing:-.055em}th{font-size:clamp(11px,3.2vw,14px)}table{border-spacing:3px}.raw td,.raw th{font-size:11px}.raw th:first-child{width:15%}.legend i{width:38px}.line{gap:6px}input{width:88px}select{padding:0 6px;font-size:14px}.go{width:100%}.tag{font-size:11px}.fields{flex-wrap:wrap}#lang{font-size:13px}header .brand{font-size:16px}header{gap:5px}header .line{margin:0}}
+</style>
+</head>
+<body>
+<header><a href="index.html" class="brand"><svg width="29" height="28" viewBox="0 0 32 32" stroke="#66ebc7" stroke-width="4" aria-hidden="true"><path d="M2 12v16M9 4v24M16 9v19M23 17v11M30 8v20"/></svg>Fluxwake Fabric</a><div class="line"><a href="https://github.com/latentma/FluxwakeFabric">GitHub ↗</a><button id="lang">中文</button></div></header>
+<main>
+<section class="intro">
+<div class="tag">CROSSOVER &nbsp; / &nbsp; 2 MACS &nbsp; / &nbsp; THUNDERBOLT 5</div>
+<h1 data-zh="加一台 Mac，什么时候更快？">When is a second Mac faster?</h1>
+<p data-zh="同一组 FP32 任务，一台 Mac 全算，或两台各算一半。数字大于 1× 时，双机即使算上数据往返也更快。">One Mac runs every FP32 trajectory, or two Macs split the work evenly. Above 1×, the second Mac saves time even after sending the inputs and returning the results.</p>
+</section>
+<div class="line"><strong data-zh="每条轨迹的 RK4 步数 →">RK4 steps per trajectory →</strong>
+<div class="legend"><span>≤ 0.5×</span><i style="--a:#ffb275;--b:#1e354d"></i><span data-zh="1× 持平">1× parity</span><i style="--a:#1e354d;--b:#59eebd"></i><span>≥ 2×</span></div></div>
+<div class="duo"><section class="panel"><div class="title"><h2>TCP</h2><span>3 / 20 <span data-zh="高于 1×">above 1×</span></span></div>
+<table aria-label="TCP speedup over one Mac"><thead><tr><th scope="col" data-zh="单程">Each way</th>
+<th scope="col">16</th>
+<th scope="col">128</th>
+<th scope="col">512</th>
+<th scope="col">2,048</th>
+<th scope="col">8,192</th>
+</tr></thead><tbody>
+<tr><th scope="row">64 KiB</th>
+<td><button class="cell" data-ix="0" style="background:#2b5e66;color:#ffffff" aria-label="TCP, 64 KiB, 16 steps, 1.1642×" aria-pressed="false">1.16×</button></td>
+<td><button class="cell" data-ix="1" style="background:#ffb275;color:#020810" aria-label="TCP, 64 KiB, 128 steps, 0.4510×" aria-pressed="false">0.45×</button></td>
+<td><button class="cell" data-ix="2" style="background:#c4916b;color:#020810" aria-label="TCP, 64 KiB, 512 steps, 0.5995×" aria-pressed="false">0.60×</button></td>
+<td><button class="cell" data-ix="3" style="background:#8e7361;color:#020810" aria-label="TCP, 64 KiB, 2048 steps, 0.7082×" aria-pressed="false">0.71×</button></td>
+<td><button class="cell" data-ix="4" style="background:#c4916a;color:#020810" aria-label="TCP, 64 KiB, 8192 steps, 0.6005×" aria-pressed="false">0.60×</button></td>
+</tr>
+<tr><th scope="row">1 MiB</th>
+<td><button class="cell" data-ix="5" style="background:#ffb275;color:#020810" aria-label="TCP, 1 MiB, 16 steps, 0.3340×" aria-pressed="false">0.33×</button></td>
+<td><button class="cell" data-ix="6" style="background:#ffb275;color:#020810" aria-label="TCP, 1 MiB, 128 steps, 0.3842×" aria-pressed="false">0.38×</button></td>
+<td><button class="cell" data-ix="7" style="background:#7f6b5e;color:#ffffff" aria-label="TCP, 1 MiB, 512 steps, 0.7419×" aria-pressed="false">0.74×</button></td>
+<td><button class="cell" data-ix="8" style="background:#dd9f6f;color:#020810" aria-label="TCP, 1 MiB, 2048 steps, 0.5554×" aria-pressed="false">0.56×</button></td>
+<td><button class="cell" data-ix="9" style="background:#75665d;color:#ffffff" aria-label="TCP, 1 MiB, 8192 steps, 0.7637×" aria-pressed="false">0.76×</button></td>
+</tr>
+<tr><th scope="row">4 MiB</th>
+<td><button class="cell" data-ix="10" style="background:#ffb275;color:#020810" aria-label="TCP, 4 MiB, 16 steps, 0.2426×" aria-pressed="false">0.24×</button></td>
+<td><button class="cell" data-ix="11" style="background:#ffb275;color:#020810" aria-label="TCP, 4 MiB, 128 steps, 0.4653×" aria-pressed="false">0.47×</button></td>
+<td><button class="cell" data-ix="12" style="background:#f3ac73;color:#020810" aria-label="TCP, 4 MiB, 512 steps, 0.5181×" aria-pressed="false">0.52×</button></td>
+<td><button class="cell" data-ix="13" style="background:#bd8e69;color:#020810" aria-label="TCP, 4 MiB, 2048 steps, 0.6121×" aria-pressed="false">0.61×</button></td>
+<td><button class="cell" data-ix="14" style="background:#357c78;color:#ffffff" aria-label="TCP, 4 MiB, 8192 steps, 1.3034×" aria-pressed="false">1.30×</button></td>
+</tr>
+<tr><th scope="row">16 MiB</th>
+<td><button class="cell" data-ix="15" style="background:#ffb275;color:#020810" aria-label="TCP, 16 MiB, 16 steps, 0.1275×" aria-pressed="false">0.13×</button></td>
+<td><button class="cell" data-ix="16" style="background:#ffb275;color:#020810" aria-label="TCP, 16 MiB, 128 steps, 0.4284×" aria-pressed="false">0.43×</button></td>
+<td><button class="cell" data-ix="17" style="background:#ffb275;color:#020810" aria-label="TCP, 16 MiB, 512 steps, 0.3979×" aria-pressed="false">0.40×</button></td>
+<td><button class="cell" data-ix="18" style="background:#73645c;color:#ffffff" aria-label="TCP, 16 MiB, 2048 steps, 0.7690×" aria-pressed="false">0.77×</button></td>
+<td><button class="cell" data-ix="19" style="background:#347b77;color:#ffffff" aria-label="TCP, 16 MiB, 8192 steps, 1.2983×" aria-pressed="false">1.30×</button></td>
+</tr>
+</tbody></table></section>
+<section class="panel"><div class="title"><h2>Direct RDMA</h2><span>3 / 20 <span data-zh="高于 1×">above 1×</span></span></div>
+<table aria-label="Direct RDMA speedup over one Mac"><thead><tr><th scope="col" data-zh="单程">Each way</th>
+<th scope="col">16</th>
+<th scope="col">128</th>
+<th scope="col">512</th>
+<th scope="col">2,048</th>
+<th scope="col">8,192</th>
+</tr></thead><tbody>
+<tr><th scope="row">64 KiB</th>
+<td><button class="cell" data-ix="0" style="background:#364251;color:#ffffff" aria-label="Direct RDMA, 64 KiB, 16 steps, 0.9294×" aria-pressed="false">0.93×</button></td>
+<td><button class="cell" data-ix="1" style="background:#ffb275;color:#020810" aria-label="Direct RDMA, 64 KiB, 128 steps, 0.3529×" aria-pressed="false">0.35×</button></td>
+<td><button class="cell" data-ix="2" style="background:#ffb275;color:#020810" aria-label="Direct RDMA, 64 KiB, 512 steps, 0.4802×" aria-pressed="false">0.48×</button></td>
+<td><button class="cell" data-ix="3" style="background:#aa8366;color:#020810" aria-label="Direct RDMA, 64 KiB, 2048 steps, 0.6506×" aria-pressed="false">0.65×</button></td>
+<td><button class="cell" data-ix="4" style="background:#e0a16f;color:#020810" aria-label="Direct RDMA, 64 KiB, 8192 steps, 0.5506×" aria-pressed="false">0.55×</button></td>
+</tr>
+<tr><th scope="row">1 MiB</th>
+<td><button class="cell" data-ix="5" style="background:#ffb275;color:#020810" aria-label="Direct RDMA, 1 MiB, 16 steps, 0.4580×" aria-pressed="false">0.46×</button></td>
+<td><button class="cell" data-ix="6" style="background:#ffb275;color:#020810" aria-label="Direct RDMA, 1 MiB, 128 steps, 0.4778×" aria-pressed="false">0.48×</button></td>
+<td><button class="cell" data-ix="7" style="background:#4c4e55;color:#ffffff" aria-label="Direct RDMA, 1 MiB, 512 steps, 0.8692×" aria-pressed="false">0.87×</button></td>
+<td><button class="cell" data-ix="8" style="background:#d99d6e;color:#020810" aria-label="Direct RDMA, 1 MiB, 2048 steps, 0.5615×" aria-pressed="false">0.56×</button></td>
+<td><button class="cell" data-ix="9" style="background:#7b695e;color:#ffffff" aria-label="Direct RDMA, 1 MiB, 8192 steps, 0.7506×" aria-pressed="false">0.75×</button></td>
+</tr>
+<tr><th scope="row">4 MiB</th>
+<td><button class="cell" data-ix="10" style="background:#efa972;color:#020810" aria-label="Direct RDMA, 4 MiB, 16 steps, 0.5253×" aria-pressed="false">0.53×</button></td>
+<td><button class="cell" data-ix="11" style="background:#947662;color:#020810" aria-label="Direct RDMA, 4 MiB, 128 steps, 0.6956×" aria-pressed="false">0.70×</button></td>
+<td><button class="cell" data-ix="12" style="background:#76665d;color:#ffffff" aria-label="Direct RDMA, 4 MiB, 512 steps, 0.7635×" aria-pressed="false">0.76×</button></td>
+<td><button class="cell" data-ix="13" style="background:#6c605b;color:#ffffff" aria-label="Direct RDMA, 4 MiB, 2048 steps, 0.7859×" aria-pressed="false">0.79×</button></td>
+<td><button class="cell" data-ix="14" style="background:#43aa94;color:#020810" aria-label="Direct RDMA, 4 MiB, 8192 steps, 1.5513×" aria-pressed="false">1.55×</button></td>
+</tr>
+<tr><th scope="row">16 MiB</th>
+<td><button class="cell" data-ix="15" style="background:#ffb275;color:#020810" aria-label="Direct RDMA, 16 MiB, 16 steps, 0.2315×" aria-pressed="false">0.23×</button></td>
+<td><button class="cell" data-ix="16" style="background:#8c7261;color:#ffffff" aria-label="Direct RDMA, 16 MiB, 128 steps, 0.7118×" aria-pressed="false">0.71×</button></td>
+<td><button class="cell" data-ix="17" style="background:#b78a68;color:#020810" aria-label="Direct RDMA, 16 MiB, 512 steps, 0.6242×" aria-pressed="false">0.62×</button></td>
+<td><button class="cell" data-ix="18" style="background:#317272;color:#ffffff" aria-label="Direct RDMA, 16 MiB, 2048 steps, 1.2557×" aria-pressed="false">1.26×</button></td>
+<td><button class="cell" data-ix="19" style="background:#3d9587;color:#020810" aria-label="Direct RDMA, 16 MiB, 8192 steps, 1.4310×" aria-pressed="false">1.43×</button></td>
+</tr>
+</tbody></table></section></div>
+<p class="note" data-zh="每格为 6 个配对速度比的中位数。纵轴是交给另一台 Mac 的单程字节数，返回量相同。选任意格子，在下方查看同一任务的三组用时。">Each cell is the median of six paired speedups. Rows show the payload sent to the second Mac, with the same amount returned. Choose a cell to inspect all three timings below.</p>
+<section class="controls" id="inspect">
+<h2 data-zh="查找最近的实测档位">Find a nearby measurement</h2>
+<form id="lookup">
+<div><label for="payload" data-zh="单程传输量">Payload each way</label><div class="fields"><input id="payload" type="number" value="16" min="0.000000001" step="any" required><select id="unit" aria-label="Payload unit"><option value="1024">MiB</option><option value="1">KiB</option></select></div></div>
+<div><label for="amount" data-zh="工作量">Work</label><div class="fields"><input id="amount" type="number" value="2048" min="0.000000001" step="any" required><select id="kind" aria-label="Work unit"><option value="steps" data-zh="RK4 步数">RK4 steps</option><option value="ms" data-zh="单机用时 (ms)">One Mac (ms)</option></select></div></div>
+<button class="go" data-zh="查找实测点">Find nearest</button>
+</form>
+<p id="status" role="status"></p>
+<h2 id="point"></h2>
+<div id="times" class="trio"></div>
+<p class="note" data-zh="条形表示墙钟耗时的中位数，短者更快。上表逐次求比值再取中位数，因此与两根条形的长度之比可能略有差别。">Shorter bars mean less median wall time. The heatmaps take ratios before the median, so the ratio of two bars can differ.</p>
+<details><summary data-zh="查看六次配对及执行顺序">Inspect six paired trials and their execution order</summary>
+<p class="note" data-zh="S 为单机，T 为双机 TCP，R 为双机 RDMA。所有时间均以毫秒为单位。">S is one Mac, T is TCP, R is RDMA. Times are in milliseconds.</p>
+<table class="raw"><thead><tr><th data-zh="顺序">Order</th><th data-zh="单机">Solo</th><th>TCP</th><th>RDMA</th><th>S / T</th><th>S / R</th></tr></thead><tbody id="trials"></tbody></table>
+</details>
+</section>
+<noscript>The full heatmaps above are static. Enable JavaScript to explore individual trials.</noscript>
+<div class="methods">
+<section><h2 data-zh="测量的是什么？">What did the clock include?</h2>
+<p data-zh="一台 M5 Max MacBook Pro 和一台 M5 Max Mac Studio 通过雷雳 5 直连，均为 macOS 27.3.1。主机把一半输入发送给工作机，同时在本机计算另一半。计时从主机编码计算任务之前开始，到本机和远端结果全部就绪才停止。">An M5 Max MacBook Pro and an M5 Max Mac Studio ran macOS 27.3.1 over one direct Thunderbolt 5 link. The host submitted half the work locally and sent half to the worker. Timing started before encoding and ended when both outputs were ready on the host.</p>
+<p data-zh="每个输入和输出各 16 字节，算法是非线性振子的 FP32 四阶龙格–库塔积分，固定步长 1/1024。增加步数会延长模拟时段。连接、注册、预热、生成输入和校验在计时之外。">Each input and output is 16 bytes. The Metal kernel integrates nonlinear oscillators with FP32 RK4 at a fixed step of 1/1024. More steps extend the simulated interval. Timers exclude setup, registration, warmups, input generation and checks.</p>
+</section>
+<section><h2 data-zh="如何解读？">How far do the results travel?</h2>
+<p data-zh="每档预热两次，随后同一输入跑三种路径，六轮覆盖所有执行顺序。两条双机路径的完整结果均逐位对照单机，并对照 CPU 双精度抽样。最大绝对误差为 2.524e-06。">Two warmups preceded six measured trials per cell, covering every execution order. Each trial used identical inputs for all paths. Both complete results matched the single GPU bit for bit. The maximum absolute error across CPU Double spot checks was 2.524e-06.</p>
+<p data-zh="先按传输量，再按工作量，在对数尺度选取最近的实测值。不插值，不外推。六次配对只描述这对设备和这个内核。不同带宽、并发方式和算法都可能改变结果。">The lookup chooses the closest measured payload, then the closest work value by ratio. It never interpolates. These six pairs per cell describe this kernel on this hardware. Link traffic, scheduling and other kernels can change the outcome.</p>
+</section>
+</div>
+</main>
+<footer><a href="https://github.com/latentma/FluxwakeFabric/tree/main/Examples/Crossover" data-zh="运行 Swift 示例">Run the Swift example</a>
+<a href="https://github.com/latentma/FluxwakeFabric/blob/main/Examples/Crossover/data/pairs.csv" data-zh="全部 160 条记录 · CSV">All 160 triples · CSV</a>
+<a href="https://github.com/latentma/FluxwakeFabric/blob/main/Benchmarks/plot_crossover.py" data-zh="复算数据">Recompute the page</a>
+<a href="index.html">Fluxwake Fabric ↗</a></footer>
+<script>
+"use strict";
+const {points,orders}={"points":[{"k":64,"s":16,"ms":[0.521604,0.455417,0.5313545],"speed":[1.1641829239862194,0.9293908142717276],"wins":[4,3],"trials":[[573916,444542,500000],[220375,541708,526375],[668292,602833,628833],[269417,466292,522167],[502083,410750,590791],[541125,443625,536334]]},{"k":64,"s":128,"ms":[0.206,0.455167,0.5827705],"speed":[0.4509990669980775,0.3528543789833277],"wins":[1,1],"trials":[[202125,463417,580916],[214750,485875,584625],[201125,455709,595291],[191250,415750,563333],[209875,445500,586625],[567625,454625,558417]]},{"k":64,"s":512,"ms":[0.323812,0.545167,0.673604],"speed":[0.5994506071299093,0.4801742204596766],"wins":[0,0],"trials":[[332875,547417,641250],[330125,555791,689584],[318791,542917,661917],[313000,517417,681584],[328833,524709,666167],[292917,593250,681041]]},{"k":64,"s":2048,"ms":[0.7534585,1.081187,1.163521],"speed":[0.708199092284809,0.6506490359007138],"wins":[0,0],"trials":[[785583,1091291,1094791],[748875,1071083,1125000],[745834,1047083,1173375],[715250,1015834,1153667],[923458,1096250,1231750],[758042,1114000,1347041]]},{"k":64,"s":8192,"ms":[1.3263125,2.797021,2.5036875],"speed":[0.6005217104233282,0.5505809521785302],"wins":[0,0],"trials":[[1543458,3303708,2941667],[1664041,2782667,3512084],[1695375,2811375,2964542],[1093333,2824625,2065708],[1109167,1439125,1594291],[1108292,1270958,1585041]]},{"k":1024,"s":16,"ms":[0.4730205,1.3665415,1.025771],"speed":[0.33400467456493843,0.45803675392452353],"wins":[0,0],"trials":[[354708,1505791,943625],[636666,1334458,995167],[241459,1289708,1011917],[591333,1352083,1094708],[597209,1381000,1089375],[224125,1382291,1039625]]},{"k":1024,"s":128,"ms":[0.5644375,1.477542,1.1798955],"speed":[0.3842006678456439,0.47781260848123264],"wins":[0,0],"trials":[[564125,1224125,1149917],[581500,1521584,1091583],[564750,1503250,1266333],[561375,1453459,1158541],[565875,1404375,1201250],[545125,1501625,1255000]]},{"k":1024,"s":512,"ms":[1.7064375,2.313521,1.9770005],"speed":[0.7419184280051392,0.8691618489823174],"wins":[0,1],"trials":[[1697709,2829000,1975042],[1714083,2332417,2005792],[1695834,2280875,1978959],[1698792,2294625,1933208],[2714417,2764541,2020833],[1763750,2265042,1907167]]},{"k":1024,"s":2048,"ms":[3.0065005,5.346521,5.113833],"speed":[0.5554410468559884,0.5615157037912417],"wins":[0,0],"trials":[[2487708,5744750,4846375],[2776375,5392792,5580084],[3043459,5300250,5388625],[3008959,5203209,4815750],[3004042,5597542,5381291],[3134209,5237334,4751166]]},{"k":1024,"s":8192,"ms":[6.0430625,8.335167,8.019229],"speed":[0.7637296088357913,0.7506436065082647],"wins":[1,1],"trials":[[10166584,8896084,7541958],[6369125,8075542,8280458],[5715125,7736042,7977708],[5717000,8156500,7808917],[5275083,8619458,8060750],[6950250,8513834,8148500]]},{"k":4096,"s":16,"ms":[0.937208,3.862292,1.82975],"speed":[0.2426398800414998,0.5252685689635965],"wins":[0,0],"trials":[[967875,4378291,1781041],[1013500,3835709,1878459],[379291,4136625,1897250],[714208,3888875,1755708],[906541,3431041,1769125],[1017416,3806208,1890708]]},{"k":4096,"s":128,"ms":[2.2878955,4.870188,3.2151045],"speed":[0.4652636533276915,0.6956326705869809],"wins":[0,1],"trials":[[2807167,4849292,2632916],[2114750,4403792,3181667],[2177042,4891084,3180209],[2244250,4589000,3267250],[2331541,5671792,3248542],[2399416,5328292,3406458]]},{"k":4096,"s":512,"ms":[4.5885415,8.8163125,6.056229],"speed":[0.5180960524469502,0.7635064379799295],"wins":[0,1],"trials":[[3502041,8985417,6156709],[3563250,8834959,6188625],[4082875,8931125,5932875],[5094208,8797666,6072958],[5174583,7683750,6037250],[6728041,8486166,6039500]]},{"k":4096,"s":2048,"ms":[7.3868125,12.369792,9.8258545],"speed":[0.6121131362451618,0.7859347841313236],"wins":[0,0],"trials":[[7324500,11520541,9135583],[7449125,12658917,9672750],[6312875,12215084,9862000],[6953458,11958833,9789709],[9353791,12524500,10643084],[9301708,12526458,10302625]]},{"k":4096,"s":8192,"ms":[23.0329375,17.1795215,14.919271],"speed":[1.3033799003007145,1.551284643568948],"wins":[5,6],"trials":[[23191833,26739833,14120125],[23268708,16544333,15145584],[22874042,17239709,15250167],[21911666,17119334,13990041],[22432083,17992250,14844167],[24297208,16661250,14994375]]},{"k":16384,"s":16,"ms":[1.335542,10.6375625,5.8204795],"speed":[0.12750676559583823,0.23149931503835353],"wins":[0,0],"trials":[[1276917,12748875,5450583],[1350417,14857333,6175375],[1612000,10456375,5911917],[1320667,10261875,6097875],[1388083,10818750,5729042],[1290125,10181708,5640458]]},{"k":16384,"s":128,"ms":[6.578937,16.030917,9.2206875],"speed":[0.4283857214229476,0.7118096793912947],"wins":[0,0],"trials":[[7743958,15429208,9328917],[6532167,15752584,9466834],[6585208,14895334,9484042],[7640416,16494625,9106291],[6572666,18571542,9012625],[3611292,16309250,9112458]]},{"k":16384,"s":512,"ms":[9.079792,23.380854,14.64425],"speed":[0.39791096750744287,0.624200940882373],"wins":[0,0],"trials":[[8433375,21677667,13964000],[8241417,24200541,16145041],[9177584,22561167,14240625],[10669666,24941500,15124250],[8982000,26186708,15047875],[11194708,20021333,13539333]]},{"k":16384,"s":2048,"ms":[22.6042085,27.80775,18.10775],"speed":[0.768977070587662,1.2556846792853589],"wins":[0,6],"trials":[[23667834,36858041,18102875],[20600792,27413417,18213167],[20569959,28202083,17947583],[21540583,27389000,17891416],[23788084,29430041,18141875],[23702125,25089750,18112625]]},{"k":16384,"s":8192,"ms":[85.6636465,65.5896455,59.863],"speed":[1.2983126909630853,1.431041896822848],"wins":[6,6],"trials":[[86143209,73282917,55233417],[85177875,65043708,64838625],[87083917,66135583,64447125],[88396041,63298292,54763708],[85184084,75895500,64835417],[83517416,64889209,55278875]]}],"orders":["str","srt","tsr","trs","rst","rts"]};
+const $=id=>document.getElementById(id);
+const cells=[...document.querySelectorAll(".cell")];
+const translated=[...document.querySelectorAll("[data-zh]")];
+for(const el of translated)el.dataset.en=el.textContent;
+let lang="en";
+const tr=(en,zh)=>lang==="zh"?zh:en;
+const form=$("lookup"),payload=$("payload"),unit=$("unit"),amount=$("amount"),kind=$("kind");
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:4});
+const size=k=>k>=1024?fmt(k/1024)+" MiB":fmt(k)+" KiB";
+const delay=ms=>ms.toFixed(3)+" ms";
+const work=p=>kind.value==="steps"?p.s:p.ms[0];
+const positive=x=>Number.isFinite(x)&&x>0;
+const nearest=(a,val,f)=>a.reduce((best,p)=>
+    Math.abs(Math.log2(f(p))-Math.log2(val))<Math.abs(Math.log2(f(best))-Math.log2(val))?p:best);
+function display(){
+    const k=payload.valueAsNumber*Number(unit.value), w=amount.valueAsNumber;
+    if(!positive(k)||!positive(w))return;
+    const foundK=nearest(points,k,p=>p.k).k;
+    const row=points.filter(p=>p.k===foundK);
+    const p=nearest(row,w,work),ix=points.indexOf(p);
+    const domain=row.map(work),outside=k<points[0].k||k>points[points.length-1].k||
+        w<Math.min(...domain)||w>Math.max(...domain);
+    const exact=k===p.k&&w===work(p);
+    for(const c of cells)c.setAttribute("aria-pressed",String(Number(c.dataset.ix)===ix));
+    $("status").textContent=outside?tr("Outside the tested range. Showing the closest measured case.",
+        "输入超出测试范围，显示最近实测点。"):exact?tr("Exact measured setting.","已匹配实测档位。"):
+        tr("Showing the closest observed case by ratio.","按倍数差距匹配最近实测点，仅展示实测结果。");
+    $("point").textContent=size(p.k)+tr(" each way"," 单程")+"  ·  "+fmt(p.s)+tr(" steps"," 步")+
+        "  ·  "+fmt(p.k*128)+tr(" trajectories"," 条轨迹");
+    $("times").replaceChildren();
+    const labels=[tr("One Mac","单机"),"TCP","Direct RDMA"];
+    const colors=["#a9bfd5","#abbaff","#66ebc7"];
+    p.ms.forEach((v,i)=>{
+        const box=document.createElement("div");box.className="metric";
+        const detail=i===0?tr("One GPU, all trajectories","单个 GPU 计算全部轨迹"):
+            p.speed[i-1].toFixed(3)+"×   ·   "+p.wins[i-1]+tr("/6 faster than solo","/6 次快于单机");
+        box.innerHTML='<h3>'+labels[i]+'</h3><span class="stat">'+delay(v)+'</span>'+
+            '<div class="strip"><i style="width:'+(v/Math.max(...p.ms)*100)+'%;background:'+colors[i]+
+            '"></i></div><small>'+detail+'</small>';
+        $("times").appendChild(box);
+    });
+    $("trials").replaceChildren();
+    p.trials.forEach(([s,t,r],i)=>{
+        const line=$("trials").insertRow();
+        for(const value of [orders[i].toUpperCase(),...[s,t,r].map(ns=>(ns/1e6).toFixed(3)),
+            (s/t).toFixed(3)+"×",(s/r).toFixed(3)+"×"])line.insertCell().textContent=value;
+    });
+}
+function pick(p){
+    unit.value=p.k>=1024?"1024":"1";
+    payload.value=p.k/Number(unit.value);
+    kind.value="steps";amount.value=p.s;display();
+}
+for(const cell of cells)cell.addEventListener("click",()=>pick(points[Number(cell.dataset.ix)]));
+form.addEventListener("submit",event=>{event.preventDefault();display()});
+kind.addEventListener("change",()=>{
+    const active=cells.find(c=>c.getAttribute("aria-pressed")==="true");
+    if(!active)return;
+    const match=points[Number(active.dataset.ix)];
+    amount.value=work(match);display();
+});
+function language(next){
+    lang=next;document.documentElement.lang=lang;
+    for(const el of translated)el.textContent=el.dataset[lang];
+    $("lang").textContent=tr("中文","English");
+    display();
+}
+$("lang").onclick=()=>language(tr("zh","en"));
+const query=new URLSearchParams(location.search);
+if(positive(Number(query.get("kib")))){unit.value="1";payload.value=Number(query.get("kib"))}
+if(positive(Number(query.get("steps"))))amount.value=Number(query.get("steps"));
+if(positive(Number(query.get("ms")))){kind.value="ms";amount.value=Number(query.get("ms"))}
+language(query.get("lang")==="zh"?"zh":"en");
+</script>
+</body>
+</html>

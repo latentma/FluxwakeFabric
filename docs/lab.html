@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluid Lab · Metal ray tracing across 1–4 Macs | Fluxwake Fabric</title>
+<meta name="description" content="Discover Thunderbolt neighbors, verify RDMA links and run a 3D acoustic simulation on one to four Macs. Explore the Metal frames, link topology and measured scaling.">
+<meta property="og:image" content="https://latentma.github.io/FluxwakeFabric/assets/lab-3.jpg">
+<link rel="canonical" href="https://latentma.github.io/FluxwakeFabric/lab.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d16;color:#f2f6fd;font:16px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;--sky:#8cead8;--sub:#b3bfd2;--line:#28344b}main,nav,footer{width:min(1150px,91vw);margin:auto}nav,footer,.line,.actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap}nav,footer{padding:22px 0;justify-content:space-between;font-size:14px}nav strong{color:white;font-size:17px}a{color:var(--sky);text-underline-offset:4px;text-decoration-thickness:1px}nav a{text-decoration:none}h1,h2{letter-spacing:-.042em;margin:12px 0;line-height:1.1;text-wrap:balance}h1{font-size:clamp(44px,5.25vw,72px)}h2{font-size:clamp(28px,3.2vw,45px)}p{margin:13px 0;color:var(--sub);max-width:76ch}.label{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--sky)}section{padding:54px 0;border-top:1px solid var(--line)}button,.go{font-weight:600;font-size:14px;line-height:1.3;font-family:inherit;color:inherit;cursor:pointer;background:#161f30;border:1px solid #36445e;padding:10px 15px;border-radius:9px;text-decoration:none}button[aria-pressed=true],.go{color:#0b1924;background:var(--sky);border-color:var(--sky)}button:hover{border-color:#a3f6e7}a:focus-visible,button:focus-visible{outline:3px solid #f0b2ff;outline-offset:4px}.hero,.split{display:grid;align-items:center;grid-template-columns: .85fr 1.3fr;gap:42px}.split{grid-template-columns:1.15fr 1fr}.hero p{font-size:18px}.actions{margin-top:24px}.line{gap:8px}.frame,#graph{border:1px solid #37425b;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#172032,#101624)}img,svg{display:block;width:100%;height:auto}.measure{padding:14px 18px}.measure input{width:100%;accent-color:var(--sky);margin:12px 0}.measure div{justify-content:space-between;font:13px ui-monospace,monospace}small,figcaption{display:block;font-size:13px;color:var(--sub);margin:8px 0}.chooser{margin:20px 0}#graph{padding:8px 20px}#graph svg{max-height:300px}.tag{font-size:14px;border-left:2px solid #c9b4ff;padding-left:14px}pre{background:#131b2a;border:1px solid var(--line);border-radius:12px;padding:16px;color:#daf6f4;overflow:auto;font-size:13px;line-height:1.8}#stats{display:grid;gap:7px;margin-top:20px}.bar{display:grid;grid-template-columns:120px 1fr 92px 78px;align-items:center;gap:15px;font-size:14px;font-variant-numeric:tabular-nums}.bar i{display:block;background:#a6b9df;height:13px;border-radius:3px}.bar.r i{background:var(--sky)}.bar.t i{background:#b3a1ff}.bar b{text-align:right}.bar span:last-child{text-align:right;color:#c5ccdb}.cap{color:var(--sub);font-size:12px}.card{margin-top:25px;padding:22px;background:#131b2a;border-radius:14px}.card p:last-child{margin-bottom:0}#example{width:100%;font-size:15px}#info{min-height:52px}footer{border-top:1px solid var(--line);margin-bottom:28px}html[lang=zh] h1{letter-spacing:-.015em}html[lang=zh] h2{letter-spacing:0}
+@media(max-width:830px){.hero,.split{grid-template-columns:1fr;gap:26px}section{padding:36px 0}h1{font-size:44px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.bar{grid-template-columns:86px 1fr 62px 60px;gap:6px;font-size:12px}.line{row-gap:8px}.hero>*,.split>*{min-width:0}.card{padding:14px}nav .actions{margin:0}button,.go{padding:10px 12px}.measure div{font-size:11px}}
+</style>
+</head>
+<body>
+<nav><a href="./"><strong>Fluxwake</strong> / Fabric</a><div class="line"><a href="crossover.html" data-zh="计算分界图">Crossover</a> · <a href="https://github.com/latentma/FluxwakeFabric">GitHub ↗</a> <button id="lang">中文</button></div></nav>
+<main>
+<section class="hero">
+<div><div class="label">Fluid Lab · Swift + Metal</div>
+<h1 data-zh="多台 Mac，共同推进一片声场">One wave field across Macs.</h1>
+<p data-zh="点击注入压力波，拖动刚性球，看波阵面穿越机器之间的分界。每推进一步，相邻 GPU 都要交换边界。">Inject a pulse and move the sphere. Neighboring GPUs exchange boundaries at each step as the wavefront crosses the grid.</p>
+<div class="actions"><a class="go" href="#run" data-zh="在我的 Mac 上运行">Run it on my Mac</a><a href="#measure" data-zh="看实测数据 ↓">Measured scaling ↓</a></div></div>
+<div><div class="frame"><img src="assets/lab-3.jpg" alt="Three partitions of the ray-traced acoustic field" width="1920" height="1080" id="shot">
+<div class="measure"><div class="line"><output id="step" for="time">120 / 300</output><span>3 MACS · RDMA · 1080P</span></div>
+<input type="range" min="1" max="6" value="3" id="time" aria-label="Captured step"></div></div>
+<small data-zh="拖动查看六帧真实 Metal 离屏输出。交互求解器在本地 Mac 上运行。">Scrub six actual offscreen Metal captures. The interactive solver runs on your Mac.</small></div>
+</section>
+<section class="split" id="run"><div><div class="label">01 · Connections</div>
+<h2 data-zh="你有几台 Mac？">How many Macs?</h2>
+<p data-zh="选择接线示意。主机必须直连每台工作机。相邻工作机缺少直连线时，主机转发边界。">Choose a wiring example. Connect every worker to the controller. Missing links between neighbors use the controller as a relay.</p>
+<div class="line chooser" id="machines"><button>1</button><button>2</button><button aria-pressed="true">3</button><button>4</button><button id="relay" aria-pressed="false" data-zh="仅星形">Star only</button></div>
+<div id="graph"></div><p class="tag" id="info" aria-live="polite"></p>
+<a href="cables.html" data-zh="打开三机实测发现图 ↗">Open a real discovery report ↗</a></div>
+<div><div class="label" data-zh="每台 Mac 安装一次">Install on each Mac</div>
+<pre>git clone https://github.com/latentma/FluxwakeFabric.git
+cd FluxwakeFabric
+bash Tools/install.sh
+export PATH="$HOME/.local/bin:$PATH"
+fluxwake-fabric doctor</pre>
+<div id="workers"><div class="label" data-zh="逐台启动工作机">On each worker</div><pre>fluxwake-fabric worker --steps 0</pre></div>
+<div class="label" data-zh="在主机上">On the controller</div><pre id="cmd"></pre>
+<small data-zh="需要 macOS 26.2+、Apple 芯片、匹配的 Xcode SDK 与 Python 3.9+。只在可信雷电网络上运行。自动发现需要已配置 IPv4 且正在等待的 Fabric 工作机。">Use macOS 26.2+, Apple silicon, a matching Xcode SDK and Python 3.9+. Use trusted Thunderbolt links with IPv4 and listening Fabric workers.</small>
+<div class="actions"><a href="https://github.com/latentma/FluxwakeFabric/blob/main/Tools/README.md" data-zh="安装与连接排查">Setup and troubleshooting</a><a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/fluid.md" data-zh="算法与校验">Numerical checks</a></div></div>
+</section>
+<section id="measure"><div class="label">02 · M5 Max / 360 steps</div>
+<h2 data-zh="分出去，何时更快？">When does sharing a grid pay off?</h2>
+<p data-zh="保持同一个 FP32 网格。每组包含输入同步、两轮边界交换、声场更新和预览合并。未计入显示和运行后的全量校验。">Each run includes input synchronization, two halo phases, FP32 field updates and preview assembly. Display and post-run verification are outside the timer.</p>
+<div class="line chooser" id="sizes"><button>192 × 192 × 288</button><button>288 × 288 × 432</button><button aria-pressed="true">384 × 384 × 576</button></div>
+<div class="card"><div class="bar cap"><span>Macs</span><span data-zh="每秒更新次数">Updates / s</span><b data-zh="更新率">Rate</b><b>P99 ms</b></div><div id="stats"></div><p id="example" aria-live="polite"></p></div>
+<p data-zh="每种配置一个 360 步窗口，全部 15 组最终状态与单机复算逐字节一致。四台仅做进程级协议测试，暂无四机实测速率。">One 360-step window per configuration. All 15 final states matched an unsplit replay byte for byte. Four ranks have protocol coverage only. No four-Mac rate has been measured.</p>
+<p class="tag" data-zh="同一大网格在 60 Hz 下逐步执行 1080p 离屏光追，单机 P99 为 13.45 ms，三机 RDMA 为 15.94 ms。两个窗口分别有 2 帧和 3 帧超过预算。">At 60 Hz with 1080p offscreen tracing, the largest grid took 13.45 ms at P99 locally and 15.94 ms on three Macs. Two and three frames respectively exceeded the budget.</p>
+<div class="actions"><a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/fluid-results.md" data-zh="查看全部 5,400 步数据">All 5,400 step times</a><a href="crossover.html" data-zh="独立任务的计算分界图">Explore independent tasks</a></div>
+</section>
+</main><footer><a href="./">Fluxwake Fabric</a><a href="pulse.html" data-zh="另一个实验 · Pulse 录像">Separate experiment · Pulse recording</a></footer>
+<script src="lab.js"></script></body></html>

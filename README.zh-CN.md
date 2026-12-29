@@ -6,6 +6,16 @@
 
 [English](README.md) · [并行方式图解](docs/parallelism.zh-CN.md) · [MLS-MPM](docs/mpm.md) · [大缓冲传输](docs/large-transfers.md) · [基准与原始数据](Benchmarks/README.md) · [历史应用实测](docs/applications.md) · [示例](docs/workloads.md) · [MIT](LICENSE)
 
+## [Fluid Lab · 用 1 到 4 台 Mac 共同求解三维声场](https://latentma.github.io/FluxwakeFabric/lab.html#zh)
+
+[![查看三机声场的六帧 Metal 体积光追输出](docs/assets/lab-3.jpg)](https://latentma.github.io/FluxwakeFabric/lab.html#zh)
+
+**当前 main 分支提供完整示例。** 每台机器运行 `bash Tools/install.sh`，再执行 `export PATH="$HOME/.local/bin:$PATH"`。可信直连的工作机分别运行 `fluxwake-fabric worker`，主机运行 `fluxwake-fabric discover` 和 `fluxwake-fabric demo fluid`。程序自动检查雷电 IPv4 端口和两端 RDMA 能力。点击注入压力波，拖动刚性球，空格暂停。单机体验加 `--nodes 1`。使用 `probe` 可以真正双向收发校验，每次探测或运行后需要重新启动工作机。
+
+**8,493 万格**不限制求解频率时，单机每秒更新 **101.07** 次，三机 RDMA 为 **177.02** 次。小网格单机更快。相同大网格改为每秒推进 60 步、逐步执行 1080p 离屏体积光追后，单机 P99 为 **13.45 ms**，三机为 **15.94 ms**。实机最多测到三台，四节点已通过 TCP 多进程回环。
+
+[安装与复现](docs/fluid.md) · [自动发现与中继](Tools/README.md) · [15 组实测](docs/fluid-results.md) · [真实接线图](https://latentma.github.io/FluxwakeFabric/cables.html) · [TCP、RDMA、单机分界图](https://latentma.github.io/FluxwakeFabric/crossover.html?lang=zh)
+
 ## [Pulse · 三台 Mac 实时求解，主机做体积光追](https://latentma.github.io/FluxwakeFabric/pulse.html#zh)
 
 同样的 **1,062 万网格**，单机带光追 **44.32 FPS**，三机带光追 **60.00 FPS**，实际帧间隔 P99 从 33.33 ms 到 16.67 ms。主机和两台 Worker 每步交换两轮边界，主机根据同一时刻的三维压力样本追踪体积光、阴影和地面反射。

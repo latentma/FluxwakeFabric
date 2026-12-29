@@ -6,6 +6,16 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Parallelism](docs/parallelism.md) · [MLS-MPM](docs/mpm.md) · [GiB transfers](docs/large-transfers.md) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
 
+## [Fluid Lab · Run one acoustic field on 1–4 Macs](https://latentma.github.io/FluxwakeFabric/lab.html)
+
+[![Metal pressure waves crossing two partition boundaries](docs/assets/lab-3.jpg)](https://latentma.github.io/FluxwakeFabric/lab.html)
+
+**Available on main.** Click to emit a wave, drag the sphere and see the field cross partitions. Install the working demo on each Mac with `bash Tools/install.sh`. Start `fluxwake-fabric worker` on each trusted peer. Run `fluxwake-fabric discover` and `fluxwake-fabric demo fluid` on the controller. Use `--nodes 1` for a solo run. Discovery finds listening peers on active Thunderbolt IPv4 links. A separate `probe` exercises both directions on each connection.
+
+At **84.93 million cells**, three Macs reached **177.02 updates/s** against **101.07/s** locally in the unpaced solver test. The small grid ran faster locally. With a 60 Hz clock and per-step 1080p volume tracing, the largest grid had a **15.94 ms** three-Mac P99 against **13.45 ms** locally. Those are offscreen completion times. Four ranks have TCP loopback coverage. Measurements cover up to three physical Macs.
+
+[Install and run](docs/fluid.md) · [Discovery and relay](Tools/README.md) · [All 15 configurations](docs/fluid-results.md) · [Link map](https://latentma.github.io/FluxwakeFabric/cables.html) · [TCP vs RDMA by workload](https://latentma.github.io/FluxwakeFabric/crossover.html)
+
 ## [Pulse · Three Macs solve one field and the host traces the light](https://latentma.github.io/FluxwakeFabric/pulse.html)
 
 **44.32 → 60.00 FPS** at the same 10.6 million cells and ray settings. P99 frame spacing fell from 33.33 to 16.67 ms. Each GPU exchanges boundaries with its two neighbors twice per solver step. The host traces volume rays, shadows and a floor reflection through same-step pressure samples.

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added the independent Fluid Lab solver, interactive volume ray tracer, restartable snapshots and full-field replay.
+- Added one-shot Thunderbolt discovery, an offline cable map, link probes and optional forwarding for one to four ranks. Physical measurements cover up to three Macs.
+- Added a 15-configuration acoustic comparison and a paired TCP and RDMA workload explorer.
+
 - Added the Pulse recorded volume viewer, native timing traces, larger CFD grids and a game display study.
 - Added the runnable three-Mac parameter sweep and its raw measurements.
 

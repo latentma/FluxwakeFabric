@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1056" role="img" aria-labelledby="title desc">
+  <title id="title">Headless 3D acoustic solver on one, two and three Macs</title>
+  <desc id="desc">Each group compares throughput with one Mac at the same grid size. A vertical line marks equal speed. The table includes full updates per second, 99th percentile step time in milliseconds and steps longer than one 60 Hz period.</desc>
+  <rect width="1080" height="1056" rx="26" fill="#071422" />
+  <g font-family="Helvetica Neue,Arial,sans-serif">
+    <text x="36" y="56" fill="#f1f7ff" font-size="37" text-anchor="start" font-weight="bold">Coupled 3D acoustics</text>
+    <text x="1044" y="53" fill="#5af2bc" font-size="19" text-anchor="end" font-weight="bold">HEADLESS   /   METAL FP32</text>
+    <text x="36" y="94" fill="#adc4dc" font-size="22" text-anchor="start">Each row covers 360 steps. Bars compare update rate against one Mac on the same grid.</text>
+    <path d="M36 120H1044" fill="none" stroke="#2c425a" />
+    <text x="36" y="158" fill="#f1f7ff" font-size="24" text-anchor="start" font-weight="bold">192 × 192 × 288</text>
+    <text x="242" y="158" fill="#adc4dc" font-size="20" text-anchor="start">10,616,832 cells</text>
+    <text x="653" y="158" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">Ratio</text>
+    <text x="792" y="158" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">Updates/s</text>
+    <text x="908" y="158" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">P99 ms</text>
+    <text x="1044" y="158" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">&gt;1/60 s</text>
+    <text x="226" y="188" fill="#adc4dc" font-size="17" text-anchor="middle">0×</text>
+    <text x="394" y="188" fill="#adc4dc" font-size="17" text-anchor="middle">1×</text>
+    <text x="562" y="188" fill="#adc4dc" font-size="17" text-anchor="middle">2×</text>
+    <text x="36" y="220" fill="#d7e7fc" font-size="21" text-anchor="start" font-weight="bold">1 Mac</text>
+    <rect x="226" y="205" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="205" width="168.000" height="16" rx="4" fill="#d7e7fc" />
+    <text x="653" y="220" fill="#d7e7fc" font-size="22" text-anchor="end" font-weight="bold">1.00×</text>
+    <text x="792" y="220" fill="#f1f7ff" font-size="22" text-anchor="end">585.65</text>
+    <text x="908" y="220" fill="#f1f7ff" font-size="22" text-anchor="end">5.20</text>
+    <text x="1044" y="220" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <text x="36" y="259" fill="#afbaff" font-size="21" text-anchor="start" font-weight="bold">2 Macs · TCP</text>
+    <rect x="226" y="244" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="244" width="56.978" height="16" rx="4" fill="#afbaff" />
+    <text x="653" y="259" fill="#afbaff" font-size="22" text-anchor="end" font-weight="bold">0.34×</text>
+    <text x="792" y="259" fill="#f1f7ff" font-size="22" text-anchor="end">198.63</text>
+    <text x="908" y="259" fill="#f1f7ff" font-size="22" text-anchor="end">6.50</text>
+    <text x="1044" y="259" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <text x="36" y="298" fill="#5af2bc" font-size="21" text-anchor="start" font-weight="bold">2 Macs · RDMA</text>
+    <rect x="226" y="283" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="283" width="111.469" height="16" rx="4" fill="#5af2bc" />
+    <text x="653" y="298" fill="#5af2bc" font-size="22" text-anchor="end" font-weight="bold">0.66×</text>
+    <text x="792" y="298" fill="#f1f7ff" font-size="22" text-anchor="end">388.58</text>
+    <text x="908" y="298" fill="#f1f7ff" font-size="22" text-anchor="end">4.75</text>
+    <text x="1044" y="298" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <text x="36" y="337" fill="#afbaff" font-size="21" text-anchor="start" font-weight="bold">3 Macs · TCP</text>
+    <rect x="226" y="322" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="322" width="76.330" height="16" rx="4" fill="#afbaff" />
+    <text x="653" y="337" fill="#afbaff" font-size="22" text-anchor="end" font-weight="bold">0.45×</text>
+    <text x="792" y="337" fill="#f1f7ff" font-size="22" text-anchor="end">266.09</text>
+    <text x="908" y="337" fill="#f1f7ff" font-size="22" text-anchor="end">5.28</text>
+    <text x="1044" y="337" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <text x="36" y="376" fill="#5af2bc" font-size="21" text-anchor="start" font-weight="bold">3 Macs · RDMA</text>
+    <rect x="226" y="361" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="361" width="91.365" height="16" rx="4" fill="#5af2bc" />
+    <text x="653" y="376" fill="#5af2bc" font-size="22" text-anchor="end" font-weight="bold">0.54×</text>
+    <text x="792" y="376" fill="#f1f7ff" font-size="22" text-anchor="end">318.50</text>
+    <text x="908" y="376" fill="#f1f7ff" font-size="22" text-anchor="end">4.16</text>
+    <text x="1044" y="376" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <path d="M394 196v190" stroke="#071422" stroke-width="4" />
+    <path d="M394 196v190" fill="none" stroke="#d6ebfc" />
+    <path d="M36 400H1044" fill="none" stroke="#2c425a" />
+    <text x="36" y="438" fill="#f1f7ff" font-size="24" text-anchor="start" font-weight="bold">288 × 288 × 432</text>
+    <text x="242" y="438" fill="#adc4dc" font-size="20" text-anchor="start">35,831,808 cells</text>
+    <text x="653" y="438" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">Ratio</text>
+    <text x="792" y="438" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">Updates/s</text>
+    <text x="908" y="438" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">P99 ms</text>
+    <text x="1044" y="438" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">&gt;1/60 s</text>
+    <text x="226" y="468" fill="#adc4dc" font-size="17" text-anchor="middle">0×</text>
+    <text x="394" y="468" fill="#adc4dc" font-size="17" text-anchor="middle">1×</text>
+    <text x="562" y="468" fill="#adc4dc" font-size="17" text-anchor="middle">2×</text>
+    <text x="36" y="500" fill="#d7e7fc" font-size="21" text-anchor="start" font-weight="bold">1 Mac</text>
+    <rect x="226" y="485" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="485" width="168.000" height="16" rx="4" fill="#d7e7fc" />
+    <text x="653" y="500" fill="#d7e7fc" font-size="22" text-anchor="end" font-weight="bold">1.00×</text>
+    <text x="792" y="500" fill="#f1f7ff" font-size="22" text-anchor="end">225.00</text>
+    <text x="908" y="500" fill="#f1f7ff" font-size="22" text-anchor="end">5.48</text>
+    <text x="1044" y="500" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <text x="36" y="539" fill="#afbaff" font-size="21" text-anchor="start" font-weight="bold">2 Macs · TCP</text>
+    <rect x="226" y="524" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="524" width="147.940" height="16" rx="4" fill="#afbaff" />
+    <text x="653" y="539" fill="#afbaff" font-size="22" text-anchor="end" font-weight="bold">0.88×</text>
+    <text x="792" y="539" fill="#f1f7ff" font-size="22" text-anchor="end">198.13</text>
+    <text x="908" y="539" fill="#f1f7ff" font-size="22" text-anchor="end">7.08</text>
+    <text x="1044" y="539" fill="#ffb777" font-size="22" text-anchor="end">1</text>
+    <text x="36" y="578" fill="#5af2bc" font-size="21" text-anchor="start" font-weight="bold">2 Macs · RDMA</text>
+    <rect x="226" y="563" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="563" width="159.058" height="16" rx="4" fill="#5af2bc" />
+    <text x="653" y="578" fill="#5af2bc" font-size="22" text-anchor="end" font-weight="bold">0.95×</text>
+    <text x="792" y="578" fill="#f1f7ff" font-size="22" text-anchor="end">213.02</text>
+    <text x="908" y="578" fill="#f1f7ff" font-size="22" text-anchor="end">7.30</text>
+    <text x="1044" y="578" fill="#ffb777" font-size="22" text-anchor="end">1</text>
+    <text x="36" y="617" fill="#afbaff" font-size="21" text-anchor="start" font-weight="bold">3 Macs · TCP</text>
+    <rect x="226" y="602" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="602" width="210.180" height="16" rx="4" fill="#afbaff" />
+    <text x="653" y="617" fill="#afbaff" font-size="22" text-anchor="end" font-weight="bold">1.25×</text>
+    <text x="792" y="617" fill="#f1f7ff" font-size="22" text-anchor="end">281.49</text>
+    <text x="908" y="617" fill="#f1f7ff" font-size="22" text-anchor="end">5.82</text>
+    <text x="1044" y="617" fill="#ffb777" font-size="22" text-anchor="end">1</text>
+    <text x="36" y="656" fill="#5af2bc" font-size="21" text-anchor="start" font-weight="bold">3 Macs · RDMA</text>
+    <rect x="226" y="641" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="641" width="232.266" height="16" rx="4" fill="#5af2bc" />
+    <text x="653" y="656" fill="#5af2bc" font-size="22" text-anchor="end" font-weight="bold">1.38×</text>
+    <text x="792" y="656" fill="#f1f7ff" font-size="22" text-anchor="end">311.07</text>
+    <text x="908" y="656" fill="#f1f7ff" font-size="22" text-anchor="end">6.14</text>
+    <text x="1044" y="656" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <path d="M394 476v190" stroke="#071422" stroke-width="4" />
+    <path d="M394 476v190" fill="none" stroke="#d6ebfc" />
+    <path d="M36 680H1044" fill="none" stroke="#2c425a" />
+    <text x="36" y="718" fill="#f1f7ff" font-size="24" text-anchor="start" font-weight="bold">384 × 384 × 576</text>
+    <text x="242" y="718" fill="#adc4dc" font-size="20" text-anchor="start">84,934,656 cells</text>
+    <text x="653" y="718" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">Ratio</text>
+    <text x="792" y="718" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">Updates/s</text>
+    <text x="908" y="718" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">P99 ms</text>
+    <text x="1044" y="718" fill="#adc4dc" font-size="19" text-anchor="end" font-weight="bold">&gt;1/60 s</text>
+    <text x="226" y="748" fill="#adc4dc" font-size="17" text-anchor="middle">0×</text>
+    <text x="394" y="748" fill="#adc4dc" font-size="17" text-anchor="middle">1×</text>
+    <text x="562" y="748" fill="#adc4dc" font-size="17" text-anchor="middle">2×</text>
+    <text x="36" y="780" fill="#d7e7fc" font-size="21" text-anchor="start" font-weight="bold">1 Mac</text>
+    <rect x="226" y="765" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="765" width="168.000" height="16" rx="4" fill="#d7e7fc" />
+    <text x="653" y="780" fill="#d7e7fc" font-size="22" text-anchor="end" font-weight="bold">1.00×</text>
+    <text x="792" y="780" fill="#f1f7ff" font-size="22" text-anchor="end">101.07</text>
+    <text x="908" y="780" fill="#f1f7ff" font-size="22" text-anchor="end">10.92</text>
+    <text x="1044" y="780" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <text x="36" y="819" fill="#afbaff" font-size="21" text-anchor="start" font-weight="bold">2 Macs · TCP</text>
+    <rect x="226" y="804" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="804" width="129.365" height="16" rx="4" fill="#afbaff" />
+    <text x="653" y="819" fill="#afbaff" font-size="22" text-anchor="end" font-weight="bold">0.77×</text>
+    <text x="792" y="819" fill="#f1f7ff" font-size="22" text-anchor="end">77.82</text>
+    <text x="908" y="819" fill="#f1f7ff" font-size="22" text-anchor="end">16.58</text>
+    <text x="1044" y="819" fill="#ffb777" font-size="22" text-anchor="end">2</text>
+    <text x="36" y="858" fill="#5af2bc" font-size="21" text-anchor="start" font-weight="bold">2 Macs · RDMA</text>
+    <rect x="226" y="843" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="843" width="199.102" height="16" rx="4" fill="#5af2bc" />
+    <text x="653" y="858" fill="#5af2bc" font-size="22" text-anchor="end" font-weight="bold">1.19×</text>
+    <text x="792" y="858" fill="#f1f7ff" font-size="22" text-anchor="end">119.78</text>
+    <text x="908" y="858" fill="#f1f7ff" font-size="22" text-anchor="end">9.75</text>
+    <text x="1044" y="858" fill="#ffb777" font-size="22" text-anchor="end">1</text>
+    <text x="36" y="897" fill="#afbaff" font-size="21" text-anchor="start" font-weight="bold">3 Macs · TCP</text>
+    <rect x="226" y="882" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="882" width="280.764" height="16" rx="4" fill="#afbaff" />
+    <text x="653" y="897" fill="#afbaff" font-size="22" text-anchor="end" font-weight="bold">1.67×</text>
+    <text x="792" y="897" fill="#f1f7ff" font-size="22" text-anchor="end">168.90</text>
+    <text x="908" y="897" fill="#f1f7ff" font-size="22" text-anchor="end">9.54</text>
+    <text x="1044" y="897" fill="#ffb777" font-size="22" text-anchor="end">1</text>
+    <text x="36" y="936" fill="#5af2bc" font-size="21" text-anchor="start" font-weight="bold">3 Macs · RDMA</text>
+    <rect x="226" y="921" width="336.000" height="16" rx="4" fill="#172b41" />
+    <rect x="226" y="921" width="294.260" height="16" rx="4" fill="#5af2bc" />
+    <text x="653" y="936" fill="#5af2bc" font-size="22" text-anchor="end" font-weight="bold">1.75×</text>
+    <text x="792" y="936" fill="#f1f7ff" font-size="22" text-anchor="end">177.02</text>
+    <text x="908" y="936" fill="#f1f7ff" font-size="22" text-anchor="end">7.46</text>
+    <text x="1044" y="936" fill="#adc4dc" font-size="22" text-anchor="end">0</text>
+    <path d="M394 756v190" stroke="#071422" stroke-width="4" />
+    <path d="M394 756v190" fill="none" stroke="#d6ebfc" />
+    <path d="M36 960H1044" fill="none" stroke="#2c425a" />
+    <text x="36" y="997" fill="#adc4dc" font-size="21" text-anchor="start">The last column counts steps over 1/60 s, including the time to merge the preview.</text>
+    <text x="36" y="1030" fill="#adc4dc" font-size="21" text-anchor="start">No frames were displayed. One run per setting, including the first step.</text>
+  </g>
+</svg>

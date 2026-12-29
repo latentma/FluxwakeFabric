@@ -54,6 +54,24 @@ private func channel(master: Bool, port: UInt16, buffer: TCPTestBuffer, bytes: I
 }
 
 final class TCPTests: XCTestCase {
+    func testExactSliceLengthsOnOneStream() throws {
+        try pair { master, port in
+            let buffer = TCPTestBuffer(96)
+            let link = try channel(master: master, port: port, buffer: buffer, bytes: 64)
+            for (i, size) in [1,63,64,29].enumerated() {
+                let send = master == (i % 2 == 0)
+                memset(buffer.address, 0xa5, 96)
+                if send { memset(buffer.address+11, 0x38, size) }
+                _ = try link.slice(pool: 0, offset: 11, length: size, phase: UInt32(i), sending: send)
+                let p = buffer.address.assumingMemoryBound(to: UInt8.self)
+                XCTAssertEqual(p[10], 0xa5)
+                XCTAssertEqual(p[11+size-1], 0x38)
+                XCTAssertEqual(p[11+size], 0xa5)
+            }
+            XCTAssertThrowsError(try link.slice(pool: 0, length: 65, phase: 4, sending: master))
+        }
+    }
+
     func testRoundTripAndReverseWithOddTail() throws {
         for reverse in [false, true] {
             try pair { master, port in

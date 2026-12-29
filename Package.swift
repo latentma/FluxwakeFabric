@@ -7,6 +7,7 @@ let package = Package(
     products: [
         .library(name: "ClusterMemoryBus", targets: ["ClusterMemoryBus"]),
         .library(name: "MetalCore", targets: ["MetalCore"]),
+        .executable(name: "fabric-fluid", targets: ["Fluid"]),
         .executable(name: "fabric-bench", targets: ["FabricBench"]),
         .executable(name: "fabric-offload", targets: ["Offload"])
     ],
@@ -17,5 +18,7 @@ let package = Package(
                 resources: [.copy("Affine.metal"), .copy("Resident.metal")]),
         .executableTarget(name: "FabricBench", dependencies: ["ClusterMemoryBus", "MetalCore"]),
         .executableTarget(name: "Offload", dependencies: ["ClusterMemoryBus", "MetalCore"]),
-        .testTarget(name: "BusTests", dependencies: ["ClusterMemoryBus", "MetalCore"])
+        .executableTarget(name: "Fluid", dependencies: ["ClusterMemoryBus", "MetalCore"],
+                          resources: [.copy("Wave.metal"), .copy("Optics.metal")]),
+        .testTarget(name: "BusTests", dependencies: ["ClusterMemoryBus", "MetalCore", "Fluid"])
     ])
