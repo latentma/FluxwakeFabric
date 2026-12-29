@@ -1,0 +1,19 @@
+# Fluxwake Fabric releases
+
+## 0.1.0 · 2026-12-29
+
+First experimental SwiftPM release for Apple silicon Macs. The package targets macOS 26.2 and newer. Physical testing used macOS 27.3.1 on two M5 Max Macs.
+
+- **ClusterMemoryBus** provides TCP and native Thunderbolt RDMA channels, exact receive credits, reusable registrations, window acknowledgements, snapshot leases and an independent shard queue.
+- **MetalCore** provides local shared buffers, asynchronous FP32 compute and GPU staging through two fixed slabs.
+- **fabric-offload** demonstrates direct, staged, resident and tile workloads. **fabric-bench** compares TCP, direct RDMA and a pinned, separately built MLX JACCL adapter.
+
+### What the tests cover
+
+Both Macs ran the same Release code on one Thunderbolt 5 link. Across 1,200 measured round trips, JACCL led all four tested paths. For 64 MiB each way through the FP32 kernel, TCP delivered 7.097 GB/s, direct RDMA 7.398 GB/s and JACCL 8.219 GB/s. Read [the methods and data](Benchmarks/README.md) before using those numbers.
+
+### Compatibility and limits
+
+Use a trusted isolated network. There is no built-in encryption or peer authentication. The verbs path uses UC with two-sided Send/Receive. A shared Metal buffer is local to one Mac. Staging adds GPU copies. Keep blocking operations off the render thread. There is no guarantee of seamless recovery after cable loss. The APIs and wire protocol can change between 0.x versions. Run matching versions on both peers.
+
+The [earlier application studies](docs/applications.md) include slower small-grid runs, GPU contention and long frame intervals. The engine, assets, CFD solver and probe renderer are outside this release.

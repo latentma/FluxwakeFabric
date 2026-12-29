@@ -44,7 +44,7 @@ swift test -c release
 "$(swift build -c release --show-bin-path)/fabric-bench" --role worker --transport tcp --workload affine
 ```
 
-主端的 `CMB_RESULT` 应包含 55 次校验和 50 个计时样本。前五次预热也校验。Swift 工程引用方法见[独立消费方](Examples/Consumer/Package.swift)。
+主端的 `CMB_RESULT` 应包含 55 次校验和 50 个计时样本。前五次预热也校验。SwiftPM 依赖可固定为 `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.0")`。产品配置见[独立消费方](Examples/Consumer/Package.swift)和[版本说明](CHANGELOG.md)。
 
 ## 两台 Mac 用雷电直连
 

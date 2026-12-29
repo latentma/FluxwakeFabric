@@ -80,7 +80,7 @@ In an earlier three-Mac FP32 CFD prototype, including initial distribution and f
 
 ## Use the libraries in Swift
 
-Add the package with `.package(url: "https://github.com/latentma/FluxwakeFabric.git", branch: "main")`, then add the two products to your target. Pin a tested revision when reproducing a result.
+Add the package with `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.0")`, then add the two products to your target. See [release notes](CHANGELOG.md) for compatibility and limits.
 
 ```swift
 .product(name: "ClusterMemoryBus", package: "FluxwakeFabric"),
