@@ -1,4 +1,4 @@
-![Fluxwake Fabric，ClusterMemoryBus 与 MetalCore](docs/assets/cover.jpg)
+![Fluxwake Fabric，ClusterMemoryBus 与 MetalCore](docs/assets/fabric.jpg)
 
 # Fluxwake Fabric · 用 Swift 和 Metal 做跨 Mac 计算
 

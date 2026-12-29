@@ -1,10 +1,10 @@
 /* Fluxwake Fabric · static reference and benchmark page */
 :root {
   color-scheme: dark;
-  --page: #030b19;
+  --page: #080e19;
   --panel: #09172b;
   --rule: #23354a;
-  --mint: #80f3c4;
+  --mint: #62dfcb;
   --text: #f5f8fc;
   --body: #bccbdc;
   --muted: #a2b4cb;
@@ -40,24 +40,17 @@ nav a:hover { color: var(--text) }
 .brand { gap: .65rem; font-size: 1.16rem; font-weight: 650; letter-spacing: -.024em; color: var(--text) }
 .brand svg { color: var(--mint); flex-shrink: 0 }
 .brand:hover { text-decoration: none }
-.hero { position: relative; isolation: isolate; padding-block: clamp(4rem, 7vw, 6.6rem) }
-.intro { width: 50% }
-.visual {
-  position: absolute;
-  z-index: -1;
-  width: 54%;
-  max-height: 100%;
-  right: -4%;
-  top: 50%;
-  transform: translateY(-50%);
-  aspect-ratio: 1;
-  background: url("assets/cover.jpg") right center / 200% auto no-repeat;
-  mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 72%, transparent 100%);
+.hero { padding-block: clamp(1rem, 2.5vw, 2rem) 2.4rem }
+.hero h1 { font-size: 1.6rem }
+.hero img { width: 100%; height: auto; display: block; border-radius: 1rem; border: 1px solid var(--rule) }
+.intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.5rem }
+.intro .lead { max-width: 57ch; margin: 0; font-size: clamp(1.02rem, 1.38vw, 1.14rem) }
+.intro .actions { margin: 0; flex-shrink: 0 }
+@media (max-width: 63rem) {
+  .intro { align-items: start; flex-direction: column }
+  .hero img { border-radius: .6rem }
 }
 .eyebrow { color: var(--mint); font: 550 .8rem/1.5 var(--mono); letter-spacing: .115em; text-transform: uppercase; margin: 0 0 1.2rem }
-h1 { font-size: clamp(4.4rem, 8.7vw, 7.25rem); line-height: .94; font-weight: 700; letter-spacing: -.062em }
-.lead { margin-top: 1.6rem; max-width: 41ch; font-size: clamp(1.1rem, 1.59vw, 1.29rem); line-height: 1.55; letter-spacing: -.012em }
 .actions { margin-top: 2rem; flex-wrap: wrap; gap: 1rem 1.6rem; font-size: .98rem }
 .actions a { margin: 0; padding-block: .72rem }
 .primary { padding-inline: 1.15rem; display: flex; gap: .95rem; align-items: center; background: var(--mint); color: var(--page); border-radius: .48rem; font-weight: 650 }
@@ -99,7 +92,6 @@ footer { color: var(--muted); flex-wrap: wrap; padding-block: 1rem 1.7rem }
 footer nav { flex-wrap: wrap }
 @media (max-width: 62rem) {
   .wrap { width: 90% }
-  .visual { right: -3% }
   .split { gap: 2rem 5% }
   .tables { gap: 2.3rem 4% }
   table { font-size: .885rem }
@@ -109,10 +101,6 @@ footer nav { flex-wrap: wrap }
 }
 @media (max-width: 49rem) {
   .intro { width: 100% }
-  .visual { position: relative; z-index: auto; inset: auto; transform: none; width: min(90%, 21rem); margin: 1.3rem auto -.5rem }
-  .hero { display: flex; flex-direction: column-reverse; padding-block: 3.3rem 1.5rem }
-  .lead { max-width: 46ch }
-  h1 { font-size: clamp(3.4rem, 15vw, 5.4rem) }
   nav { gap: 1rem }
   header .local { display: none }
   .libraries, .split, .tables { grid-template-columns: minmax(0, 1fr); gap: 2rem }
@@ -128,7 +116,6 @@ footer nav { flex-wrap: wrap }
   .brand svg { width: 1.5rem }
   header { min-height: 4.3rem; gap: .6rem; font-size: .865rem }
   nav { gap: .85rem }
-  .hero { padding-top: 2.6rem }
   .eyebrow { font-size: .71rem; letter-spacing: .085em }
   .actions { gap: .45rem 1.2rem }
   .links { gap: .6rem 1rem }
@@ -142,5 +129,4 @@ footer nav { flex-wrap: wrap }
 }
 @media (forced-colors: active) {
   .primary { border: 1px solid }
-  .visual { display: none }
 }

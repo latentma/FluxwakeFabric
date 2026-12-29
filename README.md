@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/cover.jpg" alt="Fluxwake Fabric — ClusterMemoryBus and MetalCore" width="100%"></p>
+<p align="center"><img src="docs/assets/fabric.jpg" alt="Fluxwake Fabric — ClusterMemoryBus and MetalCore" width="100%"></p>
 
 # Fluxwake Fabric · ClusterMemoryBus + MetalCore
 
