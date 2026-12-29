@@ -52,7 +52,10 @@ struct Options {
         library = fields["--jaccl-lib"]
         let a = fields["--bind"] ?? "127.0.0.1", b = fields["--host"] ?? "127.0.0.1"
         var ip = in_addr()
-        guard [a,b].allSatisfy({ inet_pton(AF_INET, $0, &ip) == 1 && ip.s_addr != 0 }),
+        let endpoints: [String] = [a, b]
+        guard endpoints.allSatisfy({ address in
+            address.withCString { inet_pton(AF_INET, $0, &ip) == 1 && ip.s_addr != 0 }
+        }),
               wire == "tcp" || (a != b && fields["--host"] != nil && fields["--bind"] != nil)
         else { throw BusError(Self.usage) }
         local = a
