@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluxwake Fabric — Swift and Metal over Thunderbolt RDMA</title>
+  <meta name="description" content="Move Metal buffers between Apple silicon Macs with Swift. Try TCP on one Mac, then compare direct Thunderbolt 5 RDMA and JACCL with reproducible round trips.">
+  <meta name="theme-color" content="#030b19">
+  <link rel="canonical" href="https://latentma.github.io/FluxwakeFabric/">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Project reference for AI assistants">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fluxwake Fabric">
+  <meta property="og:title" content="Fluxwake Fabric — Swift and Metal over Thunderbolt RDMA">
+  <meta property="og:description" content="Move Metal buffers between Apple silicon Macs with Swift. Try TCP on one Mac, then compare direct Thunderbolt 5 RDMA and JACCL with reproducible round trips.">
+  <meta property="og:url" content="https://latentma.github.io/FluxwakeFabric/">
+  <meta property="og:image" content="https://latentma.github.io/FluxwakeFabric/assets/cover.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Fluxwake Fabric — Swift, Metal and Thunderbolt RDMA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fluxwake Fabric — Swift and Metal over Thunderbolt RDMA">
+  <meta name="twitter:description" content="Move Metal buffers between Apple silicon Macs with Swift. Try TCP on one Mac, then compare direct Thunderbolt 5 RDMA and JACCL with reproducible round trips.">
+  <meta name="twitter:image" content="https://latentma.github.io/FluxwakeFabric/assets/cover.jpg">
+  <meta name="twitter:image:alt" content="Fluxwake Fabric — Swift, Metal and Thunderbolt RDMA">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://latentma.github.io/FluxwakeFabric/#package",
+      "name": "Fluxwake Fabric",
+      "alternateName": "FluxwakeFabric",
+      "description": "Swift package for explicit two-sided transfers and Metal workloads across Apple silicon Macs. The library products are ClusterMemoryBus and MetalCore.",
+      "codeRepository": "https://github.com/latentma/FluxwakeFabric",
+      "url": "https://latentma.github.io/FluxwakeFabric/",
+      "programmingLanguage": [
+        "Swift",
+        "C",
+        "Metal Shading Language"
+      ],
+      "runtimePlatform": "macOS 26.2 or newer on Apple silicon",
+      "license": "https://github.com/latentma/FluxwakeFabric/blob/main/LICENSE",
+      "image": "https://latentma.github.io/FluxwakeFabric/assets/cover.jpg",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "subjectOf": "https://github.com/latentma/FluxwakeFabric/blob/main/Benchmarks/README.md"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://latentma.github.io/FluxwakeFabric/#faq",
+      "about": {
+        "@id": "https://latentma.github.io/FluxwakeFabric/#package"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can two Macs use the same Metal pointer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each Mac owns its own allocation. ClusterMemoryBus copies bytes across the link into a buffer on the receiving Mac. Its GPU can then read its local buffer. There is no shared address space across machines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does direct RDMA help?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Direct registration makes the application’s shared Metal buffers available to the Thunderbolt controller without extra CPU payload staging. For transfers beyond the direct registration window, two reusable slabs bound registered payload memory and add local GPU copies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is JACCL required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. JACCL is an optional point-to-point benchmark plugin built from the MLX project. Both JACCL and the native RDMA channel use Thunderbolt RDMA. The measurements here cover send and receive operations. Collectives and model inference need separate tests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does hardware RDMA require?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use two supported Apple silicon Macs running macOS 26.2 or newer, a direct Thunderbolt 5 link and RDMA enabled on both Macs. Verify the active interfaces and IPv4 addresses. Use a trusted network because the channels do not authenticate or encrypt traffic."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="Fluxwake Fabric home">
+      <svg aria-hidden="true" width="31" height="33" viewBox="0 0 32 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="m2 10 14-7 14 7-14 7zM2 17l14 7 14-7M2 24l14 7 14-7"/>
+      </svg>
+      Fluxwake Fabric
+    </a>
+    <nav aria-label="Main">
+      <a class="local" href="#start">Quick start</a>
+      <a class="local" href="#results">Benchmarks</a>
+      <a href="https://github.com/latentma/FluxwakeFabric/blob/main/README.zh-CN.md" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      <a href="https://github.com/latentma/FluxwakeFabric">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="visual" aria-hidden="true"></div>
+      <div class="intro">
+        <p class="eyebrow">Swift package · Apple silicon</p>
+        <h1 id="title">Fluxwake<br>Fabric</h1>
+        <p class="lead">Move Metal buffers between Macs over TCP or Thunderbolt 5 RDMA. Keep large arrays on the worker GPU and send only the parts that change.</p>
+        <div class="actions"><a class="primary" href="#start">Try it on one Mac <span aria-hidden="true">↓</span></a><a href="#results">See measurements</a></div>
+      </div>
+    </section>
+    <div class="wrap libraries">
+      <article>
+        <h2>ClusterMemoryBus</h2>
+        <p>Send and receive with explicit buffer ownership. The RDMA path reuses registered memory, checks message lengths and waits for both peers to drain a window before advancing.</p>
+        <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/architecture.md">Read the protocol <span aria-hidden="true">↗</span></a>
+      </article>
+      <article>
+        <h2>MetalCore</h2>
+        <p>Allocate shared Metal buffers, run local compute kernels and pass completed snapshots to a consumer. Direct registration avoids extra CPU payload staging.</p>
+        <a href="https://github.com/latentma/FluxwakeFabric/tree/main/Sources/MetalCore">Explore the Swift library <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <section id="start" class="wrap band split" aria-labelledby="start-title">
+      <div>
+        <p class="eyebrow">Quick start</p>
+        <h2 id="start-title">One Mac.<br>Two terminals.</h2>
+        <p>Use an Apple silicon Mac running macOS 26.2 or later, with a Swift toolchain and a macOS SDK that includes <code>librdma.tbd</code>. This TCP loopback test needs no second Mac or RDMA setup.</p>
+        <p>Build once. Open both terminals in the cloned directory and run the master and worker commands within 30 seconds of each other.</p>
+        <a href="https://github.com/latentma/FluxwakeFabric/blob/main/README.md">Set up a physical link <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="commands">
+          <div class="command">
+            <div class="command-header"><span>Clone, build and test</span><button type="button" hidden aria-live="polite">Copy</button></div>
+            <pre><code>git clone https://github.com/latentma/FluxwakeFabric.git
+cd FluxwakeFabric
+swift build -c release
+swift test -c release</code></pre>
+          </div>
+          <div class="command">
+            <div class="command-header"><span>Terminal A · master</span><button type="button" hidden aria-live="polite">Copy</button></div>
+            <pre><code>"$(swift build -c release --show-bin-path)/fabric-bench" --role master --transport tcp --workload affine</code></pre>
+          </div>
+          <div class="command">
+            <div class="command-header"><span>Terminal B · worker</span><button type="button" hidden aria-live="polite">Copy</button></div>
+            <pre><code>"$(swift build -c release --show-bin-path)/fabric-bench" --role worker --transport tcp --workload affine</code></pre>
+          </div>
+        <p class="fine">Each process prints <code>CMB_RESULT</code> on success. The master checks every returned FP32 value.</p>
+      </div>
+    </section>
+    <section id="results" class="wrap band" aria-labelledby="results-title">
+      <p class="eyebrow">Benchmark results</p>
+      <h2 id="results-title">Three paths over the same link</h2>
+      <p class="measure">Two M5 Max Macs on Thunderbolt 5. JACCL delivered the highest payload throughput in all four cases. It is an optional point-to-point benchmark plugin. The native RDMA path registers Metal storage directly and uses explicit credits and drain acknowledgements.</p>
+      <div class="tables">
+          <table data-workload="echo" data-bytes="67108864">
+            <caption>64 MiB echo</caption>
+            <thead><tr><th scope="col">Transport</th><th scope="col">GB/s</th><th scope="col">P50 ms</th><th scope="col">P99 ms</th></tr></thead>
+            <tbody>
+              <tr data-transport="tcp"><th scope="row">TCP</th><td>7.924</td><td>16.952</td><td>17.566</td></tr>
+              <tr data-transport="rdma"><th scope="row">Direct RDMA</th><td>8.372</td><td>16.033</td><td>16.295</td></tr>
+              <tr data-transport="jaccl"><th scope="row">JACCL</th><td>9.372</td><td>14.320</td><td>14.333</td></tr>
+            </tbody>
+          </table>
+          <table data-workload="affine" data-bytes="67108864">
+            <caption>64 MiB Metal compute · 2x + 1</caption>
+            <thead><tr><th scope="col">Transport</th><th scope="col">GB/s</th><th scope="col">P50 ms</th><th scope="col">P99 ms</th></tr></thead>
+            <tbody>
+              <tr data-transport="tcp"><th scope="row">TCP</th><td>7.097</td><td>18.997</td><td>19.883</td></tr>
+              <tr data-transport="rdma"><th scope="row">Direct RDMA</th><td>7.398</td><td>18.207</td><td>19.140</td></tr>
+              <tr data-transport="jaccl"><th scope="row">JACCL</th><td>8.219</td><td>16.381</td><td>16.580</td></tr>
+            </tbody>
+          </table>
+          <table data-workload="echo" data-bytes="4096">
+            <caption>4 KiB echo</caption>
+            <thead><tr><th scope="col">Transport</th><th scope="col">GB/s</th><th scope="col">P50 ms</th><th scope="col">P99 ms</th></tr></thead>
+            <tbody>
+              <tr data-transport="tcp"><th scope="row">TCP</th><td>0.018</td><td>0.464</td><td>0.605</td></tr>
+              <tr data-transport="rdma"><th scope="row">Direct RDMA</th><td>0.024</td><td>0.367</td><td>0.450</td></tr>
+              <tr data-transport="jaccl"><th scope="row">JACCL</th><td>0.251</td><td>0.033</td><td>0.036</td></tr>
+            </tbody>
+          </table>
+          <table data-workload="echo" data-bytes="1048576">
+            <caption>1 MiB echo</caption>
+            <thead><tr><th scope="col">Transport</th><th scope="col">GB/s</th><th scope="col">P50 ms</th><th scope="col">P99 ms</th></tr></thead>
+            <tbody>
+              <tr data-transport="tcp"><th scope="row">TCP</th><td>1.688</td><td>1.223</td><td>1.474</td></tr>
+              <tr data-transport="rdma"><th scope="row">Direct RDMA</th><td>3.255</td><td>0.666</td><td>0.724</td></tr>
+              <tr data-transport="jaccl"><th scope="row">JACCL</th><td>7.399</td><td>0.280</td><td>0.313</td></tr>
+            </tbody>
+          </table>
+      </div>
+      <p class="fine">Each row pools 100 measured round trips across forward and reversed test order. Payload size is per direction. Throughput in decimal GB/s counts useful bytes in both directions divided by total round-trip time. P50 and P99 are round-trip times in milliseconds. The timer includes worker computation in the Metal case and excludes input generation and result checks.</p>
+      <p class="links"><a href="https://github.com/latentma/FluxwakeFabric/blob/main/Benchmarks/README.md">Method and reproduction</a><a href="https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/Benchmarks/data/summary.json">Summary JSON</a><a href="https://github.com/latentma/FluxwakeFabric/tree/main/Benchmarks/data">Per-round records</a></p>
+    </section>
+    <section id="applications" class="wrap band split" aria-labelledby="applications-title">
+      <div>
+        <p class="eyebrow">Earlier application tests</p>
+        <h2 id="applications-title">When does more hardware help?</h2>
+        <p>These historical three-Mac experiments used a separate application. The Swift package includes the communication and compute libraries. The original workloads are outside its benchmark suite.</p>
+        <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/applications.md">Application methods and limits <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="questions">
+        <article>
+          <h3>Periodic FP32 fluid simulation</h3>
+          <p>With initial distribution and final collection included, the three-Mac CFD run reached <strong>1.70×</strong> the single-Mac speed on a 192³ grid. On a 64 × 64 × 96 grid, the ratio fell to <strong>0.49×</strong>. The smaller problem ran faster on one Mac.</p>
+          <a href="data/cfd-paired.csv">Paired measurements · CSV</a>
+        </article>
+        <article>
+          <h3>Near and far lighting probes</h3>
+          <p>Two workers updated lighting probes for a raster renderer. The renderer averaged <strong>117.06 FPS</strong> with remote probes off and <strong>117.10 FPS</strong> with them on. P99 frame time was <strong>16.67 ms</strong> in both cases. This test does not establish a frame-rate improvement.</p>
+          <a href="data/probes.json">Frame and update measurements · JSON</a>
+        </article>
+      </div>
+    </section>
+    <section id="faq" class="wrap band split" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Working with<br>two Macs</h2>
+        <p class="links"><a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/faq.md">Full FAQ</a><a href="https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt">Apple TN3205</a></p>
+      </div>
+      <div class="questions">
+        <article><h3>Can two Macs use the same Metal pointer?</h3><p>Each Mac owns its own allocation. ClusterMemoryBus copies bytes across the link into a buffer on the receiving Mac. Its GPU can then read its local buffer. There is no shared address space across machines.</p></article>
+        <article><h3>When does direct RDMA help?</h3><p>Direct registration makes the application’s shared Metal buffers available to the Thunderbolt controller without extra CPU payload staging. For transfers beyond the direct registration window, two reusable slabs bound registered payload memory and add local GPU copies.</p></article>
+        <article><h3>Is JACCL required?</h3><p>No. JACCL is an optional point-to-point benchmark plugin built from the MLX project. Both JACCL and the native RDMA channel use Thunderbolt RDMA. The measurements here cover send and receive operations. Collectives and model inference need separate tests.</p></article>
+        <article><h3>What does hardware RDMA require?</h3><p>Use two supported Apple silicon Macs running macOS 26.2 or newer, a direct Thunderbolt 5 link and RDMA enabled on both Macs. Verify the active interfaces and IPv4 addresses. Use a trusted network because the channels do not authenticate or encrypt traffic.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Fluxwake Fabric</span>
+    <nav aria-label="Resources">
+      <a href="https://github.com/latentma/FluxwakeFabric/blob/main/LICENSE">MIT license</a>
+      <a href="https://github.com/latentma/FluxwakeFabric/blob/main/SECURITY.md">Security</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/latentma/FluxwakeFabric">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
+  <script>
+    // Widths reflect the visible decimal GB/s values on a shared 0–10 scale.
+    document.querySelectorAll('tbody td:first-of-type').forEach((cell) => {
+      const rate = Number(cell.textContent)
+      if (Number.isFinite(rate)) cell.style.setProperty('--rate', Math.min(rate / 10, 1))
+    })
+    if (navigator.clipboard && window.isSecureContext) {
+      document.querySelectorAll('.command').forEach((item) => {
+        const button = item.querySelector('button')
+        const code = item.querySelector('code')
+        button.hidden = false
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent)
+            button.textContent = 'Copied'
+          } catch {
+            button.textContent = 'Copy manually'
+          }
+          setTimeout(() => { button.textContent = 'Copy' }, 2000)
+        })
+      })
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or its benchmark data, cite the repository and the commit you tested."
+title: "Fluxwake Fabric — ClusterMemoryBus and MetalCore"
+authors:
+  - name: "Fluxwake Fabric contributors"
+repository-code: "https://github.com/latentma/FluxwakeFabric"
+license: MIT
+type: software
+keywords:
+  - Swift
+  - Metal
+  - Apple silicon
+  - RDMA
+  - Thunderbolt
+  - distributed computing

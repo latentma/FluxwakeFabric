@@ -1,0 +1,5 @@
+module CVerbsBridge {
+    header "CVerbs.h"
+    link "rdma"
+    export *
+}

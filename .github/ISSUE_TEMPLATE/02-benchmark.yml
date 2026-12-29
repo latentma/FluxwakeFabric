@@ -1,0 +1,50 @@
+name: Benchmark report
+description: Share a reproducible transport or Metal measurement, including regressions.
+title: "[Benchmark] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report complete runs, including failures. Replace network addresses, machine names and private paths in every example.
+  - type: input
+    id: revision
+    attributes:
+      label: Fluxwake Fabric revision and optional JACCL revision
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Hardware, software and topology
+      description: Include chip and memory per peer, macOS, Swift, SDK, build mode, actual route, cable type and competing workloads.
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Sanitized reproduction commands for every peer
+      description: Include message sizes in bytes, transport, staging, warmup, round counts and run order.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: timing
+    attributes:
+      label: What was timed?
+      description: Identify the local clock, start and stop events, byte numerator, units and whether setup, GPU work, validation or copies are included.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Measurements and interpretation
+      description: Include the sample count, latency distribution, throughput, baseline and any failed or excluded runs. Explain any differences in the two paths.
+    validations:
+      required: true
+  - type: textarea
+    id: correctness
+    attributes:
+      label: How did you check the result?
+      description: Include mismatch counts, short-tail checks and any limits on verification.
+    validations:
+      required: true

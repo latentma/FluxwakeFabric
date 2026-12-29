@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a build failure, bad result, disconnect or other unexpected behavior.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security concerns please use SECURITY.md. Replace addresses and machine identifiers with placeholders before posting.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected path
+      options:
+        - Swift package or tools
+        - TCP
+        - Thunderbolt RDMA
+        - Metal compute or staging
+        - JACCL benchmark adapter
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Commit or release
+      placeholder: Short commit hash or tag
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Test environment
+      description: List chip models, macOS, SDK and Swift versions for each peer. Include link type and transport mode where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Smallest reproducer
+      description: Provide steps and commands for both peers where applicable. Use synthetic data and substitute PEER_A and PEER_B for addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior
+      description: Mention how often it happens, the first failing round or phase and any correctness checks that failed.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized diagnostic excerpt
+      description: Include only relevant lines. Remove private paths, addresses, device IDs and tokens.
+      render: text

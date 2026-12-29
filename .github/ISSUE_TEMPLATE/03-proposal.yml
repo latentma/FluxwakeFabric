@@ -1,0 +1,27 @@
+name: Feature or documentation request
+description: Describe a workload, API improvement or missing explanation.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe the current limitation and how it affects your application or first run.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed change
+      description: A short Swift example or a link to a confusing paragraph is useful.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Tradeoffs and compatibility
+      description: Mention any wire changes, added copies, waiting, hardware requirements or alternatives you considered.
+  - type: textarea
+    id: check
+    attributes:
+      label: How could someone verify the improvement?

@@ -1,2 +1,94 @@
-# FluxwakeFabric
-Swift + Metal for distributed GPU computing on Apple silicon Macs. ClusterMemoryBus and MetalCore move shared buffers over Thunderbolt 5 RDMA or TCP. Includes reproducible JACCL benchmarks, CFD scaling and rendering latency studies.
+<p align="center"><img src="docs/assets/cover.jpg" alt="Fluxwake Fabric — ClusterMemoryBus and MetalCore" width="100%"></p>
+
+# Fluxwake Fabric · ClusterMemoryBus + MetalCore
+
+**Move a Metal buffer between Macs, compute on the other GPU, and get the result back.** Fluxwake Fabric is an experimental Swift package for Apple silicon. Use TCP for a first test or register shared Metal buffers directly with macOS Thunderbolt 5 RDMA. The two Macs own separate allocations. You decide which bytes move and when each GPU can reuse them.
+
+[简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
+
+## Should I use this?
+
+| I want to… | Start here |
+| --- | --- |
+| Test peer software on one Mac | Run the TCP loopback below. No RDMA configuration needed. |
+| Receive data in the same allocation a Metal kernel reads | Use direct registration in `ThunderboltChannel` and `SharedPages`. |
+| Stream a matrix larger than the registration window | Use `SlabPool`. Two reusable 12 MiB slots keep registered payload memory bounded. The matrix still needs local storage. |
+| Keep a large state on a worker | Send a patch, compute locally and return only a view. See the [resident and tile examples](docs/workloads.md). |
+| Choose the fastest measured send/receive path | In our pair test **JACCL led all four comparisons**. It is an optional benchmark adapter. Use [upstream JACCL](https://github.com/ml-explore/mlx/tree/main/mlx/distributed/jaccl/lib) for its collective operations. |
+
+Keep strict frame deadlines, authoritative physics and tiny dependent jobs local. A blocking transfer belongs on a dedicated owner thread. Consumers can take the newest complete snapshot with `LatestRing`. This project provides no coherent cross-machine address space, transparent memory expansion, encryption or peer authentication. **Use a trusted private link.**
+
+## First round trip on one Mac
+
+Requirements are macOS 26.2 or newer on Apple silicon, Swift 6, a macOS SDK with `infiniband/verbs.h` and `librdma.tbd`, and Metal for the executables. The default package has no third-party dependencies. These commands build both executables and run CPU tests, including real TCP loopback.
+
+```sh
+git clone https://github.com/latentma/FluxwakeFabric.git
+cd FluxwakeFabric
+swift build -c release
+swift test -c release
+```
+
+In two terminals at the repository root, start the listener first.
+
+```sh
+# Terminal A
+"$(swift build -c release --show-bin-path)/fabric-bench" --role master --transport tcp --workload affine
+
+# Terminal B
+"$(swift build -c release --show-bin-path)/fabric-bench" --role worker --transport tcp --workload affine
+```
+
+The worker applies `y = 2x + 1` in FP32. Find `CMB_RESULT` on the master. A successful default run validates 55 complete returns including five warmups and reports 50 round-trip samples. Loopback measures one host only.
+
+## Two Macs over Thunderbolt 5
+
+Follow [Apple TN3205](https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt) on both Macs. Check `ibv_devices` and active ports. Assign distinct IPv4 addresses to the two ends of the direct link. Set `LOCAL_IP` and `PEER_IP` in each shell to its own address and the other end's address. Build on each Mac. The default listener is the master.
+
+```sh
+# Mac A
+"$(swift build -c release --show-bin-path)/fabric-offload" --role master \
+  --bind "$LOCAL_IP" --host "$PEER_IP" --port 9000 --bytes 67108864 --mode direct
+
+# Mac B
+"$(swift build -c release --show-bin-path)/fabric-offload" --role worker \
+  --bind "$LOCAL_IP" --host "$PEER_IP" --port 9000 --bytes 67108864 --mode direct
+```
+
+Look for `PASS` on both ends and `mismatches=0` on the master. Repeat with `--bytes 402653196 --mode slab` on both Macs to exercise two 192 MiB windows plus 12 bytes on the tested hardware. If the listener needs to move, pass `--reverse` on **both** peers.
+
+## A measured comparison
+
+![64 MiB application payload throughput for TCP, direct RDMA and JACCL](docs/assets/throughput.svg)
+
+Two M5 Max Mac Studios, one direct Thunderbolt 5 cable, 100 timed round trips per cell. Each result below is **effective GB/s** using total bytes sent and returned divided by total elapsed time. The comparison includes each path’s protocol and staging costs.
+
+| Work per trip | TCP | Direct RDMA | JACCL |
+| --- | ---: | ---: | ---: |
+| 4 KiB · Echo | 0.018 | 0.024 | 0.251 |
+| 1 MiB · Echo | 1.688 | 3.255 | 7.399 |
+| 64 MiB · Echo | 7.924 | 8.372 | 9.372 |
+| 64 MiB · Metal FP32 | 7.097 | 7.398 | 8.219 |
+
+All three paths run the same executable and validate every returned FP32 value outside the timer. Raw timings, P50, P99, the pinned JACCL revision and the full protocol are in [Benchmarks](Benchmarks/README.md). These are application measurements on a specific pair. They do not measure model inference or all-reduce.
+
+### What changed in a real application?
+
+In an earlier three-Mac FP32 CFD prototype, including initial distribution and final collection, a 192³ grid ran **1.70×** as fast as one Mac. A 64 × 64 × 96 grid ran at **0.49×**. In a separate raster experiment, offloading two dynamic lighting volumes produced 117.06 FPS off and 117.10 FPS on. Both P99 intervals were 16.67 ms and the longest gaps became more frequent. The data do not establish an FPS improvement.
+
+[See the paired measurements and limits](docs/applications.md). These historical engine experiments explain where to use the libraries. The solver, game, assets and private orchestration are outside this package.
+
+## Use the libraries in Swift
+
+Add the package with `.package(url: "https://github.com/latentma/FluxwakeFabric.git", branch: "main")`, then add the two products to your target. Pin a tested revision when reproducing a result.
+
+```swift
+.product(name: "ClusterMemoryBus", package: "FluxwakeFabric"),
+.product(name: "MetalCore", package: "FluxwakeFabric")
+```
+
+The [standalone consumer](Examples/Consumer) imports both products. Build it with `swift build -c release --package-path Examples/Consumer`. The [architecture guide](docs/architecture.md) explains send/receive ownership, credit, drain acknowledgements and what to do when a peer disconnects.
+
+## Contributing
+
+[Open a reproducible issue](https://github.com/latentma/FluxwakeFabric/issues/new/choose) or read [CONTRIBUTING.md](CONTRIBUTING.md). See [SECURITY.md](SECURITY.md) for private reports and [CITATION.cff](CITATION.cff) for attribution. The package is [MIT licensed](LICENSE). The optional adapter builds separately from [pinned upstream sources](Benchmarks/JACCL/README.md#source-provenance).

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://latentma.github.io/FluxwakeFabric/sitemap.xml

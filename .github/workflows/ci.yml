@@ -1,0 +1,23 @@
+name: Swift
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the SDK and build
+        run: |
+          swift --version
+          xcrun --show-sdk-version
+          test -f "$(xcrun --show-sdk-path)/usr/lib/librdma.tbd"
+          swift build -c release
+          swift build -c release --package-path Examples/Consumer
+      - name: Test framing, loopback, leases and distribution
+        run: swift test -c release
+      - name: Verify published benchmark calculations
+        run: python3 Benchmarks/report.py --check

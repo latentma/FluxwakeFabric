@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 484" role="img" aria-labelledby="title desc">
+<title id="title">64 MiB payload throughput in decimal GB/s</title>
+<desc id="desc">Two M5 Max Macs. Three application paths, one Thunderbolt link. Both tests use a full round trip.</desc>
+<rect width="1120" height="484" rx="24" fill="#071422"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="#eef6ff">
+<text x="44" y="51" font-size="28" font-weight="bold">64 MiB each way</text>
+<text x="1074" y="49" text-anchor="end" font-size="18" fill="#9cb7ca">Effective payload · GB/s · higher is better</text>
+<path d="M44 76H1076 M560 105V412 M44 421H1076" stroke="#263949"/>
+<text x="44" y="126" font-size="23" font-weight="bold">Round trip</text>
+<text x="44" y="176" font-size="20">TCP</text>
+<text x="514" y="176" text-anchor="end" fill="#92b4cd" font-size="21" font-weight="bold">7.924</text>
+<rect x="44" y="190" width="470" height="16" rx="4" fill="#182c3e"/>
+<rect x="44" y="190" width="372.42" height="16" rx="4" fill="#92b4cd"/>
+<text x="44" y="255" font-size="20">Direct RDMA</text>
+<text x="514" y="255" text-anchor="end" fill="#5af2bc" font-size="21" font-weight="bold">8.372</text>
+<rect x="44" y="269" width="470" height="16" rx="4" fill="#182c3e"/>
+<rect x="44" y="269" width="393.48" height="16" rx="4" fill="#5af2bc"/>
+<text x="44" y="334" font-size="20">JACCL</text>
+<text x="514" y="334" text-anchor="end" fill="#ffb777" font-size="21" font-weight="bold">9.372</text>
+<rect x="44" y="348" width="470" height="16" rx="4" fill="#182c3e"/>
+<rect x="44" y="348" width="440.49" height="16" rx="4" fill="#ffb777"/>
+<text x="44" y="392" text-anchor="start" font-size="16" fill="#9cb7ca">0</text>
+<text x="279" y="392" text-anchor="middle" font-size="16" fill="#9cb7ca">5</text>
+<text x="514" y="392" text-anchor="end" font-size="16" fill="#9cb7ca">10</text>
+<text x="594" y="126" font-size="23" font-weight="bold">Round trip + Metal FP32</text>
+<text x="594" y="176" font-size="20">TCP</text>
+<text x="1064" y="176" text-anchor="end" fill="#92b4cd" font-size="21" font-weight="bold">7.097</text>
+<rect x="594" y="190" width="470" height="16" rx="4" fill="#182c3e"/>
+<rect x="594" y="190" width="333.55" height="16" rx="4" fill="#92b4cd"/>
+<text x="594" y="255" font-size="20">Direct RDMA</text>
+<text x="1064" y="255" text-anchor="end" fill="#5af2bc" font-size="21" font-weight="bold">7.398</text>
+<rect x="594" y="269" width="470" height="16" rx="4" fill="#182c3e"/>
+<rect x="594" y="269" width="347.72" height="16" rx="4" fill="#5af2bc"/>
+<text x="594" y="334" font-size="20">JACCL</text>
+<text x="1064" y="334" text-anchor="end" fill="#ffb777" font-size="21" font-weight="bold">8.219</text>
+<rect x="594" y="348" width="470" height="16" rx="4" fill="#182c3e"/>
+<rect x="594" y="348" width="386.27" height="16" rx="4" fill="#ffb777"/>
+<text x="594" y="392" text-anchor="start" font-size="16" fill="#9cb7ca">0</text>
+<text x="829" y="392" text-anchor="middle" font-size="16" fill="#9cb7ca">5</text>
+<text x="1064" y="392" text-anchor="end" font-size="16" fill="#9cb7ca">10</text>
+<text x="44" y="460" font-size="17" fill="#adc5da">2 × M5 Max · Thunderbolt 5 · 100 timed round trips per bar · full result verification</text>
+</g></svg>

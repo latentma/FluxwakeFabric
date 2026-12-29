@@ -1,0 +1,125 @@
+[
+  {
+    "workload": "echo",
+    "bytes": 4096,
+    "transport": "tcp",
+    "count": 100,
+    "p50_ms": 0.464291,
+    "p99_ms": 0.604833,
+    "max_ms": 0.63025,
+    "GBps": 0.01781
+  },
+  {
+    "workload": "echo",
+    "bytes": 4096,
+    "transport": "rdma",
+    "count": 100,
+    "p50_ms": 0.366708,
+    "p99_ms": 0.449708,
+    "max_ms": 0.48825,
+    "GBps": 0.024033
+  },
+  {
+    "workload": "echo",
+    "bytes": 4096,
+    "transport": "jaccl",
+    "count": 100,
+    "p50_ms": 0.033333,
+    "p99_ms": 0.035917,
+    "max_ms": 0.03625,
+    "GBps": 0.251487
+  },
+  {
+    "workload": "echo",
+    "bytes": 1048576,
+    "transport": "tcp",
+    "count": 100,
+    "p50_ms": 1.22325,
+    "p99_ms": 1.474166,
+    "max_ms": 1.560958,
+    "GBps": 1.688006
+  },
+  {
+    "workload": "echo",
+    "bytes": 1048576,
+    "transport": "rdma",
+    "count": 100,
+    "p50_ms": 0.666292,
+    "p99_ms": 0.723583,
+    "max_ms": 0.728208,
+    "GBps": 3.255238
+  },
+  {
+    "workload": "echo",
+    "bytes": 1048576,
+    "transport": "jaccl",
+    "count": 100,
+    "p50_ms": 0.28,
+    "p99_ms": 0.312542,
+    "max_ms": 0.31325,
+    "GBps": 7.399427
+  },
+  {
+    "workload": "echo",
+    "bytes": 67108864,
+    "transport": "tcp",
+    "count": 100,
+    "p50_ms": 16.952125,
+    "p99_ms": 17.566375,
+    "max_ms": 17.63225,
+    "GBps": 7.923779
+  },
+  {
+    "workload": "echo",
+    "bytes": 67108864,
+    "transport": "rdma",
+    "count": 100,
+    "p50_ms": 16.032958,
+    "p99_ms": 16.294708,
+    "max_ms": 16.366875,
+    "GBps": 8.371951
+  },
+  {
+    "workload": "echo",
+    "bytes": 67108864,
+    "transport": "jaccl",
+    "count": 100,
+    "p50_ms": 14.320458,
+    "p99_ms": 14.333417,
+    "max_ms": 14.33625,
+    "GBps": 9.372225
+  },
+  {
+    "workload": "affine",
+    "bytes": 67108864,
+    "transport": "tcp",
+    "count": 100,
+    "p50_ms": 18.997167,
+    "p99_ms": 19.883459,
+    "max_ms": 20.086292,
+    "GBps": 7.096875,
+    "gpu_p50_ms": 1.195625
+  },
+  {
+    "workload": "affine",
+    "bytes": 67108864,
+    "transport": "rdma",
+    "count": 100,
+    "p50_ms": 18.207083,
+    "p99_ms": 19.1395,
+    "max_ms": 19.1755,
+    "GBps": 7.398226,
+    "gpu_p50_ms": 1.255375
+  },
+  {
+    "workload": "affine",
+    "bytes": 67108864,
+    "transport": "jaccl",
+    "count": 100,
+    "p50_ms": 16.380834,
+    "p99_ms": 16.579625,
+    "max_ms": 16.61325,
+    "GBps": 8.218585,
+    "gpu_p50_ms": 1.233875
+  }
+]

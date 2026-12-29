@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Apple RDMA over Thunderbolt setup
+    url: https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt
+    about: Check hardware, Recovery setup, active ports and the verbs API.
+  - name: GitHub private vulnerability reporting
+    url: https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately
+    about: Read SECURITY.md before reporting a security issue. Keep vulnerability details private.

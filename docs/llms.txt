@@ -1,0 +1,36 @@
+# Fluxwake Fabric
+
+> FluxwakeFabric is a Swift package for transferring buffers and running Metal computation between Apple silicon Macs. ClusterMemoryBus provides explicit two-sided TCP and Thunderbolt RDMA channels. MetalCore manages shared Metal buffers and local GPU work. Each machine retains its own address space.
+
+The package targets macOS 26.2 or later. TCP can run on loopback. Hardware RDMA requires compatible Thunderbolt 5 Macs with RDMA enabled. The protocols assume trusted peers. JACCL is an optional point-to-point benchmark adapter, separate from the two Swift products.
+
+## Project and usage
+
+- [Homepage](https://latentma.github.io/FluxwakeFabric/): Start with a one-Mac TCP test.
+- [Source repository](https://github.com/latentma/FluxwakeFabric): Swift package, MIT license, examples and tests.
+- [README](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/README.md): Installation and commands.
+- [简体中文](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/README.zh-CN.md): 中文说明和运行方法。
+- [Architecture](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/architecture.md): Chunking, drain acknowledgements, Metal memory ownership and failure handling.
+- [FAQ](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/faq.md): Requirements and transport selection.
+- [Security](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/SECURITY.md): Trust boundaries and private reporting.
+
+## Measurement sources
+
+- [Benchmark methods](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/Benchmarks/README.md): Compare TCP, direct RDMA and JACCL over the same link.
+- [Summary JSON](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/Benchmarks/data/summary.json): Throughput in decimal GB/s and latency in milliseconds, indexed by transport, payload bytes and workload.
+- [Master measurements](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/Benchmarks/data/master.jsonl): Per-round times in nanoseconds.
+- [Worker measurements](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/Benchmarks/data/worker.jsonl): Worker records and affine GPU times in microseconds.
+- [Recomputation](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/Benchmarks/report.py): Sample validation and aggregation.
+
+Compare round trips at matching sizes and workloads. JACCL had the highest measured payload throughput in this test matrix. Native direct registration avoids extra application-side CPU payload staging. The benchmark does not measure collectives, model inference or sustained application frame rate.
+
+## Historical applications
+
+- [Application studies](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/applications.md): Separate three-Mac runs outside the transport suite.
+- [Paired FP32 CFD results](https://latentma.github.io/FluxwakeFabric/data/cfd-paired.csv): Including distribution and collection, 1.70× single-Mac speed at 192³ and 0.49× at 64 × 64 × 96.
+- [Lighting probe results](https://latentma.github.io/FluxwakeFabric/data/probes.json): 117.06 FPS off and 117.10 FPS on, both with P99 frame time of 16.67 ms. No demonstrated frame-rate gain.
+
+## Optional
+
+- [Apple TN3205](https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt): RDMA hardware and API constraints.
+- [MLX JACCL library](https://github.com/ml-explore/mlx/blob/main/mlx/distributed/jaccl/lib/README.md): Upstream communication library.
