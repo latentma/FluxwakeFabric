@@ -1,6 +1,12 @@
 <p align="center"><img src="docs/assets/fabric.jpg" alt="Fluxwake Fabric — ClusterMemoryBus and MetalCore" width="100%"></p>
 
-# Fluxwake Fabric · ClusterMemoryBus + MetalCore
+# Fluxwake Fabric
+
+**When one Mac can’t run your simulation fast enough, how can the others help?**
+
+Splitting the work across GPUs can save time, but copying the whole simulation between Macs at every step can wipe out the gain.
+
+With Fluxwake Fabric, you can split one simulation across Macs in Swift and Metal. In Fluid Lab, each Mac computes its own region of a sound field. To carry a wave across a boundary, neighbors only need to exchange pressure and velocity along that boundary.
 
 <p align="center">
   <a href="https://github.com/exo-explore/exo#readme">EXO</a> lets multiple Macs run one AI model.<br>
@@ -14,9 +20,11 @@
 
 [Animation source](Tools/illustrate_wave.py) · [Run Fluid Lab on your Macs](https://latentma.github.io/FluxwakeFabric/lab.html) · [Watch a recorded three-Mac run](https://latentma.github.io/FluxwakeFabric/pulse.html)
 
-This CPU illustration models three partitions, one color per Mac. Follow the wave across the white seams. It keeps moving because the neighbors exchange boundary values at every step.
+In this CPU illustration, follow the pulse across the two white seams. Each color marks the region a different Mac computes.
 
-**Move a Metal buffer between Macs, compute on the other GPU, and get the result back.** Fluxwake Fabric is an experimental Swift package for Apple silicon. Use TCP for a first test or register shared Metal buffers directly with macOS Thunderbolt 5 RDMA. The two Macs own separate allocations. You decide which bytes move and when each GPU can reuse them.
+In the [large three-Mac example](docs/compare.md), each Mac holds **432 MiB** of field values and sends **1.125 MiB** of boundary data per step. Previews and control messages are extra. [Measurements](docs/fluid-results.md) show **1.75×** the single-Mac update rate on the large grid. One Mac was faster on the small grid.
+
+Fluxwake Fabric is an experimental Swift package for Apple silicon. **ClusterMemoryBus** moves data over TCP or Thunderbolt 5 RDMA. **MetalCore** manages local shared buffers and GPU work. Each Mac owns its memory. Your application decides which bytes move and when each GPU can reuse a buffer.
 
 [简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Parallelism](docs/parallelism.md) · [MLS-MPM](docs/mpm.md) · [GiB transfers](docs/large-transfers.md) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
 

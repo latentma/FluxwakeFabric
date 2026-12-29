@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fluxwake Fabric — Swift and Metal over Thunderbolt RDMA</title>
-  <meta name="description" content="Move Metal buffers between Apple silicon Macs with Swift. Try TCP on one Mac, then compare direct Thunderbolt 5 RDMA and JACCL with reproducible round trips.">
+  <meta name="description" content="When one Mac can’t keep up, split a simulation across Apple silicon GPUs. Fluxwake Fabric lets Swift and Metal apps exchange selected data over TCP or Thunderbolt RDMA.">
   <meta name="theme-color" content="#030b19">
   <link rel="canonical" href="https://latentma.github.io/FluxwakeFabric/">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Project reference for AI assistants">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fluxwake Fabric">
   <meta property="og:title" content="Fluxwake Fabric — Swift and Metal over Thunderbolt RDMA">
-  <meta property="og:description" content="Move Metal buffers between Apple silicon Macs with Swift. Try TCP on one Mac, then compare direct Thunderbolt 5 RDMA and JACCL with reproducible round trips.">
+  <meta property="og:description" content="When one Mac can’t keep up, split a simulation across Apple silicon GPUs. Fluxwake Fabric lets Swift and Metal apps exchange selected data over TCP or Thunderbolt RDMA.">
   <meta property="og:url" content="https://latentma.github.io/FluxwakeFabric/">
   <meta property="og:image" content="https://latentma.github.io/FluxwakeFabric/assets/fabric.jpg">
   <meta property="og:image:width" content="2816">
@@ -20,10 +20,10 @@
   <meta property="og:image:alt" content="Fluxwake Fabric — Swift, Metal and Thunderbolt RDMA">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Fluxwake Fabric — Swift and Metal over Thunderbolt RDMA">
-  <meta name="twitter:description" content="Move Metal buffers between Apple silicon Macs with Swift. Try TCP on one Mac, then compare direct Thunderbolt 5 RDMA and JACCL with reproducible round trips.">
+  <meta name="twitter:description" content="When one Mac can’t keep up, split a simulation across Apple silicon GPUs. Fluxwake Fabric lets Swift and Metal apps exchange selected data over TCP or Thunderbolt RDMA.">
   <meta name="twitter:image" content="https://latentma.github.io/FluxwakeFabric/assets/fabric.jpg">
   <meta name="twitter:image:alt" content="Fluxwake Fabric — Swift, Metal and Thunderbolt RDMA">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,7 +33,7 @@
       "@id": "https://latentma.github.io/FluxwakeFabric/#package",
       "name": "Fluxwake Fabric",
       "alternateName": "FluxwakeFabric",
-      "description": "Swift package for explicit two-sided transfers and Metal workloads across Apple silicon Macs. The library products are ClusterMemoryBus and MetalCore.",
+      "description": "When one Mac can’t keep up, split a simulation across Apple silicon GPUs. Fluxwake Fabric lets Swift and Metal apps exchange selected data over TCP or Thunderbolt RDMA.",
       "codeRepository": "https://github.com/latentma/FluxwakeFabric",
       "url": "https://latentma.github.io/FluxwakeFabric/",
       "programmingLanguage": [
@@ -113,10 +113,15 @@
   <main id="content">
     <section class="hero wrap" aria-labelledby="title">
       <h1 id="title"><img src="assets/fabric.jpg" alt="Fluxwake Fabric — ClusterMemoryBus + MetalCore. Native distributed GPU computing for Apple silicon over Thunderbolt RDMA." width="2816" height="1408" fetchpriority="high"></h1>
+      <div class="problem">
+        <h2>When one Mac can’t run your simulation fast enough, how can the others help?</h2>
+        <p>Splitting the work across GPUs can save time, but copying the whole simulation between Macs at every step can wipe out the gain.</p>
+        <p>With Fluxwake Fabric, you can split one simulation across Macs in Swift and Metal. In Fluid Lab, each Mac computes its own region of a sound field. To carry a wave across a boundary, neighbors only need to exchange pressure and velocity along that boundary.</p>
+      </div>
       <div class="world">
         <div>
           <p class="tagline"><a href="https://github.com/exo-explore/exo#readme">EXO</a> lets multiple Macs run one AI model.<br><strong>Fluxwake Fabric lets multiple Macs simulate one world.</strong></p>
-          <p>Follow the pulse across the white seams. Each color marks one Mac’s region. Neighbors exchange boundary values at every step.</p>
+          <p>Follow the pulse across the white seams. Each color marks the region a different Mac computes.</p>
           <p class="world-links"><a href="https://github.com/latentma/FluxwakeFabric/blob/main/Tools/illustrate_wave.py">CPU illustration</a> · <a href="pulse.html">Three-Mac recording ↗</a> · <a href="assets/one-world.zh-CN.gif" lang="zh-CN">中文动图</a></p>
         </div>
         <picture>
@@ -125,7 +130,7 @@
         </picture>
       </div>
       <div class="intro">
-        <p class="lead">Move Metal buffers between Macs over TCP or Thunderbolt 5 RDMA. Keep large arrays on the worker GPU and send only the parts that change.</p>
+        <p class="lead">On the large grid, each Mac holds <strong>432 MiB</strong> of field values and sends <strong>1.125 MiB</strong> of boundary data per step. <a href="compare.html">See what crosses the cables ↗</a></p>
         <div class="actions"><a class="primary" href="lab.html">Run Fluid Lab on 1–4 Macs <span aria-hidden="true">↗</span></a><a href="#start">Try it on one Mac</a></div>
       </div>
       <p class="study-link"><a href="compare.html">EXO, MLX, JACCL or Fabric? Four diagrams and a 1–4 Mac traffic calculator ↗</a> · <a href="compare.html#zh" lang="zh-CN">中文图解</a></p>

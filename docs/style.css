@@ -44,6 +44,10 @@ nav a:hover { color: var(--text) }
 .hero h1 { font-size: 1.6rem }
 .study-link { margin: 1.25rem 0 0; font-size: .98rem; line-height: 1.6 }
 .hero img { width: 100%; height: auto; display: block; border-radius: 1rem; border: 1px solid var(--rule) }
+.problem { margin-top: clamp(1.6rem, 3.2vw, 2.6rem) }
+.problem h2 { font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.16; max-width: 40ch; margin-bottom: .8rem }
+.problem p { max-width: 80ch; font-size: clamp(1rem, 1.35vw, 1.13rem) }
+.problem p + p { margin-top: .6rem }
 .world { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 2rem; margin: 2rem 0 }
 .world .tagline { font-size: clamp(1.15rem, 1.9vw, 1.55rem); letter-spacing: -.025em; line-height: 1.35; text-wrap: balance }
 .world strong { color: var(--text) }

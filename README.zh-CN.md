@@ -1,6 +1,12 @@
 ![Fluxwake Fabric，ClusterMemoryBus 与 MetalCore](docs/assets/fabric.jpg)
 
-# Fluxwake Fabric · 用 Swift 和 Metal 做跨 Mac 计算
+# Fluxwake Fabric
+
+**一台 Mac 跑仿真太慢，怎么让手边的几台 Mac 一起算？**
+
+拿模拟声波来说，每台 Mac 都需要邻居刚算出的数据。如果每一步都传输整个声场，传数据花的时间可能比并行计算省下的还多。
+
+用 Fluxwake Fabric，你可以在 Swift 和 Metal 程序里把同一片声场分给几台 Mac。每台只算自己负责的区域，把数据留在本机。相邻两台每步只需交换交界处的压力和速度，声波就能跨过分界，继续传播。
 
 <p align="center">
   <a href="https://github.com/exo-explore/exo#readme">EXO</a> 让多台 Mac 共同运行一个 AI 模型。<br>
@@ -14,9 +20,11 @@
 
 [动图原理与源码](Tools/illustrate_wave.py) · [在自己的 Mac 上运行 Fluid Lab](https://latentma.github.io/FluxwakeFabric/lab.html#zh) · [看三机实测回放](https://latentma.github.io/FluxwakeFabric/pulse.html#zh)
 
-动图用 CPU 模拟三个分区。每种颜色代表一台 Mac 负责的区域，白线标出分界。三台 Mac 每步交换边界值，波就能跨过分界继续传播。
+动图用 CPU 演示三个分区的协作。看中间的波峰越过两条白线，在左右两台 Mac 负责的区域继续传播。
 
-把一台 Mac 的数据传到另一台 Mac 的共享 Metal 缓冲区，由对端 GPU 计算，再取回需要的结果。**ClusterMemoryBus** 负责 TCP、雷电 5 RDMA、分块和结果租约，**MetalCore** 负责本机统一内存、GPU 搬运和异步计算。每台 Mac 独立持有自己的物理内存，跨机传输需要显式收发。
+在[三机直连的大网格示例](docs/compare.zh-CN.md)中，每台 Mac 负责 **432 MiB** 的物理量，每步发出的边界数据合计 **1.125 MiB**。预览和控制消息另计。[实测](docs/fluid-results.md)中，三机在大网格上的求解吞吐达到单机的 **1.75 倍**，小网格则是单机更快。
+
+Fluxwake Fabric 是面向 Apple 芯片 Mac 的实验性 Swift 包。**ClusterMemoryBus** 负责 TCP、雷电 5 RDMA、分块和结果租约，**MetalCore** 负责本机共享缓冲区与 GPU 计算。各台 Mac 的内存相互独立，由应用决定传哪段数据、何时可以复用缓冲区。
 
 [English](README.md) · [并行方式图解](docs/parallelism.zh-CN.md) · [MLS-MPM](docs/mpm.md) · [大缓冲传输](docs/large-transfers.md) · [基准与原始数据](Benchmarks/README.md) · [历史应用实测](docs/applications.md) · [示例](docs/workloads.md) · [MIT](LICENSE)
 
