@@ -48,7 +48,7 @@ fluxwake-fabric doctor</pre>
 <div class="card"><div class="bar cap"><span>Macs</span><span data-zh="每秒更新次数">Updates / s</span><b data-zh="更新率">Rate</b><b>P99 ms</b></div><div id="stats"></div><p id="example" aria-live="polite"></p></div>
 <p data-zh="每种配置一个 360 步窗口，全部 15 组最终状态与单机复算逐字节一致。四台仅做进程级协议测试，暂无四机实测速率。">One 360-step window per configuration. All 15 final states matched an unsplit replay byte for byte. Four ranks have protocol coverage only. No four-Mac rate has been measured.</p>
 <p class="tag" data-zh="同一大网格在 60 Hz 下逐步执行 1080p 离屏光追，单机 P99 为 13.45 ms，三机 RDMA 为 15.94 ms。两个窗口分别有 2 帧和 3 帧超过预算。">At 60 Hz with 1080p offscreen tracing, the largest grid took 13.45 ms at P99 locally and 15.94 ms on three Macs. Two and three frames respectively exceeded the budget.</p>
-<div class="actions"><a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/fluid-results.md" data-zh="查看全部 5,400 步数据">All 5,400 step times</a><a href="crossover.html" data-zh="独立任务的计算分界图">Explore independent tasks</a></div>
+<div class="actions"><a href="soak.html" data-zh="10 分钟逐步光追报告">10-minute trace · 中文</a><a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/fluid-results.md" data-zh="查看全部 5,400 步数据">All 5,400 step times</a><a href="crossover.html" data-zh="独立任务的计算分界图">Explore independent tasks</a></div>
 </section>
 </main><footer><a href="./">Fluxwake Fabric</a><a href="pulse.html" data-zh="另一个实验 · Pulse 录像">Separate experiment · Pulse recording</a></footer>
 <script src="lab.js"></script></body></html>

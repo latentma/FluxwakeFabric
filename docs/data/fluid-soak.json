@@ -1,0 +1,29 @@
+{
+  "macs": 3,
+  "transport": "rdma",
+  "direct_links": 3,
+  "controller": "installed",
+  "size": [
+    192,
+    192,
+    288
+  ],
+  "updates": 36000,
+  "elapsed_s": 599.994984875,
+  "rate_hz": 60.00050151669195,
+  "p50_ms": 11.085958,
+  "p99_ms": 12.798583,
+  "max_ms": 14.663458,
+  "over_budget": 0,
+  "shown": 0,
+  "sha256": "3f1d42943e45525563183b5775baa1aeba6aeec6568984709af8a78697b9bbaa",
+  "pressure_drift": 1.2516128066902362e-08,
+  "energy_drift": 3.895376253131374e-08,
+  "planned_p99_ms": 14.968167,
+  "planned_max_ms": 16.627083666666667,
+  "late_deadlines": 0,
+  "completion_gap_p99_ms": 20.514125,
+  "completion_gap_max_ms": 22.957124999999998,
+  "revision": "e050d079a6479efd3e5a07b60fd655cf51bfd596",
+  "csv_sha256": "2ee78d397df3047c60c4d2ee113755df7d4225fe062b6742db604e71b78f2a86"
+}

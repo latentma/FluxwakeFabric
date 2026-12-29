@@ -14,7 +14,7 @@
 
 At **84.93 million cells**, three Macs reached **177.02 updates/s** against **101.07/s** locally in the unpaced solver test. The small grid ran faster locally. With a 60 Hz clock and per-step 1080p volume tracing, the largest grid had a **15.94 ms** three-Mac P99 against **13.45 ms** locally. Those are offscreen completion times. Four ranks have TCP loopback coverage. Measurements cover up to three physical Macs.
 
-[Install and run](docs/fluid.md) · [Discovery and relay](Tools/README.md) · [All 15 configurations](docs/fluid-results.md) · [Link map](https://latentma.github.io/FluxwakeFabric/cables.html) · [TCP vs RDMA by workload](https://latentma.github.io/FluxwakeFabric/crossover.html)
+[Install and run](docs/fluid.md) · [Discovery and relay](Tools/README.md) · [All 15 configurations](docs/fluid-results.md) · [Link map](https://latentma.github.io/FluxwakeFabric/cables.html) · [TCP vs RDMA by workload](https://latentma.github.io/FluxwakeFabric/crossover.html) · [10 minutes of 60 Hz offscreen rendering](https://latentma.github.io/FluxwakeFabric/soak.html)
 
 ## [Pulse · Three Macs solve one field and the host traces the light](https://latentma.github.io/FluxwakeFabric/pulse.html)
 

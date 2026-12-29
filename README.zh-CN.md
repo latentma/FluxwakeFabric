@@ -14,7 +14,7 @@
 
 **8,493 万格**不限制求解频率时，单机每秒更新 **101.07** 次，三机 RDMA 为 **177.02** 次。小网格单机更快。相同大网格改为每秒推进 60 步、逐步执行 1080p 离屏体积光追后，单机 P99 为 **13.45 ms**，三机为 **15.94 ms**。实机最多测到三台，四节点已通过 TCP 多进程回环。
 
-[安装与复现](docs/fluid.md) · [自动发现与中继](Tools/README.md) · [15 组实测](docs/fluid-results.md) · [真实接线图](https://latentma.github.io/FluxwakeFabric/cables.html) · [TCP、RDMA、单机分界图](https://latentma.github.io/FluxwakeFabric/crossover.html?lang=zh)
+[安装与复现](docs/fluid.md) · [自动发现与中继](Tools/README.md) · [15 组实测](docs/fluid-results.md) · [真实接线图](https://latentma.github.io/FluxwakeFabric/cables.html) · [TCP、RDMA、单机分界图](https://latentma.github.io/FluxwakeFabric/crossover.html?lang=zh) · [10 分钟离屏光追与截止时间实测](https://latentma.github.io/FluxwakeFabric/soak.html)
 
 ## [Pulse · 三台 Mac 实时求解，主机做体积光追](https://latentma.github.io/FluxwakeFabric/pulse.html#zh)
 

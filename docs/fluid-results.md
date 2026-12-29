@@ -84,6 +84,47 @@ fluxwake-fabric demo fluid --nodes 3 --transport rdma --size 384 --steps 600 --s
 
 Use `--nodes 1` and omit `--transport rdma` for the local reference. Start new workers for each network run. See the [lab guide](fluid.md) for the interactive viewer.
 
+## Ten minutes with three automatically discovered Macs
+
+[Interactive chart in Chinese](https://latentma.github.io/FluxwakeFabric/soak.html) · [36,000 steps, gzipped CSV](data/fluid-soak.csv.gz) · [Summary and hashes](data/fluid-soak.json) · [Tested source](https://github.com/latentma/FluxwakeFabric/tree/e050d079a6479efd3e5a07b60fd655cf51bfd596)
+
+All three installed commands ran from isolated installation prefixes with the original build directories moved away. The controller discovered both workers and the worker-to-worker link without IP arguments. The 192 × 192 × 288 field ran at a target of 60 steps per second with one 1080p offscreen ray trace per step. Each Mac reported a clean, uninterrupted measurement window.
+
+```sh
+# Each worker
+fluxwake-fabric worker
+
+# Controller
+fluxwake-fabric demo fluid --size 192 --steps 36000 --hz 60 --headless --trace --verify --output runs/soak
+```
+
+| Clock | P99 | Worst |
+| --- | ---: | ---: |
+| Actual step start to GPU image completion | 12.799 ms | 14.663 ms |
+| Scheduled start to GPU image completion | 14.968 ms | 16.627 ms |
+| Interval between consecutive image completions | 20.514 ms | 22.957 ms |
+
+The window took 599.995 seconds. All 36,000 completions preceded their scheduled deadlines, with only **39.6 µs** of slack at the closest call. An early finish followed by a late finish can still give an interval over 16.67 ms. There was no screen presentation in this test. A future deadline is not guaranteed.
+
+The starts in the CSV are relative to the first step. Durations are milliseconds. `field_ready_ms` ends after assembling the preview, `wall_ms` includes offscreen rendering and `trace_gpu_ms` is GPU execution time only. The communication interval can include peer waits. GPU and communication columns need not add to wall time. The controller replayed the field without partitions. Its 169,869,312 bytes matched exactly, including both periodic seams and internal boundaries. The resulting hash also matches the separate unpaced 36,000-step run. Pressure drift was 1.25e−8 and energy drift was 3.90e−8.
+
+Recompute schedule slack from the repository root using integer nanoseconds.
+
+```python
+import csv, gzip, hashlib, json
+from pathlib import Path
+
+folder = Path("docs/data")
+summary = json.loads((folder / "fluid-soak.json").read_text())
+raw = gzip.decompress((folder / "fluid-soak.csv.gz").read_bytes())
+assert hashlib.sha256(raw).hexdigest() == summary["csv_sha256"]
+rows = list(csv.DictReader(raw.decode().splitlines()))
+assert len(rows) == 36_000
+finish = [round(float(x["start_ms"])*1e6) + round(float(x["wall_ms"])*1e6) for x in rows]
+slack = [(i*10**9 - t*60) / 60_000 for i, t in enumerate(finish, 1)]
+print("Late steps", sum(s < 0 for s in slack), "Minimum slack in µs", min(slack))
+```
+
 ## Additional link and recovery tests
 
 - Automatic discovery on the triangle found both waiting workers and all three direct cables. A separate data probe checked six directed paths and eight rounds of halos plus preview assembly. A two-Mac installation run with another cable active used `--nodes 2` and reported the silent interface. Both installed workloads used RDMA without IP arguments.
