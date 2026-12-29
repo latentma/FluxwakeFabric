@@ -2,6 +2,8 @@
 
 [Two-Mac setup](../README.md#two-macs-over-thunderbolt-5) · [Performance evidence](../Benchmarks/README.md) · [Application limits](applications.md)
 
+[Task, data and pipeline parallelism](parallelism.md) · [Particle snapshots](mpm.md) · [Multi-GiB transfers](large-transfers.md)
+
 ## Start with the dependency
 
 A useful worker owns enough state to finish multiple operations before the host needs the answer. Estimate the bytes in both directions, add compute time and synchronization, then measure the latency to the point where the result is actually consumed. Compare that with the time saved locally.

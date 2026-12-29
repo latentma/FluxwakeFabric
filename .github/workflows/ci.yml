@@ -20,4 +20,9 @@ jobs:
       - name: Test framing, loopback, leases and distribution
         run: swift test -c release
       - name: Verify published benchmark calculations
-        run: python3 Benchmarks/report.py --check
+        run: |
+          python3 Benchmarks/report.py --check
+          python3 Benchmarks/plot_latency.py --check
+          python3 Benchmarks/plot_applications.py --check
+          python3 Benchmarks/plot_mpm.py --check
+          python3 Benchmarks/plot_large.py --check

@@ -1,5 +1,13 @@
 # Fluxwake Fabric releases
 
+## 0.1.1 · Swift toolchain compatibility
+
+- Fixed IPv4 argument parsing in `fabric-bench` for Swift 6.3, which could infer C pointers for the address array. The wire protocol, public library APIs, kernels and transport are unchanged.
+- Added an illustrated guide to task, data and pipeline parallelism. The website includes interactive chart selection and links to the original observations.
+- Published two-Mac tests of inputs through 6 GiB + 1 byte and a separate MLS-MPM case study. These measurements used 0.1.0. The external particle solver and the integration harness are outside this package.
+
+The experimental limits below still apply. Use matching versions and a trusted isolated link.
+
 ## 0.1.0 · 2026-12-29
 
 First experimental SwiftPM release for Apple silicon Macs. The package targets macOS 26.2 and newer. Physical testing used macOS 27.3.1 on two M5 Max Macs.

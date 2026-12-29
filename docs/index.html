@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Move Metal buffers between Apple silicon Macs with Swift. Try TCP on one Mac, then compare direct Thunderbolt 5 RDMA and JACCL with reproducible round trips.">
   <meta name="twitter:image" content="https://latentma.github.io/FluxwakeFabric/assets/fabric.jpg">
   <meta name="twitter:image:alt" content="Fluxwake Fabric — Swift, Metal and Thunderbolt RDMA">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,6 +105,7 @@
     <nav aria-label="Main">
       <a class="local" href="#start">Quick start</a>
       <a class="local" href="#results">Benchmarks</a>
+      <a class="local" href="#experiments">Charts</a>
       <a href="https://github.com/latentma/FluxwakeFabric/blob/main/README.zh-CN.md" lang="zh-Hans" hreflang="zh-Hans">中文</a>
       <a href="https://github.com/latentma/FluxwakeFabric">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
@@ -114,7 +115,7 @@
       <h1 id="title"><img src="assets/fabric.jpg" alt="Fluxwake Fabric — ClusterMemoryBus + MetalCore. Native distributed GPU computing for Apple silicon over Thunderbolt RDMA." width="2816" height="1408" fetchpriority="high"></h1>
       <div class="intro">
         <p class="lead">Move Metal buffers between Macs over TCP or Thunderbolt 5 RDMA. Keep large arrays on the worker GPU and send only the parts that change.</p>
-        <div class="actions"><a class="primary" href="#start">Try it on one Mac <span aria-hidden="true">↓</span></a><a href="#results">See measurements</a></div>
+        <div class="actions"><a class="primary" href="#start">Try it on one Mac <span aria-hidden="true">↓</span></a><a href="#experiments">Explore the charts</a></div>
       </div>
     </section>
     <div class="wrap libraries">
@@ -201,6 +202,107 @@ swift test -c release</code></pre>
       <p class="fine">Each row pools 100 measured round trips across forward and reversed test order. Payload size is per direction. Throughput in decimal GB/s counts useful bytes in both directions divided by total round-trip time. P50 and P99 are round-trip times in milliseconds. The timer includes worker computation in the Metal case and excludes input generation and result checks.</p>
       <p class="links"><a href="https://github.com/latentma/FluxwakeFabric/blob/main/Benchmarks/README.md">Method and reproduction</a><a href="https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/Benchmarks/data/summary.json">Summary JSON</a><a href="https://github.com/latentma/FluxwakeFabric/tree/main/Benchmarks/data">Per-round records</a></p>
     </section>
+    <section id="experiments" class="wrap band" aria-labelledby="experiments-title">
+      <p class="eyebrow">Visual guide</p>
+      <h2 id="experiments-title">Which work belongs on another Mac?</h2>
+      <div id="chooser" role="group" aria-label="Choose a chart" hidden></div>
+      <article class="case" data-name="Split the work" id="plot-parallel-patterns">
+        <div>
+          <p class="eyebrow">Diagram</p>
+          <h3>What do the Macs share?</h3>
+          <p>Two independent jobs need a dispatch and a completion. Two parts of a grid need fresh neighbors. A pipeline needs a free output buffer. These choices change when the next GPU can start.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/parallelism.md">Compare the three patterns <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/parallel-patterns.svg" aria-label="Open full-size chart. Three ways to divide jobs, data or stages between Macs. Illustrative diagram."><img loading="lazy" src="assets/parallel-patterns.svg" alt="Three ways to divide jobs, data or stages between Macs. Illustrative diagram."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="Halo exchange" id="plot-pipeline">
+        <div>
+          <p class="eyebrow">Diagram</p>
+          <h3>Work on the interior while the edges wait</h3>
+          <p>Two adjacent workers can exchange boundary cells while their GPUs advance the interior. A missing neighbor stops the edge update. An optional viewer can keep its previous complete result.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/parallelism.md#combine-the-three">See the dependency rules <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/pipeline.svg" aria-label="Open full-size chart. Example of overlapping interior computation and halo exchange. This is a design diagram."><img loading="lazy" src="assets/pipeline.svg" alt="Example of overlapping interior computation and halo exchange. This is a design diagram."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="Two jobs" id="plot-mpm-tasks">
+        <div>
+          <p class="eyebrow">Two Macs · 0.1.0</p>
+          <h3>Finish two simulations together</h3>
+          <p>Each Mac owns an entire MLS-MPM simulation. The pair runs the same total number of solver steps as the sequential baseline. Batch throughput rose by 1.91–1.97×. Neither node exports particle arrays in this comparison.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/mpm.md">Read the particle study <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/mpm-tasks.svg" aria-label="Open full-size chart. Median time for two complete particle simulations, on one Mac and on two."><img loading="lazy" src="assets/mpm-tasks.svg" alt="Median time for two complete particle simulations, on one Mac and on two."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="GPU timeline" id="plot-mpm-pipeline">
+        <div>
+          <p class="eyebrow">Two Macs · 0.1.0</p>
+          <h3>Start the next frame sooner</h3>
+          <p>The worker copies each snapshot to a dedicated buffer. A network queue can then send that snapshot during the next GPU frame. At 1,096,260 particles, 89.2% of send time overlapped GPU work. Total job time fell by 4.8%.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/mpm.md">Inspect the measured intervals <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/mpm-pipeline.svg" aria-label="Open full-size chart. Measured start of GPU frame two relative to the first snapshot send."><img loading="lazy" src="assets/mpm-pipeline.svg" alt="Measured start of GPU frame two relative to the first snapshot send."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="Large buffers" id="plot-large-transfers">
+        <div>
+          <p class="eyebrow">Two Macs · 0.1.0</p>
+          <h3>How does a buffer cross the message limit?</h3>
+          <p>The application divides each payload into 4 MiB chunks. Two reusable 12 MiB slabs keep registered payload storage fixed. The 6 GiB + 1 byte case took a median of 1.800 s for a full round trip. Local matrices still grow with payload size.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/large-transfers.md">Check sizes and limits <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/large-transfers.svg" aria-label="Open full-size chart. Payload size, round-trip time and the registered slab footprint for large transfers."><img loading="lazy" src="assets/large-transfers.svg" alt="Payload size, round-trip time and the registered slab footprint for large transfers."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="Latency" id="plot-roundtrip-distribution">
+        <div>
+          <p class="eyebrow">Two Macs · 0.1.0</p>
+          <h3>Look beyond the average</h3>
+          <p>Every dot represents a round trip. The two bands separate test order. The four panels use different time scales so small-message latency stays visible alongside large-buffer transfers.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/Benchmarks/README.md">Get the raw measurements <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/roundtrip-distribution.svg" aria-label="Open full-size chart. Dot plot of 1,200 round trips over TCP, native RDMA and JACCL."><img loading="lazy" src="assets/roundtrip-distribution.svg" alt="Dot plot of 1,200 round trips over TCP, native RDMA and JACCL."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="CFD scaling" id="plot-cfd-scaling">
+        <div>
+          <p class="eyebrow">Three Macs · historical</p>
+          <h3>When does a larger grid help?</h3>
+          <p>The one-times line marks one Mac. The second estimate includes the cost of distributing the field and collecting the result. The number of steps, shape and surface area all affect the outcome.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/applications.md">See the CFD protocol <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/cfd-scaling.svg" aria-label="Open full-size chart. Three Mac CFD speed ratios across eight grid shapes against one Mac."><img loading="lazy" src="assets/cfd-scaling.svg" alt="Three Mac CFD speed ratios across eight grid shapes against one Mac."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="Lighting" id="plot-probe-latency">
+        <div>
+          <p class="eyebrow">Three Macs · historical</p>
+          <h3>When does a light change reach the display?</h3>
+          <p>Frame rate barely changed. Longer frame gaps were more frequent with remote probes enabled. The bottom chart measures when both new volumes appeared in the same presented frame.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/applications.md#asynchronous-dynamic-diffuse-global-illumination">Read the lighting study <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/probe-latency.svg" aria-label="Open full-size chart. Long frame intervals and time until near and far light probes appear together."><img loading="lazy" src="assets/probe-latency.svg" alt="Long frame intervals and time until near and far light probes appear together."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+    </section>
     <section id="applications" class="wrap band split" aria-labelledby="applications-title">
       <div>
         <p class="eyebrow">Earlier application tests</p>
@@ -241,10 +343,30 @@ swift test -c release</code></pre>
       <a href="https://github.com/latentma/FluxwakeFabric/blob/main/LICENSE">MIT license</a>
       <a href="https://github.com/latentma/FluxwakeFabric/blob/main/SECURITY.md">Security</a>
       <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/latentma/FluxwakeFabric/releases">Releases</a>
       <a href="https://github.com/latentma/FluxwakeFabric">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </footer>
   <script>
+    const chooser = document.querySelector('#chooser')
+    const plots = [...document.querySelectorAll('.case[data-name]')]
+    function showPlot(selected) {
+      plots.forEach((plot, i) => {
+        plot.hidden = i !== selected
+        chooser.children[i].setAttribute('aria-pressed', String(i === selected))
+      })
+    }
+    plots.forEach((plot, i) => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = plot.dataset.name
+      button.setAttribute('aria-controls', plot.id)
+      button.addEventListener('click', () => showPlot(i))
+      chooser.append(button)
+    })
+    showPlot(0)
+    chooser.hidden = false
+
     // Widths reflect the visible decimal GB/s values on a shared 0–10 scale.
     document.querySelectorAll('tbody td:first-of-type').forEach((cell) => {
       const rate = Number(cell.textContent)

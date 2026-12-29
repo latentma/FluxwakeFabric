@@ -16,7 +16,13 @@ A MacBook Pro and two Mac Studio computers formed a triangle of Thunderbolt 5 RD
 
 The test used periodic, source-free compressible Euler flow with nonzero flux across the seams. The full grid and partitions ran the same FP32 Metal kernel, second-order reconstruction, HLLC flux and two-stage SSP-RK2 integrator. The time step was 1/262,144 s and cell spacing was 1/64 m. Each stage exchanged two cell layers per face. The overlapped schedule computed the interior while the two links were active, then advanced the boundary after both receives completed.
 
+![Spatial decomposition with interior work while matching halo data arrives. Illustrative schedule.](assets/pipeline.svg)
+
+[How the dependency works](parallelism.md) · [Measured MLS-MPM snapshot pipeline](mpm.md)
+
 ### How large was the benefit?
+
+![All eight CFD grid shapes compared with one Mac, with and without initial distribution and final collection](assets/cfd-scaling.svg)
 
 The [36 paired measurements](data/cfd-paired.csv) cover eight grid shapes. The table shows four cases, including the smallest and largest. Times are median milliseconds per step. Speedups are medians of **paired ratios**. Dividing the displayed medians can give a different answer, especially for the smallest case.
 
@@ -80,6 +86,8 @@ The [probe measurements](data/probes.json) pool intervals within each condition.
 **When did the lighting actually change on screen?** Across 180 light changes, the first presented frame containing both fresh grids arrived after **32.77 ms P50**, **41.18 ms P95** and **57.74 ms P99**. Timing began when the engine received the event and ended at the presentation timestamp. It excludes external command polling and panel response. These delays include snapshot scheduling, adoption and presentation, which explains why they exceed either link's request time.
 
 The workers evaluated one diffuse bounce with 128 rays per probe against cached opaque geometry. Moving occluders, new openings and transparency were outside the model. In a separate matched image pair with two controlled lights, 41.13% of pixels changed in at least one 8-bit RGB channel. In the moving fixture sequence, at most 20 pixels changed by more than two code values in any channel. Both sequences ended with zero differences after the lights went out. Pixel differences alone cannot establish lighting accuracy. This test leaves open how a moving camera performs, whether one worker suffices and how TCP would compare at the same quality.
+
+![Light probes off and on, long presentation gaps, and latency for both light volumes to appear together](assets/probe-latency.svg)
 
 ## Choosing a first workload
 

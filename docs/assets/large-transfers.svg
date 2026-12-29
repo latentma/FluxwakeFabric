@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="694" viewBox="0 0 1120 694" role="img" aria-labelledby="title desc">
+<title id="title">Multi-GiB transfers with a fixed registration footprint</title>
+<desc id="desc">One input per round trip, split into four MiB chunks. Two twelve MiB registered slabs per Mac serve every size. Full local matrices grow with payload size.</desc>
+<rect width="1120" height="694" rx="19" fill="#09182a"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="55" font-size="34" fill="#f3f7fd" font-weight="700" text-anchor="start">How a multi-GiB buffer crosses one cable</text>
+<text x="42" y="94" font-size="20" fill="#b1c3db" font-weight="400" text-anchor="start">Two M5 Max Macs   /   Metal FP32 round trip   /   three rounds per size, including the first</text>
+<rect x="42" y="126" width="239.00" height="100" rx="9" fill="#122943"/>
+<text x="60" y="168" font-size="27" fill="#8cc5ff" font-weight="700" text-anchor="start">4 MiB</text>
+<text x="60" y="201" font-size="19" fill="#f3f7fd" font-weight="400" text-anchor="start">payload chunk</text>
+<rect x="307" y="126" width="239.00" height="100" rx="9" fill="#122943"/>
+<text x="325" y="168" font-size="27" fill="#63e2d0" font-weight="700" text-anchor="start">2 × 12 MiB</text>
+<text x="325" y="201" font-size="19" fill="#f3f7fd" font-weight="400" text-anchor="start">registered per peer</text>
+<rect x="572" y="126" width="239.00" height="100" rx="9" fill="#122943"/>
+<text x="590" y="168" font-size="27" fill="#8cc5ff" font-weight="700" text-anchor="start">192 MiB</text>
+<text x="590" y="201" font-size="19" fill="#f3f7fd" font-weight="400" text-anchor="start">logical window</text>
+<rect x="837" y="126" width="239.00" height="100" rx="9" fill="#122943"/>
+<text x="855" y="168" font-size="27" fill="#8cc5ff" font-weight="700" text-anchor="start">6 GiB + 1 B</text>
+<text x="855" y="201" font-size="19" fill="#f3f7fd" font-weight="400" text-anchor="start">largest input tested</text>
+<text x="42" y="281" font-size="19" fill="#b1c3db" font-weight="400" text-anchor="start">Input, one way</text>
+<text x="250" y="281" font-size="19" fill="#b1c3db" font-weight="400" text-anchor="start">Median round trip</text>
+<text x="791" y="281" font-size="19" fill="#b1c3db" font-weight="400" text-anchor="end">Chunks</text>
+<text x="934" y="281" font-size="19" fill="#b1c3db" font-weight="400" text-anchor="end">Windows</text>
+<text x="1076" y="281" font-size="19" fill="#b1c3db" font-weight="400" text-anchor="end">GB/s</text>
+<rect x="42" y="297" width="1034.00" height="1" rx="0" fill="#2b415a"/>
+<text x="42" y="331" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="start">1 GiB + 2 B</text>
+<rect x="250" y="313" width="48.00" height="20" rx="4" fill="#63e2d0"/>
+<text x="310" y="331" font-size="20" fill="#f3f7fd" font-weight="400" text-anchor="start">277.4 ms</text>
+<text x="791" y="331" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="end">257</text>
+<text x="934" y="331" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="end">6</text>
+<text x="1076" y="331" font-size="23" fill="#8cc5ff" font-weight="700" text-anchor="end">7.417</text>
+<rect x="42" y="358" width="1034.00" height="1" rx="0" fill="#2b415a"/>
+<text x="42" y="392" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="start">2 GiB + 1 B</text>
+<rect x="250" y="374" width="95.84" height="20" rx="4" fill="#63e2d0"/>
+<text x="358" y="392" font-size="20" fill="#f3f7fd" font-weight="400" text-anchor="start">554.0 ms</text>
+<text x="791" y="392" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="end">513</text>
+<text x="934" y="392" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="end">11</text>
+<text x="1076" y="392" font-size="23" fill="#8cc5ff" font-weight="700" text-anchor="end">7.336</text>
+<rect x="42" y="419" width="1034.00" height="1" rx="0" fill="#2b415a"/>
+<text x="42" y="453" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="start">4 GiB + 3 B</text>
+<rect x="250" y="435" width="203.38" height="20" rx="4" fill="#63e2d0"/>
+<text x="465" y="453" font-size="20" fill="#f3f7fd" font-weight="400" text-anchor="start">1,175.6 ms</text>
+<text x="791" y="453" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="end">1,025</text>
+<text x="934" y="453" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="end">22</text>
+<text x="1076" y="453" font-size="23" fill="#8cc5ff" font-weight="700" text-anchor="end">7.100</text>
+<rect x="42" y="480" width="1034.00" height="1" rx="0" fill="#2b415a"/>
+<text x="42" y="514" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="start">6 GiB + 1 B</text>
+<rect x="250" y="496" width="311.32" height="20" rx="4" fill="#63e2d0"/>
+<text x="573" y="514" font-size="20" fill="#f3f7fd" font-weight="400" text-anchor="start">1,799.5 ms</text>
+<text x="791" y="514" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="end">1,537</text>
+<text x="934" y="514" font-size="21" fill="#f3f7fd" font-weight="400" text-anchor="end">33</text>
+<text x="1076" y="514" font-size="23" fill="#8cc5ff" font-weight="700" text-anchor="end">6.974</text>
+<rect x="42" y="548" width="1034.00" height="1" rx="0" fill="#2b415a"/>
+<text x="42" y="592" font-size="24" fill="#63e2d0" font-weight="700" text-anchor="start">Only the registered payload stays at 24 MiB per Mac.</text>
+<text x="42" y="631" font-size="20" fill="#b1c3db" font-weight="400" text-anchor="start">Both Macs still allocate local matrices. GPU blits move each batch to or from the registered slabs.</text>
+<text x="42" y="664" font-size="20" fill="#b1c3db" font-weight="400" text-anchor="start">GB/s counts both directions over total RTT. Chunks and windows count one direction per round.</text>
+</g></svg>

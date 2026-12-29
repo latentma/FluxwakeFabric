@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="614" viewBox="0 0 1120 614" role="img" aria-labelledby="title desc">
+<title id="title">Two independent MLS-MPM jobs</title><desc id="desc">Elapsed time to finish two complete simulations. One Mac runs twice or two Macs run concurrently. Lower is better.</desc>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<rect width="1120" height="614" rx="19" fill="#0b182a"/>
+<text x="42.00" y="56" fill="#eef6ff" font-weight="700" font-size="34" text-anchor="start">Two independent MLS-MPM jobs</text>
+<text x="42.00" y="93" fill="#adbed6" font-weight="400" font-size="21" text-anchor="start">Median time to finish both jobs  /  6 trials per bar  /  336 substeps per job</text>
+<rect x="42.00" y="128" width="22.00" height="16" rx="5" fill="#83baff"/>
+<text x="78.00" y="144" fill="#eef6ff" font-weight="400" font-size="21" text-anchor="start">One Mac, sequential</text>
+<rect x="362.00" y="128" width="22.00" height="16" rx="5" fill="#60e3cc"/>
+<text x="398.00" y="144" fill="#eef6ff" font-weight="400" font-size="21" text-anchor="start">Two Macs, concurrent</text>
+<text x="1074.00" y="144" fill="#adbed6" font-weight="400" font-size="19" text-anchor="end">Throughput gain</text>
+<rect x="42.00" y="179" width="1032.00" height="1" rx="0.5" fill="#2b435b"/>
+<text x="42.00" y="223" fill="#eef6ff" font-weight="700" font-size="25" text-anchor="start">492,990</text>
+<text x="42.00" y="250" fill="#adbed6" font-weight="400" font-size="18" text-anchor="start">particles per job</text>
+<rect x="252.00" y="201" width="147.86" height="24" rx="5" fill="#83baff"/>
+<text x="411.86" y="221" fill="#eef6ff" font-weight="400" font-size="20" text-anchor="start">1.265 s</text>
+<rect x="252.00" y="239" width="77.26" height="24" rx="5" fill="#60e3cc"/>
+<text x="341.26" y="259" fill="#eef6ff" font-weight="400" font-size="20" text-anchor="start">0.661 s</text>
+<text x="1074.00" y="243" fill="#60e3cc" font-weight="700" font-size="32" text-anchor="end">1.91×</text>
+<rect x="42.00" y="298" width="1032.00" height="1" rx="0.5" fill="#2b435b"/>
+<text x="42.00" y="342" fill="#eef6ff" font-weight="700" font-size="25" text-anchor="start">1,096,260</text>
+<text x="42.00" y="369" fill="#adbed6" font-weight="400" font-size="18" text-anchor="start">particles per job</text>
+<rect x="252.00" y="320" width="291.32" height="24" rx="5" fill="#83baff"/>
+<text x="555.32" y="340" fill="#eef6ff" font-weight="400" font-size="20" text-anchor="start">2.492 s</text>
+<rect x="252.00" y="358" width="150.24" height="24" rx="5" fill="#60e3cc"/>
+<text x="414.24" y="378" fill="#eef6ff" font-weight="400" font-size="20" text-anchor="start">1.285 s</text>
+<text x="1074.00" y="362" fill="#60e3cc" font-weight="700" font-size="32" text-anchor="end">1.94×</text>
+<rect x="42.00" y="417" width="1032.00" height="1" rx="0.5" fill="#2b435b"/>
+<text x="42.00" y="461" fill="#eef6ff" font-weight="700" font-size="25" text-anchor="start">2,191,210</text>
+<text x="42.00" y="488" fill="#adbed6" font-weight="400" font-size="18" text-anchor="start">particles per job</text>
+<rect x="252.00" y="439" width="570.00" height="24" rx="5" fill="#83baff"/>
+<text x="834.00" y="459" fill="#eef6ff" font-weight="400" font-size="20" text-anchor="start">4.876 s</text>
+<rect x="252.00" y="477" width="288.80" height="24" rx="5" fill="#60e3cc"/>
+<text x="552.80" y="497" fill="#eef6ff" font-weight="400" font-size="20" text-anchor="start">2.470 s</text>
+<text x="1074.00" y="481" fill="#60e3cc" font-weight="700" font-size="32" text-anchor="end">1.97×</text>
+<rect x="42.00" y="539" width="1032.00" height="1" rx="0.5" fill="#2b435b"/>
+<text x="42.00" y="582" fill="#adbed6" font-weight="400" font-size="20" text-anchor="start">Two M5 Max Macs  /  identical preset  /  control and completion only  /  no particle snapshots</text>
+</g></svg>

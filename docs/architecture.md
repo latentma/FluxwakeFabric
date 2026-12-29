@@ -49,6 +49,8 @@ The master listens and sends. The worker connects and receives. To carry the sam
 
 ## One RDMA transfer
 
+For byte counts, individual message limits and the lifetime of the two reusable slabs, see the [multi-GiB transfer study](large-transfers.md).
+
 [Apple TN3205](https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt) describes the supported verbs and queue limits. The [native implementation](../Sources/CVerbsBridge/Verbs.c) uses TCP for control and UC SEND/RECV for payloads. A separate [TCPChannel](../Sources/ClusterMemoryBus/TCPChannel.swift) carries both control and payload over a byte stream and needs no RDMA device.
 
 1. **Connect once.** The peers agree on roles, message shape and registration mode. They exchange queue-pair parameters over TCP. Each side keeps its protection domain, completion queue, queue pair and local memory registrations for the session.

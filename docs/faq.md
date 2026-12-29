@@ -50,3 +50,11 @@ For a round trip sending and returning `N` useful bytes, divide `2 × N` by elap
 ## Is this safe to expose to the internet?
 
 No. Use mutually trusted peers on an isolated network. The protocols provide neither peer authentication nor encryption. See the [security policy](../SECURITY.md) before testing.
+
+## Does the message limit cap an entire buffer?
+
+One RDMA message is limited to 16,773,120 bytes under the conditions in [TN3205](https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt). The [multi-GiB test](large-transfers.md) moved a 6 GiB + 1 B input and result in chunks. Budget for full-size allocations on each machine in addition to staging.
+
+## Will two Macs make one simulation twice as fast?
+
+[Independent MLS-MPM jobs](mpm.md) nearly doubled batch throughput. Running one coupled problem requires a different test. In the [CFD study](applications.md), the smallest case ran slower on three Macs. Check the [parallelism diagrams](parallelism.md) to choose an appropriate baseline.

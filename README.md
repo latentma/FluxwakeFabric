@@ -4,7 +4,7 @@
 
 **Move a Metal buffer between Macs, compute on the other GPU, and get the result back.** Fluxwake Fabric is an experimental Swift package for Apple silicon. Use TCP for a first test or register shared Metal buffers directly with macOS Thunderbolt 5 RDMA. The two Macs own separate allocations. You decide which bytes move and when each GPU can reuse them.
 
-[简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Parallelism](docs/parallelism.md) · [MLS-MPM](docs/mpm.md) · [GiB transfers](docs/large-transfers.md) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
 
 ## Should I use this?
 
@@ -17,6 +17,16 @@
 | Choose the fastest measured send/receive path | In our pair test **JACCL led all four comparisons**. It is an optional benchmark adapter. Use [upstream JACCL](https://github.com/ml-explore/mlx/tree/main/mlx/distributed/jaccl/lib) for its collective operations. |
 
 Keep strict frame deadlines, authoritative physics and tiny dependent jobs local. A blocking transfer belongs on a dedicated owner thread. Consumers can take the newest complete snapshot with `LatestRing`. This project provides no coherent cross-machine address space, transparent memory expansion, encryption or peer authentication. **Use a trusted private link.**
+
+## What should run in parallel?
+
+![Separate jobs, partitions of one grid and pipeline stages use different dependencies](docs/assets/parallel-patterns.svg)
+
+- **Two separate simulations** can run independently. Compare completed jobs per hour. A simple task queue may be enough.
+- **One fluid grid** needs the right neighbors at each boundary update. Compare time to solve the same grid and check conservation.
+- **Successive particle snapshots** can use a pipeline. One GPU advances the next frame while an I/O queue sends the previous output. Compare complete job times at the same output size.
+
+[See how the patterns combine](docs/parallelism.md) · [Explore the charts](https://latentma.github.io/FluxwakeFabric/#experiments)
 
 ## First round trip on one Mac
 
@@ -72,15 +82,29 @@ Two M5 Max Mac Studios, one direct Thunderbolt 5 cable, 100 timed round trips pe
 
 All three paths run the same executable and validate every returned FP32 value outside the timer. Raw timings, P50, P99, the pinned JACCL revision and the full protocol are in [Benchmarks](Benchmarks/README.md). These are application measurements on a specific pair. They do not measure model inference or all-reduce.
 
+[Inspect all 1,200 RTT samples](docs/assets/roundtrip-distribution.svg) · [Compare large transfers with fixed staging memory](docs/large-transfers.md)
+
 ### What changed in a real application?
+
+For [MLS-MPM particle simulations](docs/mpm.md), two Macs finished two independent jobs **1.91–1.97×** as fast as running them sequentially. In a separate test, overlapping particle snapshot sends with the next GPU frame cut whole-job time by **4.4–5.6%** versus sending the same copied snapshots synchronously.
+
+![Measured overlap of the next GPU frame and the previous snapshot transfer](docs/assets/mpm-pipeline.svg)
 
 In an earlier three-Mac FP32 CFD prototype, including initial distribution and final collection, a 192³ grid ran **1.70×** as fast as one Mac. A 64 × 64 × 96 grid ran at **0.49×**. In a separate raster experiment, offloading two dynamic lighting volumes produced 117.06 FPS off and 117.10 FPS on. Both P99 intervals were 16.67 ms and the longest gaps became more frequent. The data do not establish an FPS improvement.
 
+![Three-Mac CFD including a slower small-grid case and the cost of distribution and collection](docs/assets/cfd-scaling.svg)
+
 [See the paired measurements and limits](docs/applications.md). These historical engine experiments explain where to use the libraries. The solver, game, assets and private orchestration are outside this package.
+
+### How large a buffer can I send?
+
+The [6 GiB + 1 B test](docs/large-transfers.md) used 1,537 chunks and 33 logical windows each way. Every returned float, tail byte and padding check passed. The two registered payload slabs stayed at 24 MiB per Mac. The input and output matrices still consumed just over 18 GiB on the master and 12 GiB on the worker. The median round trip took 1.800 seconds.
+
+![One-way payload versus median round trip, windows and effective throughput on two M5 Max Macs](docs/assets/large-transfers.svg)
 
 ## Use the libraries in Swift
 
-Add the package with `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.0")`, then add the two products to your target. See [release notes](CHANGELOG.md) for compatibility and limits.
+Add the package with `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.1")`, then add the two products to your target. See [release notes](CHANGELOG.md) for compatibility and limits.
 
 ```swift
 .product(name: "ClusterMemoryBus", package: "FluxwakeFabric"),

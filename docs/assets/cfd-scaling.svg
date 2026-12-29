@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="924" height="816" viewBox="0 0 924 816" role="img" aria-labelledby="title desc">
+  <title id="title">CFD speedup on three Macs</title>
+  <desc id="desc">Median speedups against one Mac. The first number includes overlapping halo transfers. The second adds initial field distribution and final collection. 64 × 64 × 96 cells, 0.51× and 0.49×. 64 × 64 × 192* cells, 1.15× and 1.14×. 256 × 256 × 96 cells, 1.90× and 1.63×. 192 × 192 × 192 cells, 1.96× and 1.70×. 128 × 128 × 576 cells, 2.06× and 1.77×. 256 × 256 × 144 cells, 2.03× and 1.74×. 384 × 256 × 96 cells, 2.02× and 1.72×. 128 × 128 × 1152 cells, 2.23× and 1.91×.</desc>
+  <rect width="924" height="816" rx="24" fill="#071422" />
+  <g font-family="Helvetica Neue,Arial,sans-serif">
+    <text x="36" y="55" font-size="37" text-anchor="start" font-weight="bold" fill="#f1f7ff">CFD speedup on three Macs</text>
+    <text x="888" y="52" font-size="22" text-anchor="end" font-weight="bold" fill="#c2a9ff">Historical study</text>
+    <text x="36" y="93" font-size="24" text-anchor="start" font-weight="normal" fill="#b5cbe0">36 paired trials  ·  M5 Max  ·  FP32  ·  Thunderbolt 5 RDMA</text>
+    <path d="M36 116H888" stroke="#294359" fill="none" />
+    <text x="36" y="155" font-size="23" text-anchor="start" font-weight="normal" fill="#b5cbe0">Grid dimensions</text>
+    <text x="266" y="155" font-size="22" text-anchor="middle" font-weight="normal" fill="#b5cbe0">0</text>
+    <text x="414" y="155" font-size="22" text-anchor="middle" font-weight="normal" fill="#ffb777">1×  One Mac</text>
+    <text x="562" y="155" font-size="22" text-anchor="middle" font-weight="normal" fill="#b5cbe0">2×</text>
+    <text x="754" y="155" font-size="24" text-anchor="end" font-weight="bold" fill="#5af2bc">Solve</text>
+    <text x="888" y="155" font-size="24" text-anchor="end" font-weight="bold" fill="#80bcff">+ I/O</text>
+    <path d="M266 170V641" stroke="#294359" fill="none" />
+    <path d="M340 170V641" stroke="#294359" fill="none" />
+    <path d="M488 170V641" stroke="#294359" fill="none" />
+    <path d="M562 170V641" stroke="#294359" fill="none" />
+    <path d="M636 170V641" stroke="#294359" fill="none" />
+    <text x="36" y="207" font-size="24" text-anchor="start" font-weight="normal" fill="#f1f7ff">64 × 64 × 96</text>
+    <rect x="266" y="186" width="75.22" height="11" rx="4" fill="#5af2bc" />
+    <rect x="266" y="201" width="72.67" height="11" rx="4" fill="#80bcff" />
+    <text x="754" y="208" font-size="26" text-anchor="end" font-weight="bold" fill="#5af2bc">0.51×</text>
+    <text x="888" y="208" font-size="26" text-anchor="end" font-weight="bold" fill="#80bcff">0.49×</text>
+    <text x="36" y="266" font-size="24" text-anchor="start" font-weight="normal" fill="#f1f7ff">64 × 64 × 192*</text>
+    <rect x="266" y="245" width="169.58" height="11" rx="4" fill="#5af2bc" />
+    <rect x="266" y="260" width="168.59" height="11" rx="4" fill="#80bcff" />
+    <text x="754" y="267" font-size="26" text-anchor="end" font-weight="bold" fill="#5af2bc">1.15×</text>
+    <text x="888" y="267" font-size="26" text-anchor="end" font-weight="bold" fill="#80bcff">1.14×</text>
+    <text x="36" y="325" font-size="24" text-anchor="start" font-weight="normal" fill="#f1f7ff">256 × 256 × 96</text>
+    <rect x="266" y="304" width="281.53" height="11" rx="4" fill="#5af2bc" />
+    <rect x="266" y="319" width="240.96" height="11" rx="4" fill="#80bcff" />
+    <text x="754" y="326" font-size="26" text-anchor="end" font-weight="bold" fill="#5af2bc">1.90×</text>
+    <text x="888" y="326" font-size="26" text-anchor="end" font-weight="bold" fill="#80bcff">1.63×</text>
+    <text x="36" y="384" font-size="24" text-anchor="start" font-weight="normal" fill="#f1f7ff">192 × 192 × 192</text>
+    <rect x="266" y="363" width="290.02" height="11" rx="4" fill="#5af2bc" />
+    <rect x="266" y="378" width="251.71" height="11" rx="4" fill="#80bcff" />
+    <text x="754" y="385" font-size="26" text-anchor="end" font-weight="bold" fill="#5af2bc">1.96×</text>
+    <text x="888" y="385" font-size="26" text-anchor="end" font-weight="bold" fill="#80bcff">1.70×</text>
+    <text x="36" y="443" font-size="24" text-anchor="start" font-weight="normal" fill="#f1f7ff">128 × 128 × 576</text>
+    <rect x="266" y="422" width="305.22" height="11" rx="4" fill="#5af2bc" />
+    <rect x="266" y="437" width="261.51" height="11" rx="4" fill="#80bcff" />
+    <text x="754" y="444" font-size="26" text-anchor="end" font-weight="bold" fill="#5af2bc">2.06×</text>
+    <text x="888" y="444" font-size="26" text-anchor="end" font-weight="bold" fill="#80bcff">1.77×</text>
+    <text x="36" y="502" font-size="24" text-anchor="start" font-weight="normal" fill="#f1f7ff">256 × 256 × 144</text>
+    <rect x="266" y="481" width="300.52" height="11" rx="4" fill="#5af2bc" />
+    <rect x="266" y="496" width="257.24" height="11" rx="4" fill="#80bcff" />
+    <text x="754" y="503" font-size="26" text-anchor="end" font-weight="bold" fill="#5af2bc">2.03×</text>
+    <text x="888" y="503" font-size="26" text-anchor="end" font-weight="bold" fill="#80bcff">1.74×</text>
+    <text x="36" y="561" font-size="24" text-anchor="start" font-weight="normal" fill="#f1f7ff">384 × 256 × 96</text>
+    <rect x="266" y="540" width="298.92" height="11" rx="4" fill="#5af2bc" />
+    <rect x="266" y="555" width="255.25" height="11" rx="4" fill="#80bcff" />
+    <text x="754" y="562" font-size="26" text-anchor="end" font-weight="bold" fill="#5af2bc">2.02×</text>
+    <text x="888" y="562" font-size="26" text-anchor="end" font-weight="bold" fill="#80bcff">1.72×</text>
+    <text x="36" y="620" font-size="24" text-anchor="start" font-weight="normal" fill="#f1f7ff">128 × 128 × 1152</text>
+    <rect x="266" y="599" width="330.11" height="11" rx="4" fill="#5af2bc" />
+    <rect x="266" y="614" width="282.05" height="11" rx="4" fill="#80bcff" />
+    <text x="754" y="621" font-size="26" text-anchor="end" font-weight="bold" fill="#5af2bc">2.23×</text>
+    <text x="888" y="621" font-size="26" text-anchor="end" font-weight="bold" fill="#80bcff">1.91×</text>
+    <path d="M414 170V641" stroke="#ffb777" fill="none" stroke-dasharray="5 5" stroke-width="2" />
+    <path d="M36 652H888" stroke="#294359" fill="none" />
+    <text x="36" y="689" font-size="23" text-anchor="start" font-weight="normal" fill="#f1f7ff">Each value is the median of paired ratios (one Mac ÷ three Macs).</text>
+    <text x="36" y="721" font-size="22" text-anchor="start" font-weight="normal" fill="#b5cbe0">Solve includes halo exchange. I/O adds initial scatter and final gather.</text>
+    <text x="36" y="753" font-size="22" text-anchor="start" font-weight="normal" fill="#b5cbe0">Both exclude connection setup, compilation and offline validation.</text>
+    <text x="36" y="785" font-size="22" text-anchor="start" font-weight="normal" fill="#c2a9ff">Five pairs per grid. The starred grid has one 512-step pair.</text>
+  </g>
+</svg>

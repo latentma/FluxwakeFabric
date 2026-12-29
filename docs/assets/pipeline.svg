@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="744" viewBox="0 0 1120 744"
+     role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Overlapping interior computation and halo exchange</title>
+  <desc id="desc">Worker A and worker B own adjacent subdomains in separate memory. They exchange edge cells from step n while computing interior cells for step n plus one. Each boundary update waits for its neighbor's halo. The master can read the completed snapshot n until both new parts arrive. This is an illustrative schedule without timing data.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 21px; fill: #eef6ff }
+      .title { font-size: 35px; font-weight: bold }
+      .heading { font-size: 24px; font-weight: bold }
+      .body { fill: #bed1e4 }
+      .small { font-size: 19px; fill: #b0c5da }
+      .key { font-size: 18px; font-weight: bold; letter-spacing: 1.4px }
+      .label { font-weight: bold; text-anchor: middle }
+      .mint { fill: #71ecd0 }
+      .blue { fill: #85c2ff }
+      .purple { fill: #d4bfff }
+      .orange { fill: #ffba7b }
+      .divider { stroke: #284259; stroke-width: 1.5 }
+      .track { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3 }
+      .a { fill: #103e3f; stroke: #52cdb2; stroke-width: 1.5 }
+      .b { fill: #142f51; stroke: #6ca8ed; stroke-width: 1.5 }
+      .halo { fill: #3e2a22; stroke: #e39960; stroke-width: 1.5 }
+      .snapshot { fill: #30264c; stroke: #aa8be1; stroke-width: 1.5 }
+    </style>
+    <pattern id="cells" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#c2dfed" stroke-width="2" opacity=".5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1120" height="744" rx="24" fill="#071422"/>
+  <text class="title" x="44" y="57">Overlapping compute and halo exchange</text>
+  <text class="key mint" x="1076" y="55" text-anchor="end">FLUXWAKE FABRIC</text>
+  <path class="divider" d="M44 86H1076 M44 299H1076 M44 683H1076"/>
+
+  <!-- Each highlighted edge is read from the old state and sent to its neighbor. -->
+  <g id="state-n">
+    <text x="44" y="128" class="heading mint">Worker A</text>
+    <text x="428" y="127" text-anchor="end" class="body">Local state n</text>
+    <text x="692" y="128" class="heading blue">Worker B</text>
+    <text x="1076" y="127" text-anchor="end" class="body">Local state n</text>
+
+    <g transform="translate(44 147)">
+      <rect class="a" width="384" height="96"/>
+      <rect x="352" width="32" height="96" fill="#b16a37"/>
+      <rect width="384" height="96" fill="url(#cells)"/>
+      <path d="M352 0H384V96H352Z" stroke="#ffba7b" stroke-width="2" fill="none"/>
+    </g>
+    <g transform="translate(692 147)">
+      <rect class="b" width="384" height="96"/>
+      <rect width="32" height="96" fill="#b16a37"/>
+      <rect width="384" height="96" fill="url(#cells)"/>
+      <path d="M0 0H32V96H0Z" stroke="#ffba7b" stroke-width="2" fill="none"/>
+    </g>
+    <text class="label orange" x="560" y="159">A’s edge</text>
+    <path class="track" stroke="#ffba7b" d="M450 175H670m-10-8 10 8-10 8 M670 214H450m10-8-10 8 10 8"/>
+    <text class="label orange" x="560" y="242">B’s edge</text>
+    <text class="body" x="44" y="278">Each worker reads step n and writes step n + 1 into a separate local buffer.</text>
+  </g>
+
+  <!-- Each row is a resource. Horizontal distances are schematic. -->
+  <g id="schedule">
+    <text x="44" y="341" class="heading">Step n + 1</text>
+    <text x="225" y="340" class="small">Time</text>
+    <path d="M289 333H1076m-9-7 9 7-9 7" class="track" stroke="#92abc4"/>
+
+    <text x="44" y="399" class="mint" font-weight="bold">Worker A GPU</text>
+    <text x="44" y="475" class="orange" font-weight="bold">Direct link</text>
+    <text x="44" y="551" class="blue" font-weight="bold">Worker B GPU</text>
+    <text x="44" y="643" class="purple" font-weight="bold">Master</text>
+
+    <rect x="225" y="366" width="266" height="50" rx="9" class="a"/>
+    <rect x="225" y="442" width="326" height="50" rx="9" class="halo"/>
+    <rect x="225" y="518" width="266" height="50" rx="9" class="b"/>
+    <text x="358" y="399" class="label">Compute interior A</text>
+    <text x="388" y="475" class="label orange">Exchange halos from n</text>
+    <text x="358" y="551" class="label">Compute interior B</text>
+
+    <!-- The arrows join at the first point where both inputs are available. -->
+    <path class="track" stroke="#49617b" stroke-dasharray="5 7" d="M498 391H582 M498 543H582"/>
+    <path class="track" stroke="#ffba7b" d="M551 467H582 M605 391H582V543H605 M596 383l9 8-9 8 M596 535l9 8-9 8"/>
+    <circle cx="582" cy="467" r="5" fill="#ffba7b"/>
+    <rect x="616" y="366" width="150" height="50" rx="9" class="a"/>
+    <rect x="616" y="518" width="150" height="50" rx="9" class="b"/>
+    <text class="label" x="691" y="399">Boundary A</text>
+    <text class="label" x="691" y="551">Boundary B</text>
+    <text class="small" x="616" y="459">Each boundary waits for</text>
+    <text class="small" x="616" y="486">the incoming halo.</text>
+
+    <!-- A and B must have the same version before the master can adopt it. -->
+    <path class="track" stroke="#b0c5da" d="M772 391H790m-7-6 7 6-7 6 M772 543H790m-7-6 7 6-7 6"/>
+    <rect x="798" y="366" width="115" height="50" rx="9" class="snapshot"/>
+    <rect x="798" y="518" width="115" height="50" rx="9" class="snapshot"/>
+    <text class="label purple" x="855" y="399">Send A</text>
+    <text class="label purple" x="855" y="551">Send B</text>
+    <path class="track" stroke="#c6acff" d="M913 391H990V598m-8-9 8 9 8-9 M913 543H990"/>
+    <circle cx="990" cy="543" r="6" fill="#c6acff"/>
+    <rect x="225" y="610" width="664" height="50" rx="9" class="snapshot"/>
+    <text x="557" y="643" class="label">Use complete snapshot n while the workers advance</text>
+    <rect x="904" y="610" width="172" height="50" rx="9" fill="#cfb8ff"/>
+    <text x="990" y="643" class="label" style="fill:#1c1432">Adopt n + 1</text>
+  </g>
+
+  <text x="44" y="721" class="small">Illustrative schedule · No timing measurements</text>
+  <text x="1076" y="721" class="small" text-anchor="end">Each Mac has its own memory.</text>
+</svg>

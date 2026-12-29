@@ -130,3 +130,20 @@ footer nav { flex-wrap: wrap }
 @media (forced-colors: active) {
   .primary { border: 1px solid }
 }
+
+/* Keep every chart readable when scripts are unavailable. */
+#chooser:not([hidden]) { display: flex; gap: .55rem; flex-wrap: wrap; margin-block: 1.75rem 2.3rem }
+#chooser button { padding: .5rem .87rem; border-radius: 1.25rem; border: 1px solid #344761; background: var(--panel); color: var(--text); font: inherit; font-size: .93rem; cursor: pointer }
+#chooser button:hover { border-color: var(--mint) }
+#chooser button[aria-pressed="true"] { background: var(--mint); color: var(--page); border-color: var(--mint); font-weight: 600 }
+#chooser button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px }
+.case:not([hidden]) { margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 68fr); gap: 4%; align-items: start }
+.case h3 { margin: .5rem 0 .85rem; font-size: clamp(1.55rem, 2.25vw, 2rem); line-height: 1.15; letter-spacing: -.03em }
+.case img { display: block; width: 100%; height: auto }
+.case figcaption { margin-top: .45rem; color: var(--muted); font-size: .82rem }
+.case a { font-size: .95rem }
+@media (max-width: 54rem) {
+  .case:not([hidden]) { grid-template-columns: 1fr; gap: 1.4rem }
+  #chooser:not([hidden]) { gap: .4rem; margin-bottom: 1.6rem }
+  #chooser button { font-size: .85rem; padding: .42rem .7rem }
+}

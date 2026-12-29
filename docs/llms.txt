@@ -4,6 +4,8 @@
 
 The package targets macOS 26.2 or later. TCP can run on loopback. Hardware RDMA requires compatible Thunderbolt 5 Macs with RDMA enabled. The protocols assume trusted peers. JACCL is an optional point-to-point benchmark adapter, separate from the two Swift products.
 
+The 0.1.1 compatibility patch fixes the benchmark CLI for Swift 6.3. The 0.1.0 measurements remain the baseline.
+
 ## Project and usage
 
 - [Homepage](https://latentma.github.io/FluxwakeFabric/): Start with a one-Mac TCP test.
@@ -23,6 +25,13 @@ The package targets macOS 26.2 or later. TCP can run on loopback. Hardware RDMA 
 - [Recomputation](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/Benchmarks/report.py): Sample validation and aggregation.
 
 Compare round trips at matching sizes and workloads. JACCL had the highest measured payload throughput in this test matrix. Native direct registration avoids extra application-side CPU payload staging. The benchmark does not measure collectives, model inference or sustained application frame rate.
+
+## Choosing a workload
+
+- [Parallelism](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/parallelism.md) explains independent jobs, spatial domain decomposition and pipelined snapshots.
+- [MLS-MPM](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/mpm.md) compares time to finish two independent cases and latency to stream snapshots from one worker. The external solver is not distributed with the package.
+- [Large transfers](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/large-transfers.md) distinguishes RDMA message size, registration footprint, logical windows and local allocation limits.
+- [Release 0.1.0](https://github.com/latentma/FluxwakeFabric/releases/tag/0.1.0) pins the tested Swift package and lists experimental limitations.
 
 ## Historical applications
 

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="764" viewBox="0 0 1120 764"
+     role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Three ways to divide work across Macs</title>
+  <desc id="desc">Independent jobs run separate cases. Spatial decomposition splits one grid and exchanges halo data. A pipeline lets different stages handle different batches at the same time. Data-parallel machine learning typically replicates the model and splits training examples. Each Mac owns its buffers. The diagram shows dependencies only.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 21px; fill: #eef6ff }
+      .title { font-size: 35px; font-weight: bold }
+      .heading { font-size: 28px; font-weight: bold }
+      .body { fill: #bed1e4 }
+      .small { font-size: 19px; fill: #b0c5da }
+      .key { font-size: 18px; font-weight: bold; letter-spacing: 1.4px }
+      .label { font-weight: bold; text-anchor: middle }
+      .mint { fill: #71ecd0 }
+      .blue { fill: #85c2ff }
+      .purple { fill: #c6acff }
+      .orange { fill: #ffba7b }
+      .divider { stroke: #284259; stroke-width: 1.5 }
+      .track { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3 }
+      .a { fill: #103e3f; stroke: #52cdb2; stroke-width: 1.5 }
+      .b { fill: #142f51; stroke: #6ca8ed; stroke-width: 1.5 }
+      .c { fill: #30264c; stroke: #aa8be1; stroke-width: 1.5 }
+    </style>
+    <pattern id="cells" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" fill="none" stroke="#c2dfed" stroke-width="1.8" opacity=".44"/>
+    </pattern>
+  </defs>
+
+  <rect width="1120" height="764" rx="24" fill="#071422"/>
+  <text class="title" x="44" y="57">Three ways to divide the work</text>
+  <text class="key mint" x="1076" y="55" text-anchor="end">FLUXWAKE FABRIC</text>
+  <path class="divider" d="M44 86H1076 M44 265H1076 M44 495H1076 M44 703H1076"/>
+
+  <!-- Task parallelism. There are no arrows between the two lanes. -->
+  <g id="tasks">
+    <text class="key mint" x="44" y="129">01</text>
+    <text class="heading" x="87" y="130">Task parallelism</text>
+    <text class="body" x="44" y="176">Each worker solves a full case.</text>
+    <text class="body" x="44" y="207">The cases finish independently.</text>
+
+    <g transform="translate(440 117)">
+      <rect width="132" height="49" rx="9" fill="#102b33"/>
+      <rect x="222" width="192" height="49" rx="9" class="a"/>
+      <rect x="504" width="132" height="49" rx="9" fill="#102b33"/>
+      <path class="track" stroke="#71ecd0" d="M148 24H205m-9-8 9 8-9 8 M430 24H487m-9-8 9 8-9 8"/>
+      <text x="66" y="32" class="label mint">Case A</text>
+      <text x="318" y="32" class="label">Worker A</text>
+      <text x="570" y="32" class="label mint">Result A</text>
+    </g>
+    <g transform="translate(440 185)">
+      <rect width="132" height="49" rx="9" fill="#10263e"/>
+      <rect x="222" width="192" height="49" rx="9" class="b"/>
+      <rect x="504" width="132" height="49" rx="9" fill="#10263e"/>
+      <path class="track" stroke="#85c2ff" d="M148 24H205m-9-8 9 8-9 8 M430 24H487m-9-8 9 8-9 8"/>
+      <text x="66" y="32" class="label blue">Case B</text>
+      <text x="318" y="32" class="label">Worker B</text>
+      <text x="570" y="32" class="label blue">Result B</text>
+    </g>
+  </g>
+
+  <!-- The orange columns are the edge values sent to the other owner. -->
+  <g id="domains">
+    <text class="key orange" x="44" y="312">02</text>
+    <text class="heading" x="87" y="313">Spatial decomposition</text>
+    <text class="body" x="44" y="359">Workers split a single grid.</text>
+    <text class="body" x="44" y="390">Neighbors exchange edge cells.</text>
+
+    <g transform="translate(440 325)">
+      <text x="120" y="-12" class="label mint">Worker A</text>
+      <text x="516" y="-12" class="label blue">Worker B</text>
+      <rect width="240" height="72" class="a"/>
+      <rect x="216" width="24" height="72" fill="#b16a37"/>
+      <rect width="240" height="72" fill="url(#cells)"/>
+      <g transform="translate(396 0)">
+        <rect width="240" height="72" class="b"/>
+        <rect width="24" height="72" fill="#b16a37"/>
+        <rect width="240" height="72" fill="url(#cells)"/>
+      </g>
+      <path class="track" stroke="#ffba7b" d="M256 12H380m-9-8 9 8-9 8 M380 60H256m9-8-9 8 9 8"/>
+      <text x="318" y="43" class="label orange">Halos</text>
+    </g>
+
+    <rect x="44" y="421" width="1032" height="48" rx="9" fill="#15243a"/>
+    <text x="62" y="452" class="small">
+      <tspan font-weight="bold" fill="#d4c2ff">Data-parallel ML</tspan>
+      <tspan>typically replicates the model, splits training examples and synchronizes gradients.</tspan>
+    </text>
+  </g>
+
+  <!-- A diagonal follows one batch. A column shows concurrent work. -->
+  <g id="batches">
+    <text class="key purple" x="44" y="548">03</text>
+    <text class="heading" x="87" y="549">Pipeline parallelism</text>
+    <text class="body" x="44" y="595">Batches A, B and C follow</text>
+    <text class="body" x="44" y="626">the same sequence of stages.</text>
+    <text class="body" x="44" y="657">Different stages run together.</text>
+
+    <g transform="translate(567 546)">
+      <text x="0" y="-15" class="small">Time</text>
+      <path d="M61 -21H508m-8-7 8 7-8 7" class="track" stroke="#92abc4"/>
+      <rect x="202" y="-4" width="106" height="137" rx="10" fill="#203149"/>
+      <text x="-18" y="26" text-anchor="end">Prepare</text>
+      <text x="-18" y="72" text-anchor="end">Solve</text>
+      <text x="-18" y="118" text-anchor="end">Publish</text>
+      <g class="a">
+        <rect width="94" height="37" rx="7"/>
+        <rect x="104" y="46" width="94" height="37" rx="7"/>
+        <rect x="208" y="92" width="94" height="37" rx="7"/>
+      </g>
+      <g class="b">
+        <rect x="104" width="94" height="37" rx="7"/>
+        <rect x="208" y="46" width="94" height="37" rx="7"/>
+        <rect x="312" y="92" width="94" height="37" rx="7"/>
+      </g>
+      <g class="c">
+        <rect x="208" width="94" height="37" rx="7"/>
+        <rect x="312" y="46" width="94" height="37" rx="7"/>
+        <rect x="416" y="92" width="94" height="37" rx="7"/>
+      </g>
+      <text x="47" y="26" class="label mint">A</text>
+      <text x="151" y="26" class="label blue">B</text>
+      <text x="255" y="26" class="label purple">C</text>
+      <text x="151" y="72" class="label mint">A</text>
+      <text x="255" y="72" class="label blue">B</text>
+      <text x="359" y="72" class="label purple">C</text>
+      <text x="255" y="118" class="label mint">A</text>
+      <text x="359" y="118" class="label blue">B</text>
+      <text x="463" y="118" class="label purple">C</text>
+    </g>
+  </g>
+
+  <text x="44" y="741" class="small">Illustrative schedule · No timing measurements</text>
+  <text x="1076" y="741" class="small" text-anchor="end">Each Mac has its own memory.</text>
+</svg>

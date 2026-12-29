@@ -4,7 +4,7 @@
 
 把一台 Mac 的数据传到另一台 Mac 的共享 Metal 缓冲区，由对端 GPU 计算，再取回需要的结果。**ClusterMemoryBus** 负责 TCP、雷电 5 RDMA、分块和结果租约，**MetalCore** 负责本机统一内存、GPU 搬运和异步计算。每台 Mac 独立持有自己的物理内存，跨机传输需要显式收发。
 
-[English](README.md) · [基准与原始数据](Benchmarks/README.md) · [历史应用实测](docs/applications.md) · [示例](docs/workloads.md) · [MIT](LICENSE)
+[English](README.md) · [并行方式图解](docs/parallelism.zh-CN.md) · [MLS-MPM](docs/mpm.md) · [大缓冲传输](docs/large-transfers.md) · [基准与原始数据](Benchmarks/README.md) · [历史应用实测](docs/applications.md) · [示例](docs/workloads.md) · [MIT](LICENSE)
 
 ## 值得把任务交给另一台 Mac 吗？
 
@@ -23,6 +23,30 @@
 另一次游戏光栅测试在固定机位做四个 120 秒窗口。双机分别刷新近场和远场间接光探针。关闭与开启分别为 117.06 和 117.10 FPS，呈现间隔 P99 均为 16.67 ms。超过 20.83 ms 的间隔从 75 次增加到 131 次。180 次亮灯时，两层新数据首次同帧呈现的延迟 P50 为 32.77 ms，P99 为 57.74 ms。**没有证据说明提升了帧率，也不能据此保证持续射击体验。** [渲染统计](docs/data/probes.json)和[同时运行光追与 CFD 的反例](docs/applications.md)说明了争用风险。
 
 这些是提取开源库之前的应用研究。仓库不含游戏、场景资产、CFD 求解器或私人调度器。下方每种传输的对照可以从公开代码重新运行。
+
+## 一次算两份，和两台一起算一份，差别在哪？
+
+![独立任务各解一例，空间分区交换邻域，流水线让不同批次的阶段重叠。](docs/assets/parallel-patterns.svg)
+
+任务并行把两个算例分别派出去。数据并行让多个节点共同更新同一批数据的不同部分。流水线让 GPU 计算下一帧时，网络队列发送上一帧。它们可以组合使用。判断收益时，分别测批量吞吐、单次求解时间和输出间隔。
+
+[看中文图解和真实时间线](docs/parallelism.zh-CN.md) · [在主页切换实测图表](https://latentma.github.io/FluxwakeFabric/#experiments)
+
+### 两台 Mac 跑 MLS-MPM，快了多少？
+
+两份独立任务分给两台 Mac，批量吞吐是单机依次运行的 **1.91–1.97 倍**。另一个实验让一台 Worker 独立求解，把每帧完整的位置和质量发回。保持每次 336 个子步、24 份快照和同样的 GPU 拷贝后，流水线让整次任务用时减少了 **4.4%–5.6%**。这里没有把一份 MLS-MPM 网格拆给两台 GPU。
+
+![真实测量的 GPU 与网络时间线。发送时间重叠比例和整次任务节省比例使用不同分母。](docs/assets/mpm-pipeline.svg)
+
+[查看全部 198 次求解、1,818 份粒子快照与测量边界](docs/mpm.md)。求解器由外部应用提供，开源包可复算统计和图表。
+
+### 单条消息不到 16 MiB，为什么能传 6 GiB？
+
+[Apple TN3205](https://developer.apple.com/documentation/technotes/tn3205-low-latency-communication-with-rdma-over-thunderbolt) 给出的单条消息上限为 16,773,120 字节。Fabric 每块发 4 MiB，末块按真实长度发。**单程 6 GiB 加 1 字节**拆成 1,537 块、33 个逻辑窗口，三轮全量校验通过，往返中位数约 1.80 秒。
+
+![四档大缓冲传输实测、分块数、窗口数与有效吞吐](docs/assets/large-transfers.svg)
+
+每端固定注册两块 12 MiB 数据缓冲。大数组仍占本机内存，6 GiB 这档主端的三块矩阵合计略超 18 GiB，另一端两块略超 12 GiB。[查看实测和复现命令](docs/large-transfers.md)。6 GiB 是这组实验测到的最大输入。
 
 ## 一台 Mac 先跑通
 
@@ -44,7 +68,7 @@ swift test -c release
 "$(swift build -c release --show-bin-path)/fabric-bench" --role worker --transport tcp --workload affine
 ```
 
-主端的 `CMB_RESULT` 应包含 55 次校验和 50 个计时样本。前五次预热也校验。SwiftPM 依赖可固定为 `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.0")`。产品配置见[独立消费方](Examples/Consumer/Package.swift)和[版本说明](CHANGELOG.md)。
+主端的 `CMB_RESULT` 应包含 55 次校验和 50 个计时样本。前五次预热也校验。SwiftPM 依赖可固定为 `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.1")`。产品配置见[独立消费方](Examples/Consumer/Package.swift)和[版本说明](CHANGELOG.md)。
 
 ## 两台 Mac 用雷电直连
 

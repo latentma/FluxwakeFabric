@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-labelledby="title desc">
+<title id="title">When does the next GPU frame start?</title><desc id="desc">First measured block, first output boundary. The next GPU frame begins during a send on a separate network queue. The bottom line summarizes all six runs per mode.</desc>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<rect width="1120" height="680" rx="19" fill="#0b182a"/>
+<text x="42.00" y="56" fill="#eef6ff" font-weight="700" font-size="34" text-anchor="start">When does the next GPU frame start?</text>
+<text x="42.00" y="94" fill="#adbed6" font-weight="400" font-size="21" text-anchor="start">1,096,260 particles  /  17.54 MB per snapshot  /  first trial of each mode</text>
+<text x="42.00" y="134" fill="#adbed6" font-weight="400" font-size="19" text-anchor="start">Worker clock in ms, aligned to the end of GPU frame 1. The view clips the two GPU frames.</text>
+<rect x="250.00" y="196" width="1.00" height="300" rx="5" fill="#2b435b"/>
+<text x="250.00" y="181" fill="#adbed6" font-weight="400" font-size="18" text-anchor="middle">-1</text>
+<rect x="365.71" y="196" width="1.00" height="300" rx="5" fill="#2b435b"/>
+<text x="365.71" y="181" fill="#adbed6" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<rect x="481.43" y="196" width="1.00" height="300" rx="5" fill="#2b435b"/>
+<text x="481.43" y="181" fill="#adbed6" font-weight="400" font-size="18" text-anchor="middle">1</text>
+<rect x="597.14" y="196" width="1.00" height="300" rx="5" fill="#2b435b"/>
+<text x="597.14" y="181" fill="#adbed6" font-weight="400" font-size="18" text-anchor="middle">2</text>
+<rect x="712.86" y="196" width="1.00" height="300" rx="5" fill="#2b435b"/>
+<text x="712.86" y="181" fill="#adbed6" font-weight="400" font-size="18" text-anchor="middle">3</text>
+<rect x="828.57" y="196" width="1.00" height="300" rx="5" fill="#2b435b"/>
+<text x="828.57" y="181" fill="#adbed6" font-weight="400" font-size="18" text-anchor="middle">4</text>
+<rect x="944.29" y="196" width="1.00" height="300" rx="5" fill="#2b435b"/>
+<text x="944.29" y="181" fill="#adbed6" font-weight="400" font-size="18" text-anchor="middle">5</text>
+<rect x="1060.00" y="196" width="1.00" height="300" rx="5" fill="#2b435b"/>
+<text x="1060.00" y="181" fill="#adbed6" font-weight="400" font-size="18" text-anchor="middle">6</text>
+<text x="42.00" y="225" fill="#eef6ff" font-weight="700" font-size="23" text-anchor="start">Wait for send</text>
+<text x="42.00" y="265" fill="#83baff" font-weight="400" font-size="19" text-anchor="start">Solver GPU</text>
+<text x="42.00" y="308" fill="#60e3cc" font-weight="400" font-size="19" text-anchor="start">RDMA call</text>
+<rect x="250.00" y="244" width="115.71" height="28" rx="5" fill="#83baff"/>
+<text x="307.86" y="265" fill="#071526" font-weight="700" font-size="18" text-anchor="middle">Frame 1</text>
+<rect x="809.60" y="244" width="250.40" height="28" rx="5" fill="#83baff"/>
+<text x="934.80" y="265" fill="#071526" font-weight="700" font-size="18" text-anchor="middle">Frame 2</text>
+<rect x="425.43" y="287" width="275.12" height="28" rx="5" fill="#60e3cc"/>
+<text x="562.99" y="308" fill="#071526" font-weight="700" font-size="18" text-anchor="middle">2.38 ms</text>
+<text x="1060.00" y="225" fill="#adbed6" font-weight="400" font-size="19" text-anchor="end">Frame 2 starts at +3.84 ms</text>
+<text x="42.00" y="383" fill="#eef6ff" font-weight="700" font-size="23" text-anchor="start">Pipeline</text>
+<text x="42.00" y="423" fill="#83baff" font-weight="400" font-size="19" text-anchor="start">Solver GPU</text>
+<text x="42.00" y="466" fill="#60e3cc" font-weight="400" font-size="19" text-anchor="start">RDMA call</text>
+<rect x="250.00" y="402" width="115.71" height="28" rx="5" fill="#83baff"/>
+<text x="307.86" y="423" fill="#071526" font-weight="700" font-size="18" text-anchor="middle">Frame 1</text>
+<rect x="433.58" y="402" width="626.42" height="28" rx="5" fill="#83baff"/>
+<text x="746.79" y="423" fill="#071526" font-weight="700" font-size="18" text-anchor="middle">Frame 2</text>
+<rect x="414.90" y="445" width="287.70" height="28" rx="5" fill="#60e3cc"/>
+<text x="558.75" y="466" fill="#071526" font-weight="700" font-size="18" text-anchor="middle">2.49 ms</text>
+<text x="1060.00" y="383" fill="#adbed6" font-weight="400" font-size="19" text-anchor="end">Frame 2 starts at +0.59 ms</text>
+<rect x="42.00" y="521" width="1032.00" height="1" rx="0.5" fill="#2b435b"/>
+<text x="42.00" y="565" fill="#60e3cc" font-weight="700" font-size="28" text-anchor="start">89.2% overlap</text>
+<text x="42.00" y="599" fill="#adbed6" font-weight="400" font-size="19" text-anchor="start">Send-call time inside solver GPU intervals</text>
+<text x="565.00" y="565" fill="#c5a5ff" font-weight="700" font-size="28" text-anchor="start">4.8% less elapsed time</text>
+<text x="565.00" y="599" fill="#adbed6" font-weight="400" font-size="19" text-anchor="start">Median job time from 1314.6 to 1252.1 ms</text>
+<text x="42.00" y="645" fill="#adbed6" font-weight="400" font-size="19" text-anchor="start">6 trials per mode  /  24 snapshots each  /  same two snapshot buffers and GPU copies</text>
+</g></svg>

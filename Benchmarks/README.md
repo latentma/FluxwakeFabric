@@ -6,6 +6,17 @@
 
 ![Measured throughput of two 64 MiB round-trip workloads](../docs/assets/throughput.svg)
 
+## Rebuild the figures
+
+Run the following from the repository root with Python 3. The checks read local data and do not use a GPU or require network access. Omit `--check` to regenerate the corresponding files.
+
+```sh
+python3 Benchmarks/plot_latency.py --check
+python3 Benchmarks/plot_applications.py --check
+python3 Benchmarks/plot_mpm.py --check
+python3 Benchmarks/plot_large.py --check
+```
+
 ## Results
 
 Two M5 Max Mac Studio computers, 36 GiB per node, one direct Thunderbolt 5 link. Both ran macOS 27.3.1, SDK 27.3 and Swift 6.4.4 in release mode. Collected 2026-12-29. Both directions use the same link and payload size. Each row pools 100 timed round trips across two orders.
@@ -28,6 +39,14 @@ Two M5 Max Mac Studio computers, 36 GiB per node, one direct Thunderbolt 5 link.
 1. TCP uses the IP interface on this cable. It exchanges explicit BEGIN and DRAIN records around each payload. This is the library’s TCP path. A tuned bulk socket benchmark may give different results.
 2. Native RDMA uses `IBV_QPT_UC` with preposted equal-length receives, a registered header and directly registered shared Metal allocations. TCP carries credit and drain traffic. Small payloads still pay for the control exchanges.
 3. [JACCL](JACCL/README.md) runs two-rank point-to-point operations over the same device. Its upstream mesh implementation has internal staging buffers. We include its staging in the timer. This benchmark never silently switches backends.
+
+### How much do the round trips vary?
+
+![All 1,200 RTT samples in four panels with separate scales, grouped by transport and test order](../docs/assets/roundtrip-distribution.svg)
+
+Each dot is one measured round trip. The two bands show the forward and reverse **test order** on the same physical link. Read the horizontal units separately for each panel. With 100 observations per row the P99 is close to the maximum, so treat these tails as sample statistics.
+
+[Large transfers and window timing](../docs/large-transfers.md) · [MLS-MPM task and snapshot experiments](../docs/mpm.md) · [CFD and lighting probes](../docs/applications.md)
 
 ### Timing and correctness
 
