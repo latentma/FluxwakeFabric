@@ -18,7 +18,7 @@ jobs:
           swift build -c release
           swift build -c release --package-path Examples/Consumer
       - name: Test framing, loopback, leases and distribution
-        run: swift test -c release
+        run: swift test -c release -Xswiftc -enable-testing
       - name: Verify published benchmark calculations
         run: |
           python3 Benchmarks/report.py --check
@@ -47,7 +47,7 @@ jobs:
           xcrun --show-sdk-version
           test -f "$(xcrun --show-sdk-path)/usr/lib/librdma.tbd"
           swift build -c release --arch arm64
-          swift build -c release --arch arm64 --build-tests
+          swift build -c release --arch arm64 --build-tests -Xswiftc -enable-testing
           swift build -c release --arch arm64 --package-path Examples/Consumer
           xcrun lipo "$(swift build -c release --arch arm64 --show-bin-path)/fabric-bench" -verify_arch arm64
       - name: Verify public numbers without waiting for a Metal device
