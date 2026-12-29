@@ -39,6 +39,10 @@ Direct registration lets the controller operate on shared Metal storage without 
 
 The application submits one logical transfer. ClusterMemoryBus divides it into separate sends of up to 4 MiB each, below the 16,773,120-byte maximum in TN3205. Multiple batches share a logical window. The staged path reuses registered storage across windows. See [chunk, batch and window sizes](architecture.md#chunk-batch-and-window-sizes).
 
+## How does Fabric compare with EXO and Apple's MLX?
+
+[EXO](https://github.com/exo-explore/exo#readme) can place model shards and serve inference. [MLX distributed](https://ml-explore.github.io/mlx/build/html/usage/distributed.html) offers array communication. Fabric is for Swift + Metal programs that choose buffer ranges, exchanges and reuse points. Both EXO and Fabric can discover peers and use Thunderbolt RDMA. The [visual comparison](compare.md) separates these roles and the [interactive diagram](https://latentma.github.io/FluxwakeFabric/compare.html) counts the halo traffic of one acoustic solver.
+
 ## How does JACCL fit in?
 
 [MLX's standalone JACCL library](https://github.com/ml-explore/mlx/blob/main/mlx/distributed/jaccl/lib/README.md) provides point-to-point operations and collectives. The optional adapter benchmarks its two-peer send and receive operations. The native channel calls Apple verbs directly. Both RDMA implementations use the same underlying Thunderbolt technology. A round-trip result says nothing by itself about all-reduce or model inference.

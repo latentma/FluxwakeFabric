@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="666" viewBox="0 0 1120 666" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">同一条雷电线，两种开发路径</title>
+<desc id="desc">Apple 芯片上，分布式模型推理和自定义 Metal 仿真的两种软件组合。</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0e1c2c"/><stop offset="1" stop-color="#09111d"/></linearGradient>
+<linearGradient id="wave"><stop stop-color="#e9ab79"/><stop offset=".48" stop-color="#b996ea"/><stop offset="1" stop-color="#5fdac6"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#f8fffd"/><stop offset=".4" stop-color="#8cf8e4"/><stop offset="1" stop-color="#4c9eab" stop-opacity="0"/></radialGradient>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+</defs>
+<rect x="1" y="1" width="1118" height="664" rx="23" fill="url(#bg)" stroke="#2d425b" opacity="1"/>
+<text x="42" y="46" font-size="17" font-weight="700" fill="#66e7ce" text-anchor="start" letter-spacing="2">FLUXWAKE   /   FABRIC</text>
+<text x="1077" y="46" font-size="17" font-weight="650" fill="#adc3da" text-anchor="end" letter-spacing="1">02    /    04</text>
+<text x="40" y="103" font-size="40" font-weight="690" fill="#f2f7ff" text-anchor="start" letter-spacing="0">同一条雷电线，两种开发路径</text>
+<text x="46" y="154" font-size="18" font-weight="700" fill="#c5aaff" text-anchor="start" letter-spacing="1.5">模型推理</text>
+<rect x="42" y="175" width="504" height="87" rx="13" fill="#1b2039" stroke="#2d425b" opacity="1"/>
+<text x="66" y="210" font-size="26" font-weight="680" fill="#c5aaff" text-anchor="start" letter-spacing="0">EXO</text>
+<text x="66" y="240" font-size="20" font-weight="500" fill="#f2f7ff" text-anchor="start" letter-spacing="0">放置模型分片，处理推理请求</text>
+<path d="M294 262v19m-6 -7l6 7l6 -7" stroke="#c5aaff" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="283" width="504" height="87" rx="13" fill="#1b2039" stroke="#2d425b" opacity="1"/>
+<text x="66" y="318" font-size="26" font-weight="680" fill="#c5aaff" text-anchor="start" letter-spacing="0">MLX</text>
+<text x="66" y="348" font-size="20" font-weight="500" fill="#f2f7ff" text-anchor="start" letter-spacing="0">以数组为单位计算</text>
+<path d="M294 370v19m-6 -7l6 7l6 -7" stroke="#c5aaff" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="391" width="504" height="87" rx="13" fill="#1b2039" stroke="#2d425b" opacity="1"/>
+<text x="66" y="426" font-size="26" font-weight="680" fill="#c5aaff" text-anchor="start" letter-spacing="0">JACCL</text>
+<text x="66" y="456" font-size="20" font-weight="500" fill="#f2f7ff" text-anchor="start" letter-spacing="0">收发数据，执行集合通信</text>
+<path d="M294 478v19m-6 -7l6 7l6 -7" stroke="#c5aaff" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="578" y="154" font-size="18" font-weight="700" fill="#66e7ce" text-anchor="start" letter-spacing="1.5">数值仿真</text>
+<rect x="574" y="175" width="504" height="87" rx="13" fill="#102d34" stroke="#2d425b" opacity="1"/>
+<text x="598" y="210" font-size="26" font-weight="680" fill="#66e7ce" text-anchor="start" letter-spacing="0">Fluid Lab</text>
+<text x="598" y="240" font-size="20" font-weight="500" fill="#f2f7ff" text-anchor="start" letter-spacing="0">划分并推进同一个三维声场</text>
+<path d="M826 262v19m-6 -7l6 7l6 -7" stroke="#66e7ce" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="574" y="283" width="504" height="87" rx="13" fill="#102d34" stroke="#2d425b" opacity="1"/>
+<text x="598" y="318" font-size="26" font-weight="680" fill="#66e7ce" text-anchor="start" letter-spacing="0">MetalCore</text>
+<text x="598" y="348" font-size="20" font-weight="500" fill="#f2f7ff" text-anchor="start" letter-spacing="0">管理共享缓冲，调度 Metal 内核</text>
+<path d="M826 370v19m-6 -7l6 7l6 -7" stroke="#66e7ce" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="574" y="391" width="504" height="87" rx="13" fill="#102d34" stroke="#2d425b" opacity="1"/>
+<text x="598" y="426" font-size="26" font-weight="680" fill="#66e7ce" text-anchor="start" letter-spacing="0">ClusterMemoryBus</text>
+<text x="598" y="456" font-size="20" font-weight="500" fill="#f2f7ff" text-anchor="start" letter-spacing="0">按片传输，确认接收完成</text>
+<path d="M826 478v19m-6 -7l6 7l6 -7" stroke="#66e7ce" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="499" width="1036" height="93" rx="14" fill="#122237" stroke="#465775" opacity="1"/>
+<path d="M560 518V574" stroke="#2d425b" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="536" font-size="24" font-weight="650" fill="#f2f7ff" text-anchor="middle" letter-spacing="0">Metal</text>
+<text x="300" y="566" font-size="19" font-weight="650" fill="#adc3da" text-anchor="middle" letter-spacing="0">每台 Mac 上的 GPU 计算</text>
+<text x="820" y="536" font-size="24" font-weight="650" fill="#f2f7ff" text-anchor="middle" letter-spacing="0">雷电 5 RDMA</text>
+<text x="820" y="566" font-size="19" font-weight="650" fill="#adc3da" text-anchor="middle" letter-spacing="0">macOS 提供跨机通信接口</text>
+<text x="44" y="635" font-size="19" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">图示为使用 RDMA 时的典型组合。Fluid Lab 也能走 TCP。JACCL 可脱离 MLX 独立使用。</text>
+</svg>

@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://latentma.github.io/FluxwakeFabric/</loc></url>
   <url><loc>https://latentma.github.io/FluxwakeFabric/pulse.html</loc></url>
+  <url><loc>https://latentma.github.io/FluxwakeFabric/compare.html</loc></url>
   <url><loc>https://latentma.github.io/FluxwakeFabric/lab.html</loc></url>
   <url><loc>https://latentma.github.io/FluxwakeFabric/cables.html</loc></url>
   <url><loc>https://latentma.github.io/FluxwakeFabric/crossover.html</loc></url>
-  <url><loc>https://latentma.github.io/FluxwakeFabric/soak.html</loc></urlset>
+  <url><loc>https://latentma.github.io/FluxwakeFabric/soak.html</loc></url>
+</urlset>

@@ -6,6 +6,14 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Parallelism](docs/parallelism.md) · [MLS-MPM](docs/mpm.md) · [GiB transfers](docs/large-transfers.md) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
 
+## [EXO, MLX, JACCL or Fluxwake Fabric?](https://latentma.github.io/FluxwakeFabric/compare.html)
+
+[EXO](https://github.com/exo-explore/exo#readme) can split a model across devices. [MLX](https://ml-explore.github.io/mlx/build/html/usage/distributed.html) offers distributed array operations. **Fabric lets a Swift + Metal application decide which buffer regions to exchange and when the GPU may reuse them.** In Fluid Lab, three Macs advance one acoustic field.
+
+[![One task per Mac, one model across Macs, a sum across arrays and one field split into slabs](docs/assets/compare-workloads.svg)](docs/compare.md)
+
+[Four illustrated comparisons](docs/compare.md) · [Change the cables and count bytes on 1–4 Macs](https://latentma.github.io/FluxwakeFabric/compare.html) · [Measured TCP, RDMA and JACCL results](Benchmarks/README.md)
+
 ## [Fluid Lab · Run one acoustic field on 1–4 Macs](https://latentma.github.io/FluxwakeFabric/lab.html)
 
 [![Metal pressure waves crossing two partition boundaries](docs/assets/lab-3.jpg)](https://latentma.github.io/FluxwakeFabric/lab.html)

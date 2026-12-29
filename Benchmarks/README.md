@@ -11,6 +11,7 @@
 Run the following from the repository root with Python 3. The checks read local data and do not use a GPU or require network access. Omit `--check` to regenerate the corresponding files.
 
 ```sh
+python3 Benchmarks/plot_compare.py --check
 python3 Benchmarks/plot_latency.py --check
 python3 Benchmarks/plot_applications.py --check
 python3 Benchmarks/plot_mpm.py --check

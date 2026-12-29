@@ -38,6 +38,7 @@ function stats(){
 }
 function language(){
   document.documentElement.lang=zh?'zh':'en';
+  $('compare-link').href=t('compare.html#en','compare.html#zh');
   $('lang').textContent=zh?'English':'中文';
   copy.forEach(([e,en])=>e.textContent=zh?e.dataset.zh:en);
   graph();stats();

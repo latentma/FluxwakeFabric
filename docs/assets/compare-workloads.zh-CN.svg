@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="712" viewBox="0 0 1120 712" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">同样三台 Mac，协作方式有什么不同？</title>
+<desc id="desc">独立任务分别返回结果。EXO 拆分模型。MLX 可汇总数组。Fluid Lab 交换网格边界。</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0e1c2c"/><stop offset="1" stop-color="#09111d"/></linearGradient>
+<linearGradient id="wave"><stop stop-color="#e9ab79"/><stop offset=".48" stop-color="#b996ea"/><stop offset="1" stop-color="#5fdac6"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#f8fffd"/><stop offset=".4" stop-color="#8cf8e4"/><stop offset="1" stop-color="#4c9eab" stop-opacity="0"/></radialGradient>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+</defs>
+<rect x="1" y="1" width="1118" height="710" rx="23" fill="url(#bg)" stroke="#2d425b" opacity="1"/>
+<text x="42" y="46" font-size="17" font-weight="700" fill="#66e7ce" text-anchor="start" letter-spacing="2">FLUXWAKE   /   FABRIC</text>
+<text x="1077" y="46" font-size="17" font-weight="650" fill="#adc3da" text-anchor="end" letter-spacing="1">01    /    04</text>
+<text x="40" y="103" font-size="40" font-weight="690" fill="#f2f7ff" text-anchor="start" letter-spacing="0">同样三台 Mac，协作方式有什么不同？</text>
+<text x="380" y="153" font-size="17" font-weight="650" fill="#adc3da" text-anchor="middle" letter-spacing="0">MAC   1</text>
+<text x="539" y="153" font-size="17" font-weight="650" fill="#adc3da" text-anchor="middle" letter-spacing="0">MAC   2</text>
+<text x="698" y="153" font-size="17" font-weight="650" fill="#adc3da" text-anchor="middle" letter-spacing="0">MAC   3</text>
+<text x="43" y="153" font-size="17" font-weight="660" fill="#adc3da" text-anchor="start" letter-spacing="1">示例</text>
+<text x="846" y="153" font-size="17" font-weight="660" fill="#adc3da" text-anchor="start" letter-spacing="1">共同得到</text>
+<rect x="24" y="171" width="1072" height="111" rx="15" fill="#122237" stroke="#2d425b" opacity="1"/>
+<rect x="42" y="201" width="4" height="53" rx="2" fill="#ffc384" stroke="none" opacity="1"/>
+<text x="61" y="222" font-size="26" font-weight="680" fill="#ffc384" text-anchor="start" letter-spacing="0">任务队列</text>
+<text x="61" y="253" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">彼此独立的作业</text>
+<path d="M773 227H816m-9 -6l9 6l-9 6" stroke="#adc3da" stroke-width="2.6" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="846" y="222" font-size="24" font-weight="660" fill="#f2f7ff" text-anchor="start" letter-spacing="0">三份结果</text>
+<text x="846" y="253" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">各自完成即可</text>
+<rect x="323" y="191" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<path d="M343 207h22l9 9v32h-31z" stroke="#ffc384" stroke-width="1.8" fill="#362c29" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M365 207v10h9M350 228h16m-16 8h12" stroke="#ffc384" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="401" y="237" font-size="27" font-weight="650" fill="#ffc384" text-anchor="middle" letter-spacing="0">A</text>
+<rect x="482" y="191" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<path d="M502 207h22l9 9v32h-31z" stroke="#ffc384" stroke-width="1.8" fill="#362c29" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M524 207v10h9M509 228h16m-16 8h12" stroke="#ffc384" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="237" font-size="27" font-weight="650" fill="#ffc384" text-anchor="middle" letter-spacing="0">B</text>
+<rect x="641" y="191" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<path d="M661 207h22l9 9v32h-31z" stroke="#ffc384" stroke-width="1.8" fill="#362c29" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M683 207v10h9M668 228h16m-16 8h12" stroke="#ffc384" stroke-width="1.8" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="719" y="237" font-size="27" font-weight="650" fill="#ffc384" text-anchor="middle" letter-spacing="0">C</text>
+<rect x="24" y="296" width="1072" height="111" rx="15" fill="#122237" stroke="#2d425b" opacity="1"/>
+<rect x="42" y="326" width="4" height="53" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<text x="61" y="347" font-size="26" font-weight="680" fill="#c5aaff" text-anchor="start" letter-spacing="0">EXO</text>
+<text x="61" y="378" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">张量并行示例</text>
+<path d="M773 352H816m-9 -6l9 6l-9 6" stroke="#adc3da" stroke-width="2.6" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="846" y="347" font-size="24" font-weight="660" fill="#f2f7ff" text-anchor="start" letter-spacing="0">一次模型回答</text>
+<text x="846" y="378" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">协作完成推理</text>
+<rect x="323" y="316" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<rect x="337" y="331" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="352" y="331" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="367" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="382" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="397" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="412" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="337" y="346" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="352" y="346" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="367" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="382" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="397" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="412" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="337" y="361" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="352" y="361" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="367" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="382" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="397" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="412" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="482" y="316" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<rect x="496" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="511" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="526" y="331" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="541" y="331" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="556" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="571" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="496" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="511" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="526" y="346" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="541" y="346" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="556" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="571" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="496" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="511" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="526" y="361" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="541" y="361" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="556" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="571" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="641" y="316" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<rect x="655" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="670" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="685" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="700" y="331" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="715" y="331" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="730" y="331" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="655" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="670" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="685" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="700" y="346" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="715" y="346" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="730" y="346" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="655" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="670" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="685" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="700" y="361" width="12" height="12" rx="2" fill="#334059" stroke="none" opacity="1"/>
+<rect x="715" y="361" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="730" y="361" width="12" height="12" rx="2" fill="#c5aaff" stroke="none" opacity="1"/>
+<path d="M444 345H474m-9 -6l9 6l-9 6" stroke="#c5aaff" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M474 360H444m9 -6l-9 6l9 6" stroke="#c5aaff" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M603 345H633m-9 -6l9 6l-9 6" stroke="#c5aaff" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M633 360H603m9 -6l-9 6l9 6" stroke="#c5aaff" stroke-width="2" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="421" width="1072" height="111" rx="15" fill="#122237" stroke="#2d425b" opacity="1"/>
+<rect x="42" y="451" width="4" height="53" rx="2" fill="#76baff" stroke="none" opacity="1"/>
+<text x="61" y="472" font-size="26" font-weight="680" fill="#76baff" text-anchor="start" letter-spacing="0">MLX + JACCL</text>
+<text x="61" y="503" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">数组集体求和</text>
+<path d="M773 477H816m-9 -6l9 6l-9 6" stroke="#adc3da" stroke-width="2.6" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="846" y="472" font-size="24" font-weight="660" fill="#f2f7ff" text-anchor="start" letter-spacing="0">每台都得到 6</text>
+<text x="846" y="503" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">1 + 2 + 3</text>
+<rect x="323" y="441" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<text x="380" y="488" font-size="33" font-weight="650" fill="#76baff" text-anchor="middle" letter-spacing="0">1</text>
+<rect x="482" y="441" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<text x="539" y="488" font-size="33" font-weight="650" fill="#76baff" text-anchor="middle" letter-spacing="0">2</text>
+<rect x="641" y="441" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<text x="698" y="488" font-size="33" font-weight="650" fill="#76baff" text-anchor="middle" letter-spacing="0">3</text>
+<text x="459" y="487" font-size="30" font-weight="650" fill="#76baff" text-anchor="middle" letter-spacing="0">+</text>
+<text x="618" y="487" font-size="30" font-weight="650" fill="#76baff" text-anchor="middle" letter-spacing="0">+</text>
+<rect x="24" y="546" width="1072" height="111" rx="15" fill="#112e34" stroke="#246056" opacity="1"/>
+<rect x="42" y="576" width="4" height="53" rx="2" fill="#66e7ce" stroke="none" opacity="1"/>
+<text x="61" y="597" font-size="26" font-weight="680" fill="#66e7ce" text-anchor="start" letter-spacing="0">Fluxwake Fabric</text>
+<text x="61" y="628" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">三维声场示例</text>
+<path d="M773 602H816m-9 -6l9 6l-9 6" stroke="#adc3da" stroke-width="2.6" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="846" y="597" font-size="24" font-weight="660" fill="#f2f7ff" text-anchor="start" letter-spacing="0">同一个物理场</text>
+<text x="846" y="628" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">逐步交换边界</text>
+<rect x="323" y="566" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<rect x="330" y="574" width="100" height="56" rx="4" fill="#143240" stroke="none" opacity="1"/>
+<path d="M340 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M420 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 583h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 592h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 601h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 610h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 619h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 598.5 334 600.0 338 601.5 342 602.9 346 604.1 350 605.1 354 605.9 358 606.5 362 606.9 366 607.0 370 606.9 374 606.6 378 606.1 382 605.3 386 604.3 390 603.2 394 601.9 398 600.4 402 598.9 406 597.2 410 595.5 414 593.8 418 592.1 422 590.4 426 588.7 430 587.2" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 604.5 334 606.0 338 607.5 342 608.9 346 610.1 350 611.1 354 611.9 358 612.5 362 612.9 366 613.0 370 612.9 374 612.6 378 612.1 382 611.3 386 610.3 390 609.2 394 607.9 398 606.4 402 604.9 406 603.2 410 601.5 414 599.8 418 598.1 422 596.4 426 594.7 430 593.2" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.8200000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 610.5 334 612.0 338 613.5 342 614.9 346 616.1 350 617.1 354 617.9 358 618.5 362 618.9 366 619.0 370 618.9 374 618.6 378 618.1 382 617.3 386 616.3 390 615.2 394 613.9 398 612.4 402 610.9 406 609.2 410 607.5 414 605.8 418 604.1 422 602.4 426 600.7 430 599.2" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.64" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 616.5 334 618.0 338 619.5 342 620.9 346 622.1 350 623.1 354 623.9 358 624.5 362 624.9 366 625.0 370 624.9 374 624.6 378 624.1 382 623.3 386 622.3 390 621.2 394 619.9 398 618.4 402 616.9 406 615.2 410 613.5 414 611.8 418 610.1 422 608.4 426 606.7 430 605.2" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.45999999999999996" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="330" y="574" width="4" height="56" rx="1" fill="#66e7ce" stroke="none" opacity="0.84"/>
+<rect x="426" y="574" width="4" height="56" rx="1" fill="#66e7ce" stroke="none" opacity="0.84"/>
+<rect x="482" y="566" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<rect x="489" y="574" width="100" height="56" rx="4" fill="#143240" stroke="none" opacity="1"/>
+<path d="M499 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M509 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M519 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M529 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M549 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M569 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M579 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 583h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 592h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 601h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 610h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 619h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 587.2 493 585.8 497 584.5 501 583.4 505 582.5 509 581.8 513 581.3 517 581.0 521 581.0 525 581.2 529 581.6 533 582.3 537 583.2 541 584.2 545 585.4 549 586.8 553 588.3 557 589.9 561 591.6 565 593.3 569 595.1 573 596.8 577 598.5 581 600.0 585 601.5 589 602.9" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 593.2 493 591.8 497 590.5 501 589.4 505 588.5 509 587.8 513 587.3 517 587.0 521 587.0 525 587.2 529 587.6 533 588.3 537 589.2 541 590.2 545 591.4 549 592.8 553 594.3 557 595.9 561 597.6 565 599.3 569 601.1 573 602.8 577 604.5 581 606.0 585 607.5 589 608.9" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.8200000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 599.2 493 597.8 497 596.5 501 595.4 505 594.5 509 593.8 513 593.3 517 593.0 521 593.0 525 593.2 529 593.6 533 594.3 537 595.2 541 596.2 545 597.4 549 598.8 553 600.3 557 601.9 561 603.6 565 605.3 569 607.1 573 608.8 577 610.5 581 612.0 585 613.5 589 614.9" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.64" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 605.2 493 603.8 497 602.5 501 601.4 505 600.5 509 599.8 513 599.3 517 599.0 521 599.0 525 599.2 529 599.6 533 600.3 537 601.2 541 602.2 545 603.4 549 604.8 553 606.3 557 607.9 561 609.6 565 611.3 569 613.1 573 614.8 577 616.5 581 618.0 585 619.5 589 620.9" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.45999999999999996" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="489" y="574" width="4" height="56" rx="1" fill="#66e7ce" stroke="none" opacity="0.84"/>
+<rect x="585" y="574" width="4" height="56" rx="1" fill="#66e7ce" stroke="none" opacity="0.84"/>
+<rect x="641" y="566" width="114" height="73" rx="10" fill="#09131f" stroke="#435873" opacity="1"/>
+<rect x="648" y="574" width="100" height="56" rx="4" fill="#143240" stroke="none" opacity="1"/>
+<path d="M658 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M668 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M678 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M688 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M698 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M708 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M718 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M728 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M738 574v56" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 583h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 592h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 601h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 610h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 619h100" stroke="#305262" stroke-width="1" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 602.9 652 604.1 656 605.1 660 605.9 664 606.5 668 606.9 672 607.0 676 606.9 680 606.6 684 606.1 688 605.3 692 604.3 696 603.2 700 601.9 704 600.4 708 598.9 712 597.2 716 595.5 720 593.8 724 592.1 728 590.4 732 588.7 736 587.2 740 585.8 744 584.5 748 583.4" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 608.9 652 610.1 656 611.1 660 611.9 664 612.5 668 612.9 672 613.0 676 612.9 680 612.6 684 612.1 688 611.3 692 610.3 696 609.2 700 607.9 704 606.4 708 604.9 712 603.2 716 601.5 720 599.8 724 598.1 728 596.4 732 594.7 736 593.2 740 591.8 744 590.5 748 589.4" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.8200000000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 614.9 652 616.1 656 617.1 660 617.9 664 618.5 668 618.9 672 619.0 676 618.9 680 618.6 684 618.1 688 617.3 692 616.3 696 615.2 700 613.9 704 612.4 708 610.9 712 609.2 716 607.5 720 605.8 724 604.1 728 602.4 732 600.7 736 599.2 740 597.8 744 596.5 748 595.4" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.64" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M648 620.9 652 622.1 656 623.1 660 623.9 664 624.5 668 624.9 672 625.0 676 624.9 680 624.6 684 624.1 688 623.3 692 622.3 696 621.2 700 619.9 704 618.4 708 616.9 712 615.2 716 613.5 720 611.8 724 610.1 728 608.4 732 606.7 736 605.2 740 603.8 744 602.5 748 601.4" stroke="#66e7ce" stroke-width="2.4" fill="none" opacity="0.45999999999999996" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="648" y="574" width="4" height="56" rx="1" fill="#66e7ce" stroke="none" opacity="0.84"/>
+<rect x="744" y="574" width="4" height="56" rx="1" fill="#66e7ce" stroke="none" opacity="0.84"/>
+<path d="M475 593H443m9 -6l-9 6l9 6" stroke="#66e7ce" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M443 613H475m-9 -6l9 6l-9 6" stroke="#ffc384" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M634 593H602m9 -6l-9 6l9 6" stroke="#66e7ce" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M602 613H634m-9 -6l9 6l-9 6" stroke="#ffc384" stroke-width="2.5" fill="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="688" font-size="19" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">每行选一种典型用法。同一工具还可以支持其他协作方式。</text>
+</svg>

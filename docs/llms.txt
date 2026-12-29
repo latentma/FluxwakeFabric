@@ -8,6 +8,9 @@ The package targets macOS 26.2 or later. TCP can run on loopback. Hardware RDMA 
 
 ## Project and usage
 
+- [EXO, Apple MLX, JACCL, MPI and Fluxwake Fabric](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/compare.md): Compare task queues, inference, collectives and Metal solver boundaries. EXO inference was not benchmarked.
+- [Interactive grid and cable calculator](https://latentma.github.io/FluxwakeFabric/compare.html): Derived halo bytes for 1–4 Macs, separate from transport and solver measurements.
+- [中文选型图解](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/compare.zh-CN.md): 比较分布式推理、集合通信与跨机 Metal 计算。
 - [Homepage](https://latentma.github.io/FluxwakeFabric/): Start with a one-Mac TCP test.
 - [Source repository](https://github.com/latentma/FluxwakeFabric): Swift package, MIT license, examples and tests.
 - [README](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/README.md): Installation and commands.

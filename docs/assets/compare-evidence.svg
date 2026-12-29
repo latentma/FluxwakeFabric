@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="625" viewBox="0 0 1120 625" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">Two Macs. Three transport paths.</title>
+<desc id="desc">JACCL has the lowest 4 KiB echo median and the highest 64 MiB echo and affine throughput.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0e1c2c"/><stop offset="1" stop-color="#09111d"/></linearGradient>
+<linearGradient id="wave"><stop stop-color="#e9ab79"/><stop offset=".48" stop-color="#b996ea"/><stop offset="1" stop-color="#5fdac6"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#f8fffd"/><stop offset=".4" stop-color="#8cf8e4"/><stop offset="1" stop-color="#4c9eab" stop-opacity="0"/></radialGradient>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+</defs>
+<rect x="1" y="1" width="1118" height="623" rx="23" fill="url(#bg)" stroke="#2d425b" opacity="1"/>
+<text x="42" y="46" font-size="17" font-weight="700" fill="#66e7ce" text-anchor="start" letter-spacing="2">FLUXWAKE   /   FABRIC</text>
+<text x="1077" y="46" font-size="17" font-weight="650" fill="#adc3da" text-anchor="end" letter-spacing="1">04    /    04</text>
+<text x="40" y="103" font-size="40" font-weight="690" fill="#f2f7ff" text-anchor="start" letter-spacing="0">Two Macs. Three transport paths.</text>
+<text x="42" y="146" font-size="21" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">Two M5 Max Mac Studios   /   Thunderbolt 5   /   100 timed round trips per bar</text>
+<rect x="34" y="178" width="340" height="316" rx="16" fill="#122237" stroke="#2d425b" opacity="1"/>
+<text x="54" y="218" font-size="26" font-weight="650" fill="#f2f7ff" text-anchor="start" letter-spacing="0">4 KiB echo</text>
+<text x="54" y="250" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">P50 RTT · µs   ↓</text>
+<text x="54" y="298" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">Fabric TCP</text>
+<text x="354" y="298" font-size="22" font-weight="680" fill="#76baff" text-anchor="end" letter-spacing="0">464.291</text>
+<rect x="54" y="310" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="54" y="310" width="278.575" height="14" rx="5" fill="#76baff" stroke="none" opacity="1"/>
+<text x="54" y="365" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">Fabric RDMA</text>
+<text x="354" y="365" font-size="22" font-weight="680" fill="#66e7ce" text-anchor="end" letter-spacing="0">366.708</text>
+<rect x="54" y="377" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="54" y="377" width="220.025" height="14" rx="5" fill="#66e7ce" stroke="none" opacity="1"/>
+<text x="54" y="432" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">JACCL</text>
+<text x="354" y="432" font-size="22" font-weight="680" fill="#c5aaff" text-anchor="end" letter-spacing="0">33.333</text>
+<rect x="54" y="444" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="54" y="444" width="20.0" height="14" rx="5" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="389" y="178" width="340" height="316" rx="16" fill="#122237" stroke="#2d425b" opacity="1"/>
+<text x="409" y="218" font-size="26" font-weight="650" fill="#f2f7ff" text-anchor="start" letter-spacing="0">64 MiB echo</text>
+<text x="409" y="250" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">Payload · GB/s   ↑</text>
+<text x="409" y="298" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">Fabric TCP</text>
+<text x="709" y="298" font-size="22" font-weight="680" fill="#76baff" text-anchor="end" letter-spacing="0">7.924</text>
+<rect x="409" y="310" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="409" y="310" width="237.713" height="14" rx="5" fill="#76baff" stroke="none" opacity="1"/>
+<text x="409" y="365" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">Fabric RDMA</text>
+<text x="709" y="365" font-size="22" font-weight="680" fill="#66e7ce" text-anchor="end" letter-spacing="0">8.372</text>
+<rect x="409" y="377" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="409" y="377" width="251.159" height="14" rx="5" fill="#66e7ce" stroke="none" opacity="1"/>
+<text x="409" y="432" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">JACCL</text>
+<text x="709" y="432" font-size="22" font-weight="680" fill="#c5aaff" text-anchor="end" letter-spacing="0">9.372</text>
+<rect x="409" y="444" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="409" y="444" width="281.167" height="14" rx="5" fill="#c5aaff" stroke="none" opacity="1"/>
+<rect x="744" y="178" width="340" height="316" rx="16" fill="#122237" stroke="#2d425b" opacity="1"/>
+<text x="764" y="218" font-size="26" font-weight="650" fill="#f2f7ff" text-anchor="start" letter-spacing="0">64 MiB affine</text>
+<text x="764" y="250" font-size="20" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">Payload · GB/s   ↑</text>
+<text x="764" y="298" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">Fabric TCP</text>
+<text x="1064" y="298" font-size="22" font-weight="680" fill="#76baff" text-anchor="end" letter-spacing="0">7.097</text>
+<rect x="764" y="310" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="764" y="310" width="212.906" height="14" rx="5" fill="#76baff" stroke="none" opacity="1"/>
+<text x="764" y="365" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">Fabric RDMA</text>
+<text x="1064" y="365" font-size="22" font-weight="680" fill="#66e7ce" text-anchor="end" letter-spacing="0">7.398</text>
+<rect x="764" y="377" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="764" y="377" width="221.947" height="14" rx="5" fill="#66e7ce" stroke="none" opacity="1"/>
+<text x="764" y="432" font-size="20" font-weight="550" fill="#f2f7ff" text-anchor="start" letter-spacing="0">JACCL</text>
+<text x="1064" y="432" font-size="22" font-weight="680" fill="#c5aaff" text-anchor="end" letter-spacing="0">8.219</text>
+<rect x="764" y="444" width="300" height="14" rx="5" fill="#09131f" stroke="none" opacity="1"/>
+<rect x="764" y="444" width="246.558" height="14" rx="5" fill="#c5aaff" stroke="none" opacity="1"/>
+<text x="42" y="536" font-size="20" font-weight="500" fill="#f2f7ff" text-anchor="start" letter-spacing="0">Echo sends bytes back unchanged. Affine adds a Metal pass on the remote GPU.</text>
+<text x="42" y="573" font-size="19" font-weight="500" fill="#adc3da" text-anchor="start" letter-spacing="0">Each bar measures one point-to-point path. EXO and model inference were outside this test.</text>
+</svg>

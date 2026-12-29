@@ -6,6 +6,14 @@
 
 [English](README.md) · [并行方式图解](docs/parallelism.zh-CN.md) · [MLS-MPM](docs/mpm.md) · [大缓冲传输](docs/large-transfers.md) · [基准与原始数据](Benchmarks/README.md) · [历史应用实测](docs/applications.md) · [示例](docs/workloads.md) · [MIT](LICENSE)
 
+## [EXO、MLX、JACCL 和 Fluxwake Fabric 怎么选？](https://latentma.github.io/FluxwakeFabric/compare.html#zh)
+
+[EXO](https://github.com/exo-explore/exo#readme) 可以把模型分到多台设备上。[MLX](https://ml-explore.github.io/mlx/build/html/usage/distributed.html) 提供分布式数组运算。**用 Fabric，Swift + Metal 应用自己决定交换哪段缓冲、GPU 何时可以复用。** 在 Fluid Lab 里，三台 Mac 共同推进同一片声场。
+
+[![三台 Mac 分别完成作业，或共同完成模型推理、数组求和、声场更新](docs/assets/compare-workloads.zh-CN.svg)](docs/compare.zh-CN.md)
+
+[四张图看懂差异](docs/compare.zh-CN.md) · [切换 1–4 台 Mac 与接线，计算每步流量](https://latentma.github.io/FluxwakeFabric/compare.html#zh) · [TCP、RDMA 与 JACCL 实测](Benchmarks/README.md)
+
 ## [Fluid Lab · 用 1 到 4 台 Mac 共同求解三维声场](https://latentma.github.io/FluxwakeFabric/lab.html#zh)
 
 [![查看三机声场的六帧 Metal 体积光追输出](docs/assets/lab-3.jpg)](https://latentma.github.io/FluxwakeFabric/lab.html#zh)
