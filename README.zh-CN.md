@@ -2,6 +2,20 @@
 
 # Fluxwake Fabric · 用 Swift 和 Metal 做跨 Mac 计算
 
+<p align="center">
+  <a href="https://github.com/exo-explore/exo#readme">EXO</a> 让多台 Mac 共同运行一个 AI 模型。<br>
+  <strong>Fluxwake Fabric 让多台 Mac 共同模拟一个世界。</strong>
+</p>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/one-world.zh-CN.png">
+  <img src="docs/assets/one-world.zh-CN.gif" width="100%" alt="中间的 Mac 产生压力脉冲。三台 Mac 交换边界值，波峰跨过两条白线，在左右分区继续传播。">
+</picture>
+
+[动图原理与源码](Tools/illustrate_wave.py) · [在自己的 Mac 上运行 Fluid Lab](https://latentma.github.io/FluxwakeFabric/lab.html#zh) · [看三机实测回放](https://latentma.github.io/FluxwakeFabric/pulse.html#zh)
+
+动图用 CPU 模拟三个分区。每种颜色代表一台 Mac 负责的区域，白线标出分界。三台 Mac 每步交换边界值，波就能跨过分界继续传播。
+
 把一台 Mac 的数据传到另一台 Mac 的共享 Metal 缓冲区，由对端 GPU 计算，再取回需要的结果。**ClusterMemoryBus** 负责 TCP、雷电 5 RDMA、分块和结果租约，**MetalCore** 负责本机统一内存、GPU 搬运和异步计算。每台 Mac 独立持有自己的物理内存，跨机传输需要显式收发。
 
 [English](README.md) · [并行方式图解](docs/parallelism.zh-CN.md) · [MLS-MPM](docs/mpm.md) · [大缓冲传输](docs/large-transfers.md) · [基准与原始数据](Benchmarks/README.md) · [历史应用实测](docs/applications.md) · [示例](docs/workloads.md) · [MIT](LICENSE)

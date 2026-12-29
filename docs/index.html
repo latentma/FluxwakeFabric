@@ -113,6 +113,17 @@
   <main id="content">
     <section class="hero wrap" aria-labelledby="title">
       <h1 id="title"><img src="assets/fabric.jpg" alt="Fluxwake Fabric — ClusterMemoryBus + MetalCore. Native distributed GPU computing for Apple silicon over Thunderbolt RDMA." width="2816" height="1408" fetchpriority="high"></h1>
+      <div class="world">
+        <div>
+          <p class="tagline"><a href="https://github.com/exo-explore/exo#readme">EXO</a> lets multiple Macs run one AI model.<br><strong>Fluxwake Fabric lets multiple Macs simulate one world.</strong></p>
+          <p>Follow the pulse across the white seams. Each color marks one Mac’s region. Neighbors exchange boundary values at every step.</p>
+          <p class="world-links"><a href="https://github.com/latentma/FluxwakeFabric/blob/main/Tools/illustrate_wave.py">CPU illustration</a> · <a href="pulse.html">Three-Mac recording ↗</a> · <a href="assets/one-world.zh-CN.gif" lang="zh-CN">中文动图</a></p>
+        </div>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/one-world.png">
+          <img src="assets/one-world.gif" width="880" height="440" alt="The middle Mac launches a pressure pulse. Its two neighbors continue the wave in their partitions.">
+        </picture>
+      </div>
       <div class="intro">
         <p class="lead">Move Metal buffers between Macs over TCP or Thunderbolt 5 RDMA. Keep large arrays on the worker GPU and send only the parts that change.</p>
         <div class="actions"><a class="primary" href="lab.html">Run Fluid Lab on 1–4 Macs <span aria-hidden="true">↗</span></a><a href="#start">Try it on one Mac</a></div>

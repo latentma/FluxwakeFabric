@@ -2,6 +2,20 @@
 
 # Fluxwake Fabric · ClusterMemoryBus + MetalCore
 
+<p align="center">
+  <a href="https://github.com/exo-explore/exo#readme">EXO</a> lets multiple Macs run one AI model.<br>
+  <strong>Fluxwake Fabric lets multiple Macs simulate one world.</strong>
+</p>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/one-world.png">
+  <img src="docs/assets/one-world.gif" width="100%" alt="A pressure pulse starts on the middle Mac. The three Macs exchange boundary values so the wave crosses both white seams into the outer partitions.">
+</picture>
+
+[Animation source](Tools/illustrate_wave.py) · [Run Fluid Lab on your Macs](https://latentma.github.io/FluxwakeFabric/lab.html) · [Watch a recorded three-Mac run](https://latentma.github.io/FluxwakeFabric/pulse.html)
+
+This CPU illustration models three partitions, one color per Mac. Follow the wave across the white seams. It keeps moving because the neighbors exchange boundary values at every step.
+
 **Move a Metal buffer between Macs, compute on the other GPU, and get the result back.** Fluxwake Fabric is an experimental Swift package for Apple silicon. Use TCP for a first test or register shared Metal buffers directly with macOS Thunderbolt 5 RDMA. The two Macs own separate allocations. You decide which bytes move and when each GPU can reuse them.
 
 [简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Parallelism](docs/parallelism.md) · [MLS-MPM](docs/mpm.md) · [GiB transfers](docs/large-transfers.md) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
