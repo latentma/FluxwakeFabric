@@ -6,6 +6,8 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Parallelism](docs/parallelism.md) · [MLS-MPM](docs/mpm.md) · [GiB transfers](docs/large-transfers.md) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
 
+**Three Macs, one fluid grid.** In an [earlier FP32 CFD experiment](docs/applications.md), four of eight grid shapes exceeded **2×** solver speedup. A 128 × 128 × 1,152 grid reached **2.23×** including halo traffic and **1.91×** with initial distribution and final collection. The smallest case reached only **0.49×** with those transfers.
+
 ## Should I use this?
 
 | I want to… | Start here |
@@ -90,7 +92,11 @@ For [MLS-MPM particle simulations](docs/mpm.md), two Macs finished two independe
 
 ![Measured overlap of the next GPU frame and the previous snapshot transfer](docs/assets/mpm-pipeline.svg)
 
-In an earlier three-Mac FP32 CFD prototype, including initial distribution and final collection, a 192³ grid ran **1.70×** as fast as one Mac. A 64 × 64 × 96 grid ran at **0.49×**. In a separate raster experiment, offloading two dynamic lighting volumes produced 117.06 FPS off and 117.10 FPS on. Both P99 intervals were 16.67 ms and the longest gaps became more frequent. The data do not establish an FPS improvement.
+In [three-Mac experiments with rendering active](docs/applications.md#what-if-the-host-also-renders), the **192³ CFD solve** reached **2.380×** under variable-rate rasterization and **2.455×** under path tracing. Each baseline ran the same renderer on the host. The fastest solver splits left the display at **96.91 FPS** and **18.11 FPS** respectively. Moving more layers off the raster host gave **119.37 FPS** at **1.962×** solver speed. These short, fixed-camera windows measure simulation and frame pacing separately.
+
+![Selected partitions showing solver speedup, speedup with distribution and collection, presented FPS and P99 frame intervals](docs/assets/cfd-render.svg)
+
+In a separate raster experiment, offloading two dynamic lighting volumes produced 117.06 FPS off and 117.10 FPS on. Both P99 intervals were 16.67 ms and the longest gaps became more frequent. The data do not establish an FPS improvement.
 
 ![Three-Mac CFD including a slower small-grid case and the cost of distribution and collection](docs/assets/cfd-scaling.svg)
 

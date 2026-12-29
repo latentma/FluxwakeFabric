@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Move Metal buffers between Apple silicon Macs with Swift. Try TCP on one Mac, then compare direct Thunderbolt 5 RDMA and JACCL with reproducible round trips.">
   <meta name="twitter:image" content="https://latentma.github.io/FluxwakeFabric/assets/fabric.jpg">
   <meta name="twitter:image:alt" content="Fluxwake Fabric — Swift, Metal and Thunderbolt RDMA">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -117,6 +117,7 @@
         <p class="lead">Move Metal buffers between Macs over TCP or Thunderbolt 5 RDMA. Keep large arrays on the worker GPU and send only the parts that change.</p>
         <div class="actions"><a class="primary" href="#start">Try it on one Mac <span aria-hidden="true">↓</span></a><a href="#experiments">Explore the charts</a></div>
       </div>
+      <p class="study-link"><a href="#applications">Three-Mac CFD · 2.23× solve speed, 1.91× with distribution and collection ↓</a></p>
     </section>
     <div class="wrap libraries">
       <article>
@@ -282,11 +283,23 @@ swift test -c release</code></pre>
         <div>
           <p class="eyebrow">Three Macs · historical</p>
           <h3>When does a larger grid help?</h3>
-          <p>The one-times line marks one Mac. The second estimate includes the cost of distributing the field and collecting the result. The number of steps, shape and surface area all affect the outcome.</p>
+          <p>Four of eight grids exceeded 2× solver speed. The largest reached 2.23×, or 1.91× including initial distribution and final collection. The smallest dropped to 0.49×. The 1× line marks one Mac.</p>
           <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/applications.md">See the CFD protocol <span aria-hidden="true">↗</span></a>
         </div>
         <figure>
           <a href="assets/cfd-scaling.svg" aria-label="Open full-size chart. Three Mac CFD speed ratios across eight grid shapes against one Mac."><img loading="lazy" src="assets/cfd-scaling.svg" alt="Three Mac CFD speed ratios across eight grid shapes against one Mac."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="CFD + display" id="plot-cfd-render">
+        <div>
+          <p class="eyebrow">Three Macs · historical</p>
+          <h3>Which partition leaves time to draw?</h3>
+          <p>With rasterization active, a 48 / 72 / 72 split delivered 2.380× CFD speed and 96.91 FPS. A 16 / 88 / 88 split gave 1.962× and 119.37 FPS. Each row uses its own rendering baseline.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/applications.md#what-if-the-host-also-renders">Inspect all 19 configurations <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/cfd-render.svg" aria-label="Open full-size chart of CFD and frame pacing"><img loading="lazy" src="assets/cfd-render.svg" alt="CFD solver acceleration, speed with distribution and collection, FPS and P99 frame intervals for two renderers."></a>
           <figcaption>Open the chart to view it at full size.</figcaption>
         </figure>
       </article>
@@ -313,8 +326,18 @@ swift test -c release</code></pre>
       <div class="questions">
         <article>
           <h3>Periodic FP32 fluid simulation</h3>
-          <p>With initial distribution and final collection included, the three-Mac CFD run reached <strong>1.70×</strong> the single-Mac speed on a 192³ grid. On a 64 × 64 × 96 grid, the ratio fell to <strong>0.49×</strong>. The smaller problem ran faster on one Mac.</p>
+          <p>The 128 × 128 × 1,152 grid took 29.85 ms per step on one Mac and 13.39 ms on three. That is <strong>2.23×</strong> including halo communication and <strong>1.91×</strong> with distribution and collection. The 192³ grid reached 1.96× and 1.70×. The smallest grid reached only 0.49× with transfers.</p>
           <a href="data/cfd-paired.csv">Paired measurements · CSV</a>
+        </article>
+        <article>
+          <h3>Two independent links</h3>
+          <p>Across three matched trials, two workers delivered a median <strong>13.668 GB/s</strong> of verified tile throughput, <strong>1.993×</strong> the faster single link. The dual-link test ran twice as many jobs.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/applications.md#does-a-second-independent-link-double-throughput">See the three paired trials</a>
+        </article>
+        <article>
+          <h3>CFD while the host renders</h3>
+          <p>On a 192³ grid, the fastest static split achieved <strong>2.380×</strong> with variable-rate rasterization and <strong>2.455×</strong> with path tracing. Host presentation fell to 96.91 FPS and 18.11 FPS respectively. These ratios describe simulation speed against the matching rendering baseline.</p>
+          <a href="data/cfd-render.csv">Render and simulation measurements · CSV</a>
         </article>
         <article>
           <h3>Near and far lighting probes</h3>

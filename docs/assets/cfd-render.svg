@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
+<title id="title">CFD speedup and frame pacing on the same host</title>
+<desc id="desc">Selected fixed partitions of a 192 cubed grid. The fastest CFD split also has the lowest displayed frame rate in each scene shown. Speedup is relative to solving on the rendering Mac.</desc>
+<rect width="1120" height="720" fill="#0a192b" rx="20"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="57" font-size="34" fill="#f3f8ff" text-anchor="start" font-weight="700">The fastest CFD split costs the host frames</text>
+<text x="42" y="98" font-size="20" fill="#b6c8df" text-anchor="start" font-weight="400">192³ grid   /   three M5 Max Macs   /   selected fixed splits   /   same renderer active in each baseline</text>
+<text x="42" y="154" font-size="20" fill="#b6c8df" text-anchor="start" font-weight="400">Host / workers</text>
+<text x="234" y="154" font-size="20" fill="#b6c8df" text-anchor="start" font-weight="400">CFD speedup</text>
+<text x="592" y="154" font-size="20" fill="#b6c8df" text-anchor="end" font-weight="400">With I/O</text>
+<text x="653" y="154" font-size="20" fill="#b6c8df" text-anchor="start" font-weight="400">Presented FPS</text>
+<text x="1076" y="154" font-size="20" fill="#b6c8df" text-anchor="end" font-weight="400">P99 gap</text>
+<rect x="42" y="175" width="1034.00" height="1" rx="3" fill="#263e59"/>
+<text x="42" y="211" font-size="23" fill="#f3f8ff" text-anchor="start" font-weight="700">Variable-rate rasterization</text>
+<text x="42" y="257" font-size="21" fill="#f3f8ff" text-anchor="start" font-weight="400">48 / 72 / 72</text>
+<rect x="234" y="240" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="234" y="240" width="152.32" height="17" rx="3" fill="#62e2d0"/>
+<rect x="653" y="240" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="653" y="240" width="129.22" height="17" rx="3" fill="#90bcff"/>
+<text x="482" y="257" font-size="21" fill="#62e2d0" text-anchor="end" font-weight="700">2.380×</text>
+<text x="592" y="257" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">2.309×</text>
+<text x="905" y="257" font-size="21" fill="#90bcff" text-anchor="end" font-weight="700">96.91</text>
+<text x="1076" y="257" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">50.00 ms</text>
+<text x="42" y="303" font-size="21" fill="#f3f8ff" text-anchor="start" font-weight="400">32 / 80 / 80</text>
+<rect x="234" y="286" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="234" y="286" width="134.79" height="17" rx="3" fill="#62e2d0"/>
+<rect x="653" y="286" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="653" y="286" width="143.26" height="17" rx="3" fill="#90bcff"/>
+<text x="482" y="303" font-size="21" fill="#62e2d0" text-anchor="end" font-weight="700">2.106×</text>
+<text x="592" y="303" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">2.043×</text>
+<text x="905" y="303" font-size="21" fill="#90bcff" text-anchor="end" font-weight="700">107.45</text>
+<text x="1076" y="303" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">50.00 ms</text>
+<text x="42" y="349" font-size="21" fill="#f3f8ff" text-anchor="start" font-weight="400">16 / 88 / 88</text>
+<rect x="234" y="332" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="234" y="332" width="125.56" height="17" rx="3" fill="#62e2d0"/>
+<rect x="653" y="332" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="653" y="332" width="159.17" height="17" rx="3" fill="#90bcff"/>
+<text x="482" y="349" font-size="21" fill="#62e2d0" text-anchor="end" font-weight="700">1.962×</text>
+<text x="592" y="349" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">1.904×</text>
+<text x="905" y="349" font-size="21" fill="#90bcff" text-anchor="end" font-weight="700">119.37</text>
+<text x="1076" y="349" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">8.33 ms</text>
+<rect x="42" y="385" width="1034.00" height="1" rx="3" fill="#263e59"/>
+<text x="42" y="421" font-size="23" fill="#f3f8ff" text-anchor="start" font-weight="700">Native path tracing</text>
+<text x="42" y="467" font-size="21" fill="#f3f8ff" text-anchor="start" font-weight="400">48 / 72 / 72</text>
+<rect x="234" y="450" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="234" y="450" width="157.13" height="17" rx="3" fill="#62e2d0"/>
+<rect x="653" y="450" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="653" y="450" width="24.14" height="17" rx="3" fill="#90bcff"/>
+<text x="482" y="467" font-size="21" fill="#62e2d0" text-anchor="end" font-weight="700">2.455×</text>
+<text x="592" y="467" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">2.388×</text>
+<text x="905" y="467" font-size="21" fill="#90bcff" text-anchor="end" font-weight="700">18.11</text>
+<text x="1076" y="467" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">66.67 ms</text>
+<text x="42" y="513" font-size="21" fill="#f3f8ff" text-anchor="start" font-weight="400">16 / 88 / 88</text>
+<rect x="234" y="496" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="234" y="496" width="153.40" height="17" rx="3" fill="#62e2d0"/>
+<rect x="653" y="496" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="653" y="496" width="37.07" height="17" rx="3" fill="#90bcff"/>
+<text x="482" y="513" font-size="21" fill="#62e2d0" text-anchor="end" font-weight="700">2.397×</text>
+<text x="592" y="513" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">2.331×</text>
+<text x="905" y="513" font-size="21" fill="#90bcff" text-anchor="end" font-weight="700">27.81</text>
+<text x="1076" y="513" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">41.67 ms</text>
+<text x="42" y="559" font-size="21" fill="#f3f8ff" text-anchor="start" font-weight="400">8 / 92 / 92</text>
+<rect x="234" y="542" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="234" y="542" width="150.23" height="17" rx="3" fill="#62e2d0"/>
+<rect x="653" y="542" width="160.00" height="17" rx="3" fill="#263e59"/>
+<rect x="653" y="542" width="40.36" height="17" rx="3" fill="#90bcff"/>
+<text x="482" y="559" font-size="21" fill="#62e2d0" text-anchor="end" font-weight="700">2.347×</text>
+<text x="592" y="559" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">2.276×</text>
+<text x="905" y="559" font-size="21" fill="#90bcff" text-anchor="end" font-weight="700">30.27</text>
+<text x="1076" y="559" font-size="21" fill="#f3f8ff" text-anchor="end" font-weight="400">41.67 ms</text>
+<rect x="42" y="593" width="1034.00" height="1" rx="3" fill="#263e59"/>
+<text x="42" y="632" font-size="20" fill="#b6c8df" text-anchor="start" font-weight="400">CFD uses a 0–2.5× scale. Display rate uses a 0–120 FPS scale. Each row covers 1,440 steps.</text>
+<text x="42" y="668" font-size="20" fill="#b6c8df" text-anchor="start" font-weight="400">Both CFD columns include halo traffic. With I/O adds initial setup, distribution and final collection.</text>
+<text x="42" y="699" font-size="19" fill="#b6c8df" text-anchor="start" font-weight="400">FPS and interval P99 describe distributed solve windows only. See the study for window definitions.</text>
+</g></svg>

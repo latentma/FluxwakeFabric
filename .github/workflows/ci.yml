@@ -26,3 +26,4 @@ jobs:
           python3 Benchmarks/plot_applications.py --check
           python3 Benchmarks/plot_mpm.py --check
           python3 Benchmarks/plot_large.py --check
+          python3 Benchmarks/plot_render.py --check

@@ -14,6 +14,7 @@ Run the following from the repository root with Python 3. The checks read local 
 python3 Benchmarks/plot_latency.py --check
 python3 Benchmarks/plot_applications.py --check
 python3 Benchmarks/plot_mpm.py --check
+python3 Benchmarks/plot_render.py --check
 python3 Benchmarks/plot_large.py --check
 ```
 
