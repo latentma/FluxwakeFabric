@@ -83,7 +83,7 @@ swift test -c release
 "$(swift build -c release --show-bin-path)/fabric-bench" --role worker --transport tcp --workload affine
 ```
 
-主端的 `CMB_RESULT` 应包含 55 次校验和 50 个计时样本。前五次预热也校验。SwiftPM 依赖可固定为 `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.1")`。产品配置见[独立消费方](Examples/Consumer/Package.swift)和[版本说明](CHANGELOG.md)。
+主端的 `CMB_RESULT` 应包含 55 次校验和 50 个计时样本。前五次预热也校验。SwiftPM 可固定到已发布的首版 `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.0")`。用 Swift 6.3 编译性能测试工具时，请从 main 获取[兼容修复](https://github.com/latentma/FluxwakeFabric/commit/d4c5b4ac8ecbd6a5a9b1a0511bffe47f82534805)。新版本号以 [Releases](https://github.com/latentma/FluxwakeFabric/releases) 为准。产品配置见[独立消费方](Examples/Consumer/Package.swift)和[版本说明](CHANGELOG.md)。
 
 ## 两台 Mac 用雷电直连
 

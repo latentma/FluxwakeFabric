@@ -110,7 +110,7 @@ The [6 GiB + 1 B test](docs/large-transfers.md) used 1,537 chunks and 33 logical
 
 ## Use the libraries in Swift
 
-Add the package with `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.1")`, then add the two products to your target. See [release notes](CHANGELOG.md) for compatibility and limits.
+For the first [published release](https://github.com/latentma/FluxwakeFabric/releases/tag/0.1.0), use `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.0")` and add the two products below. Swift 6.3 users building the benchmark CLI from source should use the [compatibility fix](https://github.com/latentma/FluxwakeFabric/commit/d4c5b4ac8ecbd6a5a9b1a0511bffe47f82534805) on main. Check [releases](https://github.com/latentma/FluxwakeFabric/releases) before pinning a newer version.
 
 ```swift
 .product(name: "ClusterMemoryBus", package: "FluxwakeFabric"),

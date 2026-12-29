@@ -4,7 +4,7 @@
 
 The package targets macOS 26.2 or later. TCP can run on loopback. Hardware RDMA requires compatible Thunderbolt 5 Macs with RDMA enabled. The protocols assume trusted peers. JACCL is an optional point-to-point benchmark adapter, separate from the two Swift products.
 
-The 0.1.1 compatibility patch fixes the benchmark CLI for Swift 6.3. The 0.1.0 measurements remain the baseline.
+The main branch includes a Swift 6.3 benchmark CLI compatibility fix. Check GitHub Releases for published tags. The 0.1.0 measurements remain the baseline.
 
 ## Project and usage
 
