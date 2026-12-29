@@ -115,8 +115,8 @@
       <h1 id="title"><img src="assets/fabric.jpg" alt="Fluxwake Fabric — ClusterMemoryBus + MetalCore. Native distributed GPU computing for Apple silicon over Thunderbolt RDMA." width="2816" height="1408" fetchpriority="high"></h1>
       <div class="problem">
         <h2>When one Mac can’t run your simulation fast enough, how can the others help?</h2>
-        <p>Splitting the work across GPUs can save time, but copying the whole simulation between Macs at every step can wipe out the gain.</p>
-        <p>With Fluxwake Fabric, you can split one simulation across Macs in Swift and Metal. In Fluid Lab, each Mac computes its own region of a sound field. To carry a wave across a boundary, neighbors only need to exchange pressure and velocity along that boundary.</p>
+        <p>Fluxwake Fabric grew out of our work on the Fluxwake game engine. We wanted two other Macs to help simulate fluids and compute indirect lighting while the main Mac kept rendering.</p>
+        <p>We extracted the code that moves data between Macs and runs Metal kernels into a standalone Swift package. In Fluid Lab, each Mac keeps its part of the sound field locally. Neighbors exchange pressure and velocity at their shared boundaries so the wave can travel across all three Macs.</p>
       </div>
       <div class="world">
         <div>

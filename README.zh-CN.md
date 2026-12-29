@@ -4,9 +4,9 @@
 
 **一台 Mac 跑仿真太慢，怎么让手边的几台 Mac 一起算？**
 
-拿模拟声波来说，每台 Mac 都需要邻居刚算出的数据。如果每一步都传输整个声场，传数据花的时间可能比并行计算省下的还多。
+Fluxwake Fabric 是我们开发 [Fluxwake 游戏引擎](docs/applications.md)时的副产物。当时我们想让另外两台 Mac 帮忙算流体和间接光照，同时让主机继续渲染，不用每画一帧都等它们。
 
-用 Fluxwake Fabric，你可以在 Swift 和 Metal 程序里把同一片声场分给几台 Mac。每台只算自己负责的区域，把数据留在本机。相邻两台每步只需交换交界处的压力和速度，声波就能跨过分界，继续传播。
+后来，我们把跨机传输数据和调度 Metal 计算的代码抽出来，做成了独立的 Swift 包。拿 Fluid Lab 里的声波模拟来说，每台 Mac 只算自己那一块。相邻两台每步交换交界处的压力和速度，声波就能一路传过去。
 
 <p align="center">
   <a href="https://github.com/exo-explore/exo#readme">EXO</a> 让多台 Mac 共同运行一个 AI 模型。<br>

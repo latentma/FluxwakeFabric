@@ -2,7 +2,7 @@
 
 > When one Mac can’t run your simulation fast enough, how can the others help? With Fluxwake Fabric, you can split one simulation across Macs in Swift and Metal. In Fluid Lab, each Mac computes its own region of a sound field. To carry a wave across a boundary, neighbors only need to exchange pressure and velocity along that boundary.
 
-Fluxwake Fabric is an experimental Swift package for Apple silicon Macs. ClusterMemoryBus provides explicit two-sided TCP and Thunderbolt RDMA channels. MetalCore manages shared Metal buffers and local GPU work. Each machine retains its own address space.
+Fluxwake Fabric grew out of fluid simulation and indirect lighting experiments in the Fluxwake game engine. It is an independent, experimental Swift package for Apple silicon Macs. ClusterMemoryBus provides explicit two-sided TCP and Thunderbolt RDMA channels. MetalCore manages shared Metal buffers and local GPU work. Each machine retains its own address space.
 
 The package targets macOS 26.2 or later. TCP can run on loopback. Hardware RDMA requires compatible Thunderbolt 5 Macs with RDMA enabled. The protocols assume trusted peers. JACCL is an optional point-to-point benchmark adapter, separate from the two Swift products.
 

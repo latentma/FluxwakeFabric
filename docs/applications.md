@@ -2,7 +2,7 @@
 
 Three M5 Max Macs sped up a large fluid simulation, slowed down a small one and updated indirect lighting without making the renderer wait for each result. The deciding factors were **how much computation each transfer unlocked** and **whether the next frame needed the answer**.
 
-These measurements come from earlier, separate engine prototypes that informed **Fluxwake Fabric**, including **ClusterMemoryBus** and **MetalCore**. The public package excludes the game, scene assets, CFD solver and probe renderer. The data below let readers check selected calculations. The application runs cannot be reproduced from this package alone. Use the [benchmark runner](../Benchmarks/run.py) to evaluate the current code. The historical results carry no performance guarantee.
+We built **ClusterMemoryBus** and **MetalCore** while developing the Fluxwake game engine, then extracted the reusable parts into **Fluxwake Fabric**. The measurements below come from the earlier engine prototypes. The public package excludes the game, scene assets, CFD solver and probe renderer. The data below let readers check selected calculations. The application runs cannot be reproduced from this package alone. Use the [benchmark runner](../Benchmarks/run.py) to evaluate the current code. The historical results carry no performance guarantee.
 
 | Workload | What crosses the link | What happens when a result is late |
 | --- | --- | --- |

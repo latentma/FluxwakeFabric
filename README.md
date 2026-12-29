@@ -4,9 +4,9 @@
 
 **When one Mac can’t run your simulation fast enough, how can the others help?**
 
-Splitting the work across GPUs can save time, but copying the whole simulation between Macs at every step can wipe out the gain.
+Fluxwake Fabric grew out of our work on [the Fluxwake game engine](docs/applications.md). We wanted two other Macs to help simulate fluids and compute indirect lighting while the main Mac kept rendering.
 
-With Fluxwake Fabric, you can split one simulation across Macs in Swift and Metal. In Fluid Lab, each Mac computes its own region of a sound field. To carry a wave across a boundary, neighbors only need to exchange pressure and velocity along that boundary.
+We extracted the code that moves data between Macs and runs Metal kernels into a standalone Swift package. In Fluid Lab, each Mac keeps its part of the sound field locally. Neighbors exchange pressure and velocity at their shared boundaries so the wave can travel across all three Macs.
 
 <p align="center">
   <a href="https://github.com/exo-explore/exo#readme">EXO</a> lets multiple Macs run one AI model.<br>
