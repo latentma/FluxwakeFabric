@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 905" role="img" aria-labelledby="t d">
+<title id="t">How much work pays for the transfer?</title>
+<desc id="d">Three Mac scaling with and without CFD state transfers, and an independent RK4 sweep at fixed payload.</desc>
+<rect width="1130" height="905" fill="#091626" rx="20"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="42" y="59" font-size="36" fill="#eff6ff" text-anchor="start" font-weight="700">How much work pays for the transfer?</text>
+<text x="42" y="103" font-size="23" fill="#a6b7cf" text-anchor="start" font-weight="400">Three M5 Max Macs vs one host GPU   /   Median of matched speedup ratios</text>
+<text x="42" y="168" font-size="27" fill="#eff6ff" text-anchor="start" font-weight="700">CFD   ·   24 coupled steps</text>
+<text x="882" y="168" font-size="22" fill="#66ebc7" text-anchor="end" font-weight="400">Solve</text>
+<text x="1080" y="168" font-size="22" fill="#83bcff" text-anchor="end" font-weight="400">With transfers</text>
+<text x="42" y="221" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">384 × 384 × 384</text>
+<rect x="325" y="200" width="376.40" height="12" fill="#66ebc7" rx="2"/>
+<rect x="325" y="215" width="308.46" height="12" fill="#83bcff" rx="2"/>
+<text x="882" y="221" font-size="24" fill="#66ebc7" text-anchor="end" font-weight="700">2.83×</text>
+<text x="1080" y="221" font-size="24" fill="#83bcff" text-anchor="end" font-weight="700">2.32×</text>
+<text x="42" y="279" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">512 × 512 × 510</text>
+<rect x="325" y="258" width="385.69" height="12" fill="#66ebc7" rx="2"/>
+<rect x="325" y="273" width="304.52" height="12" fill="#83bcff" rx="2"/>
+<text x="882" y="279" font-size="24" fill="#66ebc7" text-anchor="end" font-weight="700">2.90×</text>
+<text x="1080" y="279" font-size="24" fill="#83bcff" text-anchor="end" font-weight="700">2.29×</text>
+<text x="42" y="337" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">256 × 256 × 2040</text>
+<rect x="325" y="316" width="433.09" height="12" fill="#66ebc7" rx="2"/>
+<rect x="325" y="331" width="343.48" height="12" fill="#83bcff" rx="2"/>
+<text x="882" y="337" font-size="24" fill="#66ebc7" text-anchor="end" font-weight="700">3.26×</text>
+<text x="1080" y="337" font-size="24" fill="#83bcff" text-anchor="end" font-weight="700">2.58×</text>
+<text x="42" y="395" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">512 × 512 × 768</text>
+<rect x="325" y="374" width="416.28" height="12" fill="#66ebc7" rx="2"/>
+<rect x="325" y="389" width="329.67" height="12" fill="#83bcff" rx="2"/>
+<text x="882" y="395" font-size="24" fill="#66ebc7" text-anchor="end" font-weight="700">3.13×</text>
+<text x="1080" y="395" font-size="24" fill="#83bcff" text-anchor="end" font-weight="700">2.48×</text>
+<rect x="458" y="185" width="2.00" height="229" fill="#a6b7cf" rx="2"/>
+<text x="42" y="448" font-size="21" fill="#a6b7cf" text-anchor="start" font-weight="400">Both bars include halo traffic. Blue adds the initial scatter and final gather.</text>
+<rect x="42" y="481" width="1038.00" height="1" fill="#2c4359" rx="2"/>
+<text x="42" y="537" font-size="27" fill="#eff6ff" text-anchor="start" font-weight="700">RK4   ·   786,432 cases</text>
+<text x="732" y="537" font-size="22" fill="#a6b7cf" text-anchor="end" font-weight="400">One Mac</text>
+<text x="913" y="537" font-size="22" fill="#a6b7cf" text-anchor="end" font-weight="400">Three Macs</text>
+<text x="1080" y="537" font-size="22" fill="#a6b7cf" text-anchor="end" font-weight="400">Speedup</text>
+<text x="42" y="593" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">16 steps</text>
+<rect x="325" y="577" width="31.80" height="15" fill="#ffba78" rx="2"/>
+<text x="732" y="593" font-size="22" fill="#a6b7cf" text-anchor="end" font-weight="400">0.478 ms</text>
+<text x="913" y="593" font-size="22" fill="#eff6ff" text-anchor="end" font-weight="400">2.262 ms</text>
+<text x="1080" y="593" font-size="23" fill="#ffba78" text-anchor="end" font-weight="700">0.24×</text>
+<text x="42" y="641" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">128 steps</text>
+<rect x="325" y="625" width="136.26" height="15" fill="#66ebc7" rx="2"/>
+<text x="732" y="641" font-size="22" fill="#a6b7cf" text-anchor="end" font-weight="400">3.522 ms</text>
+<text x="913" y="641" font-size="22" fill="#eff6ff" text-anchor="end" font-weight="400">3.423 ms</text>
+<text x="1080" y="641" font-size="23" fill="#66ebc7" text-anchor="end" font-weight="700">1.02×</text>
+<text x="42" y="689" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">1,024 steps</text>
+<rect x="325" y="673" width="66.15" height="15" fill="#ffba78" rx="2"/>
+<text x="732" y="689" font-size="22" fill="#a6b7cf" text-anchor="end" font-weight="400">4.960 ms</text>
+<text x="913" y="689" font-size="22" fill="#eff6ff" text-anchor="end" font-weight="400">9.833 ms</text>
+<text x="1080" y="689" font-size="23" fill="#ffba78" text-anchor="end" font-weight="700">0.50×</text>
+<text x="42" y="737" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">4,096 steps</text>
+<rect x="325" y="721" width="281.90" height="15" fill="#66ebc7" rx="2"/>
+<text x="732" y="737" font-size="22" fill="#a6b7cf" text-anchor="end" font-weight="400">20.170 ms</text>
+<text x="913" y="737" font-size="22" fill="#eff6ff" text-anchor="end" font-weight="400">9.200 ms</text>
+<text x="1080" y="737" font-size="23" fill="#66ebc7" text-anchor="end" font-weight="700">2.12×</text>
+<text x="42" y="785" font-size="22" fill="#eff6ff" text-anchor="start" font-weight="400">8,192 steps</text>
+<rect x="325" y="769" width="285.93" height="15" fill="#66ebc7" rx="2"/>
+<text x="732" y="785" font-size="22" fill="#a6b7cf" text-anchor="end" font-weight="400">40.051 ms</text>
+<text x="913" y="785" font-size="22" fill="#eff6ff" text-anchor="end" font-weight="400">20.170 ms</text>
+<text x="1080" y="785" font-size="23" fill="#66ebc7" text-anchor="end" font-weight="700">2.15×</text>
+<rect x="458" y="552" width="2.00" height="244" fill="#a6b7cf" rx="2"/>
+<text x="42" y="841" font-size="21" fill="#a6b7cf" text-anchor="start" font-weight="400">Each sweep moves 16 MiB across two links. The vertical line marks parity with one GPU.</text>
+<text x="42" y="875" font-size="20" fill="#a6b7cf" text-anchor="start" font-weight="400">The two time columns are separate medians. Speedups use the individual pairs.</text>
+</g></svg>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307101e'/%3E%3Cpath stroke='%2366ebc7' stroke-width='3' d='M6 13v12M11 7v18M16 11v14M21 16v9M26 10v15'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse · 60 Hz coupled CFD on three Macs | Fluxwake Fabric</title>
+<meta name="description" content="Explore a 10.6-million-cell pressure field from three Apple silicon GPUs. Compare measured 60.00 and 44.32 FPS with Metal volume ray tracing, then rotate the recorded field.">
+<link rel="canonical" href="https://latentma.github.io/FluxwakeFabric/pulse.html">
+<meta property="og:image" content="https://latentma.github.io/FluxwakeFabric/assets/pulse.png">
+<meta property="og:title" content="Pulse · Three Macs, one pressure field">
+<meta name="theme-color" content="#07101e">
+<style>
+:root{color-scheme:dark;--bg:#07101e;--text:#f2f7ff;--muted:#a3b4ca;--mint:#66ebc7;--rule:#23374c;--blue:#7bbbff;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}main,header,footer{width:min(1160px,92vw);margin:auto}a{color:var(--mint);text-underline-offset:4px}a:hover{color:white}
+header,footer,.row,.toolbar,.tools,.transport{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid var(--rule)}header a{font-weight:650;color:var(--text);text-decoration:none}
+.wordmark{display:flex;gap:12px;align-items:center;font-size:19px;letter-spacing:-.7px}.wordmark svg{color:var(--mint)}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,4.4vw,60px);letter-spacing:-.052em;line-height:1.08;margin-bottom:14px}html[lang=zh] h1{letter-spacing:-.025em}
+.intro{padding:32px 0 24px;align-items:end}.intro p,.note,footer{color:var(--muted)}.lede{max-width:740px}.eyebrow,output,.data,.clock,.gauge span,.chips{font:13px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{color:var(--mint);letter-spacing:.12em;margin:0 0 12px}.chips{display:flex;gap:10px;align-items:center;color:var(--muted)}.toggle{background:#0e1b2c;border:1px solid var(--rule);padding:4px;border-radius:100px;display:flex}
+button,.toggle button,select{font:inherit;font-weight:570;border-radius:100px;cursor:pointer;font-size:14px;padding:10px 16px;border:1px solid var(--rule);color:var(--text);background:#102135}
+button:hover,select:hover{border-color:var(--mint);color:var(--mint)}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.toggle button{border:0;background:none}.toggle button[aria-pressed=true],#play{color:#061a1e;background:var(--mint)}
+#lang{padding:5px 11px;font-size:13px}video,canvas{width:100%;height:auto;display:block;background:#07101e;aspect-ratio:16/9}
+video{max-height:72vh}.stage{border-radius:15px;overflow:hidden;border:1px solid var(--rule);background:#0e1b2c}
+.scene{position:relative;min-width:0}canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}.overlay{pointer-events:none;position:absolute;left:3.5%;right:3.5%;top:5%;color:var(--text);font:13px var(--mono);display:flex;justify-content:space-between;gap:8px}
+#sceneGrid{display:grid;grid-template-columns:minmax(0,1fr) 250px;align-items:center;background:#0a1423}
+aside{padding:0 24px}aside h2{font:12px/1.6 var(--mono);color:var(--muted);letter-spacing:.04em}
+.gauge{padding:17px 0 19px;color:var(--mint)}.gauge+.gauge{color:var(--blue);border-top:1px solid var(--rule)}.gauge b{font-size:34px;font-variant-numeric:tabular-nums;letter-spacing:-1.1px}
+.gauge span{color:#c1cfde;font-size:12px;display:block}.gauge .bar{height:4px;background:#283c53;margin:11px 0}.bar div{height:100%;background:currentColor}
+.transport{padding:14px 22px;border-top:1px solid var(--rule)}.transport input{flex:1;min-width:90px}input{accent-color:var(--mint);cursor:pointer}
+#play{min-width:90px}.tools{font-size:14px;padding:0 22px 16px;justify-content:flex-start}.tools label{display:flex;align-items:center;gap:6px}
+.tools button,.tools select{padding:5px 12px}.data{margin-left:auto;color:var(--muted)}
+.note{font-size:14px;padding:14px 0 30px;display:flex;justify-content:space-between;gap:18px}.note a{flex-shrink:0}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid var(--rule);padding:35px 0 42px}.details p{font-size:15px;color:var(--muted)}.details h2{font-size:20px;letter-spacing:-.4px;margin-bottom:12px}
+footer{border-top:1px solid var(--rule);border-bottom:0;font-size:14px}.error{padding:30px}
+@media(max-width:890px){#sceneGrid{display:block}aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}aside h2{grid-column:1/-1;padding-top:14px}.gauge+.gauge{border:0}.gauge{padding:0 0 12px}.gauge b{font-size:24px}.details{grid-template-columns:1fr;gap:24px}.data{margin-left:0}}
+@media(max-width:620px){header{gap:8px}.chips{font-size:12px}.intro{padding:23px 0 16px}.intro p{font-size:14px}.note{flex-direction:column;gap:8px}.transport,.tools{padding:12px;gap:8px}.tools{padding-top:0}#play{min-width:66px;padding:8px 12px}.gauge span{font-size:11px}.overlay{font-size:10px}.toggle{width:100%}.toggle button{flex:1;padding:9px 5px}.data{width:100%}aside{padding:0 14px}.wordmark{font-size:17px}}
+</style>
+</head>
+<body>
+<header><a class="wordmark" href="https://latentma.github.io/FluxwakeFabric/"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 12v16M9 4v24M16 9v19M23 17v11M30 8v20"/></svg>Fluxwake Fabric</a><div class="chips"><a href="https://github.com/latentma/FluxwakeFabric">GitHub ↗</a><button id="lang">中文</button></div></header>
+<main>
+<div class="row intro"><div class="lede"><div class="eyebrow">PULSE &nbsp; / &nbsp; THUNDERBOLT 5 RDMA</div><h1 data-zh="三台 Mac，同一个流场">Three Macs, one pressure field</h1><p data-zh="同样的 1,062 万网格、同样的光追。在三机显示第 600 步时，单机显示到第 446 步。">Same 10.6 million cells, same ray tracing. When three Macs displayed step 600, one Mac had reached step 446.</p></div>
+<div class="toggle"><button aria-pressed="true" id="film" data-zh="实测回放">Watch replay</button><button aria-pressed="false" id="orbit" data-zh="旋转流场">Explore in 3D</button></div></div>
+<div class="stage">
+<video id="video" controls loop muted playsinline preload="metadata" poster="assets/pulse.png" src="assets/fluxwake-pulse.mp4" aria-label="Recorded pressure data replay with a 600-step versus 446-step comparison."></video>
+<div id="interactive" hidden>
+<div id="status" class="error" role="status" data-zh="正在读取压力场…">Loading the measured field…</div>
+<div id="player" hidden>
+<div id="sceneGrid">
+<div class="scene"><canvas width="1280" height="720" id="volume" aria-label="Rotate a three dimensional pressure field by dragging or using the arrow keys" tabindex="0"></canvas><div class="overlay"><span id="step">STEP 001 / 600</span><span data-zh="拖动旋转 · 琥珀色线为分区">Drag to rotate · Amber cuts</span></div></div>
+<aside><h2 data-zh="原生 Metal 实测 · 已显示帧数">NATIVE RUN · FRAMES SHOWN</h2>
+<div class="gauge"><span data-zh="三台 Mac">Three Macs</span><b>60.00</b> FPS<div class="bar"><div id="bar3"></div></div><span id="count3"></span></div>
+<div class="gauge"><span data-zh="一台 Mac">One Mac</span><b>44.32</b> FPS<div class="bar"><div id="bar1"></div></div><span id="count1"></span></div>
+</aside></div>
+<div class="transport"><button id="play">Pause</button><input type="range" id="timeline" min="1" max="600" step="1" value="1" aria-label="Simulation step"><output id="clock" class="clock"></output></div>
+<div class="tools"><select id="rate" aria-label="Replay speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+<label><input type="checkbox" id="mirror" checked><span data-zh="地面反射">Reflection</span></label>
+<label><input type="checkbox" id="cuts" checked><span data-zh="分区线">Partition lines</span></label>
+<button id="reset" data-zh="重置视角">Reset view</button>
+<span class="data" id="timings"></span></div>
+</div></div>
+</div>
+<div class="note"><span id="filmNote" data-zh="用实测的全部 600 个三维场重新渲染。每台机器都在自己的首帧开始计时。">Re-rendered from all 600 recorded fields. The counters align each run to its first displayed frame.</span>
+<span id="webNote" hidden data-zh="浏览器用 101 个量化场做插值回放。帧率和帧数来自原生实测，与浏览器渲染速度无关。">WebGL interpolates 101 quantized volumes. The counters and FPS describe the native runs. Browser playback speed varies.</span>
+<a href="assets/fluxwake-pulse.mp4" download data-zh="下载 1080p 视频 ↓">Download 1080p video ↓</a></div>
+<section class="details">
+<div><h2 data-zh="三台机器算一件事">One coupled solve</h2><p data-zh="三台 Mac 各保留 96 层。每步的两次 RK2 计算都要和左右邻机交换边界。两台 Studio 之间也有直接链路。主机汇总同一步的压力样本。">Each Mac keeps 96 layers. Each of the two RK2 stages exchanges boundary cells with both neighbors. The two workers communicate directly. The host assembles same-step pressure samples.</p></div>
+<div><h2 data-zh="光线穿过压力场">Light through the field</h2><p data-zh="主机用 Metal 追踪穿过体积的光线、阴影和地面反射。颜色表示相对各截面均值的压差。透明度和颜色是显示映射。物理求解全程使用 FP32。">The host traces volume rays, shadows and floor reflections in Metal. Color depicts pressure relative to each plane’s mean. Opacity and color are illustrative. The solver uses FP32 throughout.</p></div>
+<div><h2 data-zh="60 Hz 的含义">What 60 Hz means</h2><p data-zh="10 秒显示 600 个不同的求解步。每步推进约 3.815 微秒，累计物理时间 2.289 毫秒。三机实际帧间隔 P99 为 16.67 毫秒，求解开始到呈现的中位时间为 43.65 毫秒。">Ten seconds show 600 distinct solver steps. Each advances about 3.815 µs for a total of 2.289 ms of physical time. Three-Mac P99 frame spacing was 16.67 ms. Median start-to-display latency was 43.65 ms.</p></div>
+</section></main>
+<footer><a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/limits.md" data-zh="实测方法与局限 ↗">Read the method and limits ↗</a><a href="data/live-timed.csv" data-zh="原始分段计时 CSV ↓">Per-frame timing CSV ↓</a><a href="https://github.com/latentma/FluxwakeFabric/tree/main/Examples/ParameterSweep" data-zh="运行参数扫描示例 ↗">Run the parameter sweep ↗</a></footer>
+<script src="pulse.js"></script>
+</body></html>

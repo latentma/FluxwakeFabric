@@ -1,0 +1,170 @@
+{
+ "results": {
+  "2": {
+   "solve": [
+    22.08067,
+    26.25812,
+    28.23229
+   ],
+   "field": [
+    22.35071,
+    26.548,
+    28.58083
+   ],
+   "submit": [
+    22.46244,
+    26.68754,
+    28.83696
+   ],
+   "stepsPerSecond": 44.30148,
+   "fieldMiss": 600,
+   "slotMiss": 600,
+   "shown": 600,
+   "fps": 44.3158,
+   "gaps": [
+    24.99987,
+    33.33321,
+    33.33325
+   ],
+   "over20": 409,
+   "gpu": [
+    2.06362,
+    5.81563,
+    7.01413
+   ],
+   "age": [
+    44.77365,
+    52.17267,
+    53.35938
+   ]
+  },
+  "3": {
+   "solve": [
+    8.81846,
+    11.79417,
+    17.89371
+   ],
+   "field": [
+    10.22975,
+    13.39196,
+    20.65038
+   ],
+   "submit": [
+    10.22979,
+    13.39208,
+    20.65038
+   ],
+   "stepsPerSecond": 60.04714,
+   "fieldMiss": 1,
+   "slotMiss": 2
+  },
+  "4": {
+   "solve": [
+    8.76946,
+    10.73054,
+    17.48029
+   ],
+   "field": [
+    10.16483,
+    13.36063,
+    18.708
+   ],
+   "submit": [
+    10.36106,
+    13.65342,
+    18.84171
+   ],
+   "stepsPerSecond": 60.04904,
+   "fieldMiss": 1,
+   "slotMiss": 1,
+   "shown": 600,
+   "fps": 60.0003,
+   "gaps": [
+    16.66658,
+    16.66671,
+    16.66683
+   ],
+   "over20": 0,
+   "gpu": [
+    1.26198,
+    1.73188,
+    2.061
+   ],
+   "age": [
+    43.65154,
+    45.11613,
+    45.12567
+   ]
+  }
+ },
+ "audit": {
+  "seam2FluxBitMismatches": 0,
+  "seam2MassFlowKgS": 337.49805807042867,
+  "momentumYInitialL1": 243.95097040875226,
+  "sootFinal": 4.935929979224142,
+  "momentumZRel": 4.047687546597589e-08,
+  "seam1FluxBitMismatches": 0,
+  "sootRel": 2.8614707107279456e-07,
+  "momentumYRel": 3.118877789246634e-07,
+  "momentumXInitial": 341.5313604520761,
+  "tracerInitial": 9.871459201731284,
+  "stateBitMismatches": 0,
+  "tracerRel": 2.593983655374342e-07,
+  "massRel": 2.5859255689072957e-07,
+  "sootInitial": 4.935928566822639,
+  "massAbs": 1.2616781077667838e-05,
+  "seam1DensityJumpMax": 0.0006473064422607422,
+  "periodicFluxVsSingleMaxAbs": 0,
+  "momentumXAbs": 4.0360624552704394e-05,
+  "massInitialL1": 48.79019423207592,
+  "seam1MassFlowKgS": 342.16640739236027,
+  "minPressure": 100175.34475515634,
+  "cells": 10616832,
+  "rank1DensityDeltaMax": 0.01887834072113037,
+  "seam2DensityJumpMax": 0.0006569623947143555,
+  "momentumXRel": 1.1817545685784196e-07,
+  "maxConservationRel": 3.118877789246634e-07,
+  "seam2DensityJumpError": 0,
+  "momentumYFinal": -243.95089432342593,
+  "comparedWords": 84934656,
+  "periodicDensityJumpMax": 0.0008003711700439453,
+  "periodicMassFlowKgS": 361.51227652374655,
+  "momentumZInitialL1": 1561.3111270262452,
+  "seam2FluxMaxAbs": 0,
+  "seam1FluxComparedWords": 589824,
+  "energyAbs": 2.976145565509796,
+  "minDensity": 1.1829508543014526,
+  "rank2DensityDeltaMax": 0.029885530471801758,
+  "seam1FluxMaxAbs": 0,
+  "rank0DensityDeltaMax": 0.023696541786193848,
+  "energyInitialL1": 10291966.092735052,
+  "tracerInitialL1": 9.871459201731284,
+  "tracerFinal": 9.871456641090901,
+  "energyFinal": 10291963.116589487,
+  "momentumXInitialL1": 341.5313604520761,
+  "massInitial": 48.79019423207592,
+  "sootInitialL1": 4.935928566822639,
+  "seam1FluxVsSingleMaxAbs": 0,
+  "periodicDensityJumpError": 0,
+  "momentumZFinal": 1561.3111902232413,
+  "periodicFluxBitMismatches": 0,
+  "cflMax": 0.26542746212789253,
+  "periodicFluxMaxAbs": 0,
+  "momentumXFinal": 341.53132009145156,
+  "sootAbs": 1.4124015024208347e-06,
+  "seam2FluxVsSingleMaxAbs": 0,
+  "seam2FluxComparedWords": 589824,
+  "momentumZInitial": 1561.3111270262452,
+  "seam1DensityJumpError": 0,
+  "stateMaxAbs": 0,
+  "densityDeltaMax": 0.029885530471801758,
+  "energyRel": 2.8917172274893265e-07,
+  "momentumYInitial": -243.95097040875226,
+  "momentumZAbs": 6.31969960522838e-05,
+  "energyInitial": 10291966.092735052,
+  "momentumYAbs": 7.608532632730203e-05,
+  "tracerAbs": 2.56064038239856e-06,
+  "massFinal": 48.79018161529484,
+  "periodicFluxComparedWords": 589824
+ }
+}

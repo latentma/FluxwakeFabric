@@ -6,6 +6,18 @@
 
 [English](README.md) · [并行方式图解](docs/parallelism.zh-CN.md) · [MLS-MPM](docs/mpm.md) · [大缓冲传输](docs/large-transfers.md) · [基准与原始数据](Benchmarks/README.md) · [历史应用实测](docs/applications.md) · [示例](docs/workloads.md) · [MIT](LICENSE)
 
+## [Pulse · 三台 Mac 实时求解，主机做体积光追](https://latentma.github.io/FluxwakeFabric/pulse.html#zh)
+
+同样的 **1,062 万网格**，单机带光追 **44.32 FPS**，三机带光追 **60.00 FPS**，实际帧间隔 P99 从 33.33 ms 到 16.67 ms。主机和两台 Worker 每步交换两轮边界，主机根据同一时刻的三维压力样本追踪体积光、阴影和地面反射。
+
+[![点击观看 600 步回放，切换三维视角](docs/assets/pulse.png)](https://latentma.github.io/FluxwakeFabric/pulse.html#zh)
+
+[看实测视频并旋转流场](https://latentma.github.io/FluxwakeFabric/pulse.html#zh) · [逐帧数据](docs/data/live-timed.csv) · [方法与局限](docs/limits.md) · [运行独立参数扫描](Examples/ParameterSweep/README.md)
+
+10 秒内显示了 600 个不同的求解步，实际推进 **2.289 毫秒物理时间**。三机从求解开始到显示的中位延迟为 **43.65 ms**。网页用记录的数据回放。引擎和原生 CFD 求解器独立于开源库。
+
+2.01 亿网格的独立大算例，三机推进 **3.13×**，含分发和回收 **2.48×**。每次传输相同 16 MiB 的参数扫描随计算量从 **0.24× 到 2.15×**。游戏中的光照探针卸载没有显著提升整体帧率。
+
 **三台 Mac 共同求解一个流场。** [历史 CFD 测试](docs/applications.md)中，8 种网格有 4 种的求解加速超过 **2 倍**。128 × 128 × 1,152 网格含 Halo 通信达到 **2.23×**，把首次分发和最终回收也算进去为 **1.91×**。最小网格含首尾只有 **0.49×**。
 
 ## 值得把任务交给另一台 Mac 吗？
@@ -83,7 +95,7 @@ swift test -c release
 "$(swift build -c release --show-bin-path)/fabric-bench" --role worker --transport tcp --workload affine
 ```
 
-主端的 `CMB_RESULT` 应包含 55 次校验和 50 个计时样本。前五次预热也校验。SwiftPM 可固定到已发布的首版 `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.0")`。用 Swift 6.3 编译性能测试工具时，请从 main 获取[兼容修复](https://github.com/latentma/FluxwakeFabric/commit/d4c5b4ac8ecbd6a5a9b1a0511bffe47f82534805)。新版本号以 [Releases](https://github.com/latentma/FluxwakeFabric/releases) 为准。产品配置见[独立消费方](Examples/Consumer/Package.swift)和[版本说明](CHANGELOG.md)。
+主端的 `CMB_RESULT` 应包含 55 次校验和 50 个计时样本。前五次预热也校验。用 `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.1")` 固定到[已发布的 Swift 6.3 兼容修复版](https://github.com/latentma/FluxwakeFabric/releases/tag/0.1.1)。参见[独立消费方](Examples/Consumer/Package.swift)和[版本说明](CHANGELOG.md)。
 
 ## 两台 Mac 用雷电直连
 

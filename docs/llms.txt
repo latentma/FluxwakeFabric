@@ -4,7 +4,7 @@
 
 The package targets macOS 26.2 or later. TCP can run on loopback. Hardware RDMA requires compatible Thunderbolt 5 Macs with RDMA enabled. The protocols assume trusted peers. JACCL is an optional point-to-point benchmark adapter, separate from the two Swift products.
 
-The main branch includes a Swift 6.3 benchmark CLI compatibility fix. Check GitHub Releases for published tags. The 0.1.0 measurements remain the baseline.
+[Release 0.1.1](https://github.com/latentma/FluxwakeFabric/releases/tag/0.1.1) fixes the benchmark CLI build on Swift 6.3. The 0.1.0 measurements remain the baseline.
 
 ## Project and usage
 
@@ -15,6 +15,12 @@ The main branch includes a Swift 6.3 benchmark CLI compatibility fix. Check GitH
 - [Architecture](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/architecture.md): Chunking, drain acknowledgements, Metal memory ownership and failure handling.
 - [FAQ](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/faq.md): Requirements and transport selection.
 - [Security](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/SECURITY.md): Trust boundaries and private reporting.
+
+## Pulse and workload boundaries
+
+- [Pulse](https://latentma.github.io/FluxwakeFabric/pulse.html) replays measured fields from three Macs running a coupled 10,616,832-cell simulation with Metal volume ray tracing on the host. The native application presented 600 updates at 60.00 FPS. One GPU reached 44.32 FPS. The physical interval is 2.289 ms. The external solver is separate from the public Swift package.
+- [Methods and caveats](https://raw.githubusercontent.com/latentma/FluxwakeFabric/main/docs/limits.md) include per-frame timing, 201-million-cell CFD, an independent RK4 sweep and thirteen game tests. The game tests showed little overall FPS benefit from remote lighting.
+- [Parameter sweep source](https://github.com/latentma/FluxwakeFabric/tree/main/Examples/ParameterSweep) runs the three-Mac experiment with fixed 16 MiB transfers. Measured ratios span 0.24× to 2.15×.
 
 ## Measurement sources
 

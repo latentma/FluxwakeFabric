@@ -17,6 +17,7 @@ jobs:
           test -f "$(xcrun --show-sdk-path)/usr/lib/librdma.tbd"
           swift build -c release
           swift build -c release --package-path Examples/Consumer
+          swift build -c release --package-path Examples/ParameterSweep
       - name: Test framing, loopback, leases and distribution
         run: swift test -c release -Xswiftc -enable-testing
       - name: Verify published benchmark calculations
@@ -27,6 +28,8 @@ jobs:
           python3 Benchmarks/plot_mpm.py --check
           python3 Benchmarks/plot_large.py --check
           python3 Benchmarks/plot_render.py --check
+          python3 Benchmarks/plot_native.py --check
+          python3 Benchmarks/plot_limits.py --check
 
   cross-build:
     name: SDK compatibility · arm64 cross-build
@@ -49,6 +52,7 @@ jobs:
           swift build -c release --arch arm64
           swift build -c release --arch arm64 --build-tests -Xswiftc -enable-testing
           swift build -c release --arch arm64 --package-path Examples/Consumer
+          swift build -c release --arch arm64 --package-path Examples/ParameterSweep
           xcrun lipo "$(swift build -c release --arch arm64 --show-bin-path)/fabric-bench" -verify_arch arm64
       - name: Verify public numbers without waiting for a Metal device
         run: |

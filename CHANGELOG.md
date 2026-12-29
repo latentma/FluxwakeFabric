@@ -1,6 +1,11 @@
 # Fluxwake Fabric releases
 
-## 0.1.1 · Swift toolchain compatibility
+## Unreleased
+
+- Added the Pulse recorded volume viewer, native timing traces, larger CFD grids and a game display study.
+- Added the runnable three-Mac parameter sweep and its raw measurements.
+
+## 0.1.1 · 2026-12-29 · Swift toolchain compatibility
 
 - Fixed IPv4 argument parsing in `fabric-bench` for Swift 6.3, which could infer C pointers for the address array. The wire protocol, public library APIs, kernels and transport are unchanged.
 - Added an illustrated guide to task, data and pipeline parallelism. The website includes interactive chart selection and links to the original observations.

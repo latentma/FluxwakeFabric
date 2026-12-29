@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="793" viewBox="0 0 1120 793" role="img" aria-labelledby="title desc">
+<title id="title">Frame rate with local and remote diffuse lighting probes</title>
+<desc id="desc">Each pair keeps the rendering target, scene and ray count fixed. The two workers compute near and far lighting while the host still renders the scene.</desc>
+<rect width="1120" height="793" rx="22" fill="#0a192b"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="40" y="56" text-anchor="start" font-size="37" fill="#f7fbff" font-weight="700">Can two more GPUs improve frame rate?</text>
+<text x="40" y="98" text-anchor="start" font-size="22" fill="#b6c8df" font-weight="400">Native 3456 × 2234   /   4× MSAA   /   full raster   /   no frame generation</text>
+<rect x="40" y="125" width="17.00" height="17" rx="3" fill="#95baff"/>
+<text x="68" y="141" text-anchor="start" font-size="21" fill="#95baff" font-weight="700">One Mac</text>
+<rect x="214" y="125" width="17.00" height="17" rx="3" fill="#62e2d0"/>
+<text x="242" y="141" text-anchor="start" font-size="21" fill="#62e2d0" font-weight="700">Three Macs</text>
+<text x="1080" y="141" text-anchor="end" font-size="20" fill="#b6c8df" font-weight="400">Lower P99 means shorter frame gaps.</text>
+<text x="40" y="190" text-anchor="start" font-size="20" fill="#b6c8df" font-weight="400">Workload &amp; target</text>
+<text x="338" y="190" text-anchor="end" font-size="20" fill="#b6c8df" font-weight="400">Rays</text>
+<text x="384" y="190" text-anchor="start" font-size="20" fill="#b6c8df" font-weight="400">Presented FPS</text>
+<text x="854" y="190" text-anchor="end" font-size="20" fill="#b6c8df" font-weight="400">P99 ms</text>
+<text x="1080" y="190" text-anchor="end" font-size="20" fill="#b6c8df" font-weight="400">Over 20.83 ms</text>
+<rect x="40" y="207" width="1040.00" height="1" rx="3" fill="#284053"/>
+<text x="40" y="261" text-anchor="start" font-size="21" fill="#f7fbff" font-weight="400">Hold · fixed 60</text>
+<text x="338" y="261" text-anchor="end" font-size="21" fill="#b6c8df" font-weight="400">128</text>
+<rect x="384" y="228" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="228" width="81.12" height="13" rx="3" fill="#95baff"/>
+<text x="720" y="242" text-anchor="end" font-size="22" fill="#95baff" font-weight="700">40.22</text>
+<text x="854" y="242" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">50.00</text>
+<text x="1080" y="242" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">49.42%</text>
+<rect x="384" y="263" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="263" width="78.51" height="13" rx="3" fill="#62e2d0"/>
+<text x="720" y="277" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="700">38.93</text>
+<text x="854" y="277" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">50.00</text>
+<text x="1080" y="277" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">52.66%</text>
+<rect x="40" y="301" width="1040.00" height="1" rx="3" fill="#284053"/>
+<text x="40" y="355" text-anchor="start" font-size="21" fill="#f7fbff" font-weight="400">Hold · adaptive 60</text>
+<text x="338" y="355" text-anchor="end" font-size="21" fill="#b6c8df" font-weight="400">128</text>
+<rect x="384" y="322" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="322" width="119.49" height="13" rx="3" fill="#95baff"/>
+<text x="720" y="336" text-anchor="end" font-size="22" fill="#95baff" font-weight="700">59.25</text>
+<text x="854" y="336" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">25.00</text>
+<text x="1080" y="336" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">4.48%</text>
+<rect x="384" y="357" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="357" width="119.99" height="13" rx="3" fill="#62e2d0"/>
+<text x="720" y="371" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="700">59.50</text>
+<text x="854" y="371" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">25.00</text>
+<text x="1080" y="371" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">3.78%</text>
+<rect x="40" y="395" width="1040.00" height="1" rx="3" fill="#284053"/>
+<text x="40" y="449" text-anchor="start" font-size="21" fill="#f7fbff" font-weight="400">Hold · adaptive 60</text>
+<text x="338" y="449" text-anchor="end" font-size="21" fill="#b6c8df" font-weight="400">512</text>
+<rect x="384" y="416" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="416" width="118.73" height="13" rx="3" fill="#95baff"/>
+<text x="720" y="430" text-anchor="end" font-size="22" fill="#95baff" font-weight="700">58.87</text>
+<text x="854" y="430" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">33.33</text>
+<text x="1080" y="430" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">5.78%</text>
+<rect x="384" y="451" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="451" width="119.59" height="13" rx="3" fill="#62e2d0"/>
+<text x="720" y="465" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="700">59.30</text>
+<text x="854" y="465" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">25.00</text>
+<text x="1080" y="465" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">3.21%</text>
+<rect x="40" y="489" width="1040.00" height="1" rx="3" fill="#284053"/>
+<text x="40" y="543" text-anchor="start" font-size="21" fill="#f7fbff" font-weight="400">Hold · target 120</text>
+<text x="338" y="543" text-anchor="end" font-size="21" fill="#b6c8df" font-weight="400">128</text>
+<rect x="384" y="510" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="510" width="122.45" height="13" rx="3" fill="#95baff"/>
+<text x="720" y="524" text-anchor="end" font-size="22" fill="#95baff" font-weight="700">60.72</text>
+<text x="854" y="524" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">33.33</text>
+<text x="1080" y="524" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">16.94%</text>
+<rect x="384" y="545" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="545" width="125.44" height="13" rx="3" fill="#62e2d0"/>
+<text x="720" y="559" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="700">62.20</text>
+<text x="854" y="559" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">33.33</text>
+<text x="1080" y="559" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">16.02%</text>
+<rect x="40" y="583" width="1040.00" height="1" rx="3" fill="#284053"/>
+<text x="40" y="637" text-anchor="start" font-size="21" fill="#f7fbff" font-weight="400">Strafe · adaptive 60</text>
+<text x="338" y="637" text-anchor="end" font-size="21" fill="#b6c8df" font-weight="400">512</text>
+<rect x="384" y="604" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="604" width="120.90" height="13" rx="3" fill="#95baff"/>
+<text x="720" y="618" text-anchor="end" font-size="22" fill="#95baff" font-weight="700">59.95</text>
+<text x="854" y="618" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">16.67</text>
+<text x="1080" y="618" text-anchor="end" font-size="22" fill="#95baff" font-weight="400">0.19%</text>
+<rect x="384" y="639" width="242.00" height="13" rx="3" fill="#20364c"/>
+<rect x="384" y="639" width="120.80" height="13" rx="3" fill="#62e2d0"/>
+<text x="720" y="653" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="700">59.90</text>
+<text x="854" y="653" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">16.67</text>
+<text x="1080" y="653" text-anchor="end" font-size="22" fill="#62e2d0" font-weight="400">0.36%</text>
+<text x="40" y="723" text-anchor="start" font-size="20" fill="#b6c8df" font-weight="400">Each bar spans 0–120 FPS. Rays are directions per probe. Targets are requests in Hz.</text>
+<text x="40" y="758" text-anchor="start" font-size="19" fill="#b6c8df" font-weight="400">Frame gaps use actual presentations. Fixed and adaptive pacing use different display policies.</text>
+</g></svg>

@@ -115,10 +115,15 @@
       <h1 id="title"><img src="assets/fabric.jpg" alt="Fluxwake Fabric — ClusterMemoryBus + MetalCore. Native distributed GPU computing for Apple silicon over Thunderbolt RDMA." width="2816" height="1408" fetchpriority="high"></h1>
       <div class="intro">
         <p class="lead">Move Metal buffers between Macs over TCP or Thunderbolt 5 RDMA. Keep large arrays on the worker GPU and send only the parts that change.</p>
-        <div class="actions"><a class="primary" href="#start">Try it on one Mac <span aria-hidden="true">↓</span></a><a href="#experiments">Explore the charts</a></div>
+        <div class="actions"><a class="primary" href="pulse.html">Watch the 60 Hz demo <span aria-hidden="true">↗</span></a><a href="#start">Try it on one Mac</a></div>
       </div>
-      <p class="study-link"><a href="#applications">Three-Mac CFD · 2.23× solve speed, 1.91× with distribution and collection ↓</a></p>
+      <p class="study-link"><a href="pulse.html">Three Macs, one pressure field · 44.32 → 60.00 FPS with Metal volume ray tracing ↗</a></p>
     </section>
+    <div class="wrap" id="pulse">
+      <a href="pulse.html" aria-label="Watch Pulse or explore the recorded field in 3D"><img width="880" height="495" loading="lazy" style="width:100%;height:auto;border:1px solid #263a51;border-radius:14px" src="assets/pulse.png" alt="Pulse compares 600 frames on three Macs with 446 on one in the same display interval."></a>
+      <p class="fine">Replay of a 10.6-million-cell FP32 simulation. The host rendered each step at 1280 × 720. Three Macs showed 600 updates in ten seconds, covering 2.289 ms of simulated time. Median start-to-display latency was 43.65 ms.</p>
+      <p class="links"><a href="pulse.html#3d">Rotate the field</a><a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/limits.md">Methods and limits</a><a href="data/live-timed.csv">Frame timings</a></p>
+    </div>
     <div class="wrap libraries">
       <article>
         <h2>ClusterMemoryBus</h2>
@@ -207,6 +212,30 @@ swift test -c release</code></pre>
       <p class="eyebrow">Visual guide</p>
       <h2 id="experiments-title">Which work belongs on another Mac?</h2>
       <div id="chooser" role="group" aria-label="Choose a chart" hidden></div>
+      <article class="case" data-name="Workload size" id="plot-scale">
+        <div>
+          <p class="eyebrow">Three Macs · measured</p>
+          <h3>When does a third GPU pay off?</h3>
+          <p>A 201-million-cell grid ran 3.13× faster during the solve and 2.48× faster including transfers. For a fixed 16 MiB sweep, the measured ratio ranged from 0.24× to 2.15×.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/limits.md">See the conditions and data <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/scale.svg"><img loading="lazy" src="assets/scale.svg" alt="Three-GPU solver speedups and parameter sweeps with equal input and output bytes."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
+      <article class="case" data-name="Game pacing" id="plot-native-raster">
+        <div>
+          <p class="eyebrow">Three Macs · measured</p>
+          <h3>Can two extra Macs increase game FPS?</h3>
+          <p>Moving near and far lighting probes to two workers made little difference to overall FPS. At 512 rays, stationary P99 improved in one pair. Movement runs showed similar pacing.</p>
+          <a href="https://github.com/latentma/FluxwakeFabric/blob/main/docs/limits.md">See the conditions and data <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure>
+          <a href="assets/native-raster.svg"><img loading="lazy" src="assets/native-raster.svg" alt="Thirteen native display tests with local and remote probe updates."></a>
+          <figcaption>Open the chart to view it at full size.</figcaption>
+        </figure>
+      </article>
       <article class="case" data-name="Split the work" id="plot-parallel-patterns">
         <div>
           <p class="eyebrow">Diagram</p>

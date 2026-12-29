@@ -6,6 +6,18 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#first-round-trip-on-one-mac) · [Parallelism](docs/parallelism.md) · [MLS-MPM](docs/mpm.md) · [GiB transfers](docs/large-transfers.md) · [Measurements](Benchmarks/README.md) · [CFD and rendering](docs/applications.md) · [Architecture](docs/architecture.md) · [FAQ](docs/faq.md) · [MIT](LICENSE)
 
+## [Pulse · Three Macs solve one field and the host traces the light](https://latentma.github.io/FluxwakeFabric/pulse.html)
+
+**44.32 → 60.00 FPS** at the same 10.6 million cells and ray settings. P99 frame spacing fell from 33.33 to 16.67 ms. Each GPU exchanges boundaries with its two neighbors twice per solver step. The host traces volume rays, shadows and a floor reflection through same-step pressure samples.
+
+[![Watch the measured replay or rotate the pressure field](docs/assets/pulse.png)](https://latentma.github.io/FluxwakeFabric/pulse.html)
+
+[Watch and rotate in 3D](https://latentma.github.io/FluxwakeFabric/pulse.html) · [Frame timings](docs/data/live-timed.csv) · [Method and limits](docs/limits.md) · [Run a parameter sweep](Examples/ParameterSweep/README.md)
+
+Ten seconds of viewing show **600 distinct updates** covering **2.289 ms of physical time**. Median solver-start-to-display latency was 43.65 ms on three Macs. The web demo replays measured data. The native solver and application harness are separate from this package.
+
+At 201 million cells a separate study reached **3.13×** solver speedup and **2.48×** with distribution and collection. A fixed-payload parameter sweep ranged from **0.24× to 2.15×**. Offloading game lighting probes produced little change in total FPS.
+
 **Three Macs, one fluid grid.** In an [earlier FP32 CFD experiment](docs/applications.md), four of eight grid shapes exceeded **2×** solver speedup. A 128 × 128 × 1,152 grid reached **2.23×** including halo traffic and **1.91×** with initial distribution and final collection. The smallest case reached only **0.49×** with those transfers.
 
 ## Should I use this?
@@ -110,7 +122,7 @@ The [6 GiB + 1 B test](docs/large-transfers.md) used 1,537 chunks and 33 logical
 
 ## Use the libraries in Swift
 
-For the first [published release](https://github.com/latentma/FluxwakeFabric/releases/tag/0.1.0), use `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.0")` and add the two products below. Swift 6.3 users building the benchmark CLI from source should use the [compatibility fix](https://github.com/latentma/FluxwakeFabric/commit/d4c5b4ac8ecbd6a5a9b1a0511bffe47f82534805) on main. Check [releases](https://github.com/latentma/FluxwakeFabric/releases) before pinning a newer version.
+Pin the [Swift 6.3 compatibility release](https://github.com/latentma/FluxwakeFabric/releases/tag/0.1.1) with `.package(url: "https://github.com/latentma/FluxwakeFabric.git", exact: "0.1.1")` and add the two products below.
 
 ```swift
 .product(name: "ClusterMemoryBus", package: "FluxwakeFabric"),
